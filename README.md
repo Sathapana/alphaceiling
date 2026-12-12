@@ -78,6 +78,16 @@ finding. `.github/workflows/reliability-gate.yml` runs all five and fails if any
 | `mtbench_contestant` | 6 model names + tie | pairwise votes keyed by who won |
 | `mtbench_positional` | `model_a` / `model_b` / tie | **counter-example only** — positional labels name a different model in every unit, so the pooled marginal is meaningless |
 
+## Documents
+
+| file | what it is |
+| :--- | :--- |
+| `docs/findings-L1.md` | L1: the measurements, the ceiling, the slice sweep |
+| `docs/findings-L2.md` | L2: coefficient ladder, protocol strata, coder curve, planning, queues |
+| `docs/writeup-EN.md` · `docs/writeup-FR.md` | the portfolio pieces |
+| `docs/report-TH.md` | full research report and methodology, in Thai (รายงานฉบับเต็ม) |
+| `docs/report-TH.html` | the same report rendered with the figures inlined (`scripts/render_report.py`) |
+
 ## Status
 
 **L1, L2 and L3 complete** (2026-12-12). L1: four declared studies, coverage of every rating status,

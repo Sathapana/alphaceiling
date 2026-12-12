@@ -240,6 +240,77 @@ def queue_concentration(path: Path) -> Path:
     return path
 
 
+def strata_alpha_curve(index: dict, path: Path) -> Path:
+    """Alpha by protocol stratum (rating rows per unit), both declared levels."""
+    fig, ax = plt.subplots(figsize=(7.6, 3.6))
+    for name, label in (("goemotions_28", "28-way"), ("goemotions_5", "5-way")):
+        rows = index["strata"][name]
+        xs = [r["rows_per_unit"] for r in rows]
+        ys = [r["alpha"] for r in rows]
+        lo = [r["alpha"] - r["low"] for r in rows]
+        hi = [r["high"] - r["alpha"] for r in rows]
+        ax.errorbar(xs, ys, yerr=[lo, hi], marker="o", lw=2, capsize=3,
+                    color=COLOURS["goemotions_28" if name.endswith("28") else "goemotions_5"], label=label)
+        for x, r in zip(xs, rows):
+            ax.annotate(f"{r['alpha']:.2f}", (x, r["alpha"]), textcoords="offset points",
+                        xytext=(0, 9), ha="center", fontsize=7,
+                        color=COLOURS["goemotions_28" if name.endswith("28") else "goemotions_5"])
+    ax.axhline(0.667, color="#c00000", ls="--", lw=1)
+    ax.text(4.05, 0.675, "0.667 floor", color="#c00000", fontsize=8, ha="right")
+    ax.set_xticks([2, 3, 4, 5])
+    ax.set_xlabel("rating rows per unit (the protocol's escalation)")
+    ax.set_ylabel("Krippendorff's alpha")
+    ax.set_ylim(0, 1.0)
+    ax.set_title("Every stratum is a different task: the pooled value matches none", fontsize=10)
+    ax.legend(fontsize=8, frameon=False, loc="lower left")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(path, dpi=170)
+    plt.close(fig)
+    return path
+
+
+def panel_shape(path: Path) -> Path:
+    """How the corpus is shaped: units per stratum, and where the 28-way reduction bites."""
+    from . import corpora
+
+    frame = corpora.goemotions_long("28")
+    shape = (frame.groupby("rows")
+             .agg(units=("unit", "nunique"),
+                  ratings=("unit", "size"),
+                  inapplicable=("status", lambda s: float((s == "inapplicable").mean())))
+             .reset_index())
+
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.3))
+    ax = axes[0]
+    ax.bar(shape["rows"].astype(str), shape["units"], color="#2e75b6")
+    ax.set_yscale("log")
+    for x, (_, r) in enumerate(shape.iterrows()):
+        ax.annotate(f"{int(r['units']):,}", (x, r["units"]), textcoords="offset points",
+                    xytext=(0, 3), ha="center", fontsize=7)
+    ax.set_xlabel("rating rows per unit")
+    ax.set_ylabel("units (log scale)")
+    ax.set_title("Corpus shape", fontsize=9)
+    ax.spines[["top", "right"]].set_visible(False)
+
+    ax = axes[1]
+    ax.bar(shape["rows"].astype(str), shape["inapplicable"] * 100, color="#c00000", alpha=0.8)
+    for x, (_, r) in enumerate(shape.iterrows()):
+        ax.annotate(f"{r['inapplicable']*100:.1f}%", (x, r["inapplicable"] * 100),
+                    textcoords="offset points", xytext=(0, 3), ha="center", fontsize=7)
+    ax.set_xlabel("rating rows per unit")
+    ax.set_ylabel("ratings inexpressible at 28 values (%)")
+    ax.set_title("Where the single-label reduction bites", fontsize=9)
+    ax.spines[["top", "right"]].set_visible(False)
+
+    fig.suptitle("The escalation protocol is visible in the data", fontsize=10)
+    fig.tight_layout()
+    fig.savefig(path, dpi=170)
+    plt.close(fig)
+    return path
+
+
 def l2_figures(index: dict, figdir: Path) -> list[Path]:
     figdir.mkdir(parents=True, exist_ok=True)
     made = [
