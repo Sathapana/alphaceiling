@@ -87,6 +87,8 @@ finding. `.github/workflows/reliability-gate.yml` runs all five and fails if any
 | `docs/writeup-EN.md` · `docs/writeup-FR.md` | the portfolio pieces |
 | `docs/report-TH.md` | full research report and methodology, in Thai (รายงานฉบับเต็ม) |
 | `docs/report-TH.html` | the same report rendered with the figures inlined (`scripts/render_report.py`) |
+| `docs/report-TH-thesis.md` | five-chapter mixed-methods report (บทที่ 1–5, Thai): QUAN → qual → integration, with the qualitative coding in `analysis/` and the code frame in §3.3 |
+| `docs/report-TH-thesis.html` | the thesis report rendered self-contained |
 
 ## Status
 

@@ -1,0 +1,30 @@
+{
+  "units_coded": 60,
+  "units_in_queue": 200,
+  "codes": {
+    "A": 25,
+    "B": 19,
+    "C": 20,
+    "D": 37,
+    "E": 17,
+    "F": 5
+  },
+  "share": {
+    "A": 0.417,
+    "B": 0.317,
+    "C": 0.333,
+    "D": 0.617,
+    "E": 0.283,
+    "F": 0.083
+  },
+  "units_with_two_or_more_codes": 60,
+  "mean_codes_per_unit": 2.05,
+  "primary_counts": {
+    "D": 13,
+    "B": 12,
+    "C": 12,
+    "A": 11,
+    "E": 8,
+    "F": 4
+  }
+}
