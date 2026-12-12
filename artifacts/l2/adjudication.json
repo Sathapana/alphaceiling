@@ -1,0 +1,45 @@
+{
+  "concentration": {
+    "goemotions_28": {
+      "top_1pct": {
+        "units": 580,
+        "share_of_observation_mass": 0.027
+      },
+      "top_5pct": {
+        "units": 2901,
+        "share_of_observation_mass": 0.1273
+      },
+      "top_10pct": {
+        "units": 5801,
+        "share_of_observation_mass": 0.243
+      },
+      "top_25pct": {
+        "units": 14503,
+        "share_of_observation_mass": 0.5275
+      }
+    },
+    "goemotions_5": {
+      "top_1pct": {
+        "units": 580,
+        "share_of_observation_mass": 0.026
+      },
+      "top_5pct": {
+        "units": 2901,
+        "share_of_observation_mass": 0.1248
+      },
+      "top_10pct": {
+        "units": 5801,
+        "share_of_observation_mass": 0.2375
+      },
+      "top_25pct": {
+        "units": 14503,
+        "share_of_observation_mass": 0.5137
+      }
+    }
+  },
+  "overlap": {
+    "top_units_each": 1000,
+    "shared": 92,
+    "jaccard": 0.0482
+  }
+}

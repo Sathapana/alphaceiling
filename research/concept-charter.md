@@ -3,7 +3,7 @@
 - **Track**: Data Science / ML (measurement-quality engineering; portfolio case study)
 - **Target Difficulty**: 07/10 — statistical depth is high (measurement theory, resampling, panel design), streaming/systems complexity is deliberately low
 - **Language**: English (repo + writeup), French companion page, Thai working notes
-- **Status**: concept charter, grounded by live probes on 2026-12-12 (UTC)
+- **Status**: concept charter, grounded by live probes on 2026-12-12 (UTC); **L1 and L2 complete** (see `docs/findings-L1.md`, `docs/findings-L2.md`)
 - **Decision**: user selected the human-panel-only candidate; LLM judges are out of scope for v1
 
 ## Candidate Comparison Matrix
@@ -95,7 +95,7 @@ The last row is **not admissible**: `model_a` names a different model in every u
 ## Risks / Open Questions
 
 - **Pooled-marginal caveat** for fixed-pair designs: quantify how much D_e is overstated before quoting 0.586.
-- **Stratum selection**: confirm the 5-rater stratum exists because of disagreement (paper vs card) before explaining the 36.6 % → 26.5 % inversion.
+- **Stratum selection — resolved in L2.** The protocol escalated units to extra raters where raters disagreed; measured α by rating rows per unit: 0.912 (2 rows), 0.435 (3), 0.037 (4), 0.101 (5) at 28-way, and 0.817 / 0.468 / 0.107 / 0.218 at 5-way. `rows` is a difficulty label, and the pooled α describes no stratum.
 - **Slice sample size**: 218–235 units per subreddit give ±0.04–0.05 intervals; report slices only where intervals separate.
 - **Authoring conflict**: the library and the case study share an author; the study must state that reliability-lab's parity checks against the GPL `krippendorff` package are run in CI, so numbers are auditable outside the library.
 

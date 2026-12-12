@@ -40,6 +40,14 @@ doing part of the damage.
 
 ## The ceiling
 
+> **Correction added after L2.** The strata below were counted in *observed codings*. For the 28-way
+> level that confounds the protocol with the single-label reduction: a three-row unit that lost a
+> rating to a multi-label annotation looks like a two-row unit. Recomputed by **rating rows per unit**
+> (`docs/findings-L2.md` §2) the 28-way ceiling is 0.593 on 22,741 scoreable rows-3 units and 0.338 on
+> 9,014 rows-5 units; the 5-way numbers are unchanged, because nothing is dropped there. The
+> conclusion below stands; the label "exactly-3 stratum" does not — it is a rows-3 stratum with the
+> multi-label units removed.
+
 For every unit with exactly *k* observed codings, hold one coder out, take the plurality of the
 remaining *k−1*, score it against the held-out coder. "No majority" means the remaining coders split
 evenly, so no majority label exists to reproduce.

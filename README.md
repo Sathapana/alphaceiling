@@ -51,15 +51,15 @@ Corpora download on first run into `data/` and are verified against an expected 
 
 ## Status
 
-**L1 complete** (2026-12-12): four declared studies with per-policy sensitivity, coverage of every
-rating status, category skew, coder jackknife, a 167-slice subreddit sweep, and the majority-vote
-ceiling per coder stratum. Numbers and caveats: [`docs/findings-L1.md`](docs/findings-L1.md).
+**L1 and L2 complete** (2026-12-12). L1: four declared studies, coverage of every rating status,
+category skew, coder jackknife, a 167-slice subreddit sweep, and the plurality ceiling per protocol
+stratum (`docs/findings-L1.md`). L2: coefficient ladder, protocol-stratum α, an empirical coder-count
+curve, planning rules, and the adjudication queues (`docs/findings-L2.md`).
 
-Headline: GoEmotions α **0.2685** at its published 28-way level (17.0 % of ratings inexpressible
-there), **0.3517** for the same judgements at five values; MT-Bench pairwise **0.5863** with the
-admissible encoding against **0.1542** with a positional one; the panel's own majority matches a
-held-out annotator **58.3 %** of the time, and in **50.1 %** of held-out trials the remaining two
-coders have no majority at all.
+Four numbers carry the case: GoEmotions α **0.2685** at its published 28-way level (17.0 % of ratings
+inexpressible there) against **0.3517** at five values; MT-Bench pairwise **0.5863** with the
+admissible encoding against **0.1542** positional; the panel's own majority matching a held-out
+annotator **58.3 %** of the time with **50.1 %** of trials having no majority at all; and the pooled
+α sitting between a 0.435 and a 0.037 stratum, matching neither.
 
-L2 (decisions: planning curves, companion coefficients) and L3 (the CI gate, TOML specs, manifests)
-follow the charter in `research/concept-charter.md`.
+L3 (the CI gate, TOML specs, manifests) follows the charter in `research/concept-charter.md`.

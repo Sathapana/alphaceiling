@@ -147,6 +147,111 @@ def ceiling_bars(index: dict, path: Path) -> Path:
     return path
 
 
+def alpha_by_coders(index: dict, path: Path) -> Path:
+    fig, ax = plt.subplots(figsize=(7.4, 3.4))
+    for name, label in (("goemotions_28", "GoEmotions 28-way"), ("goemotions_5", "GoEmotions 5-way")):
+        rows = index["coder_curve"][name]
+        ks = [r["coders_per_unit"] for r in rows]
+        a = [r["alpha"] for r in rows]
+        lo = [r["alpha"] - r["low"] for r in rows]
+        hi = [r["high"] - r["alpha"] for r in rows]
+        ax.errorbar(ks, a, yerr=[lo, hi], marker="o", lw=2, capsize=3, color=COLOURS[name], label=label)
+        ax.annotate(f"{a[-1]:.3f}", (ks[-1], a[-1]), textcoords="offset points", xytext=(6, 6),
+                    fontsize=8, color=COLOURS[name])
+    ax.axhline(0.667, color="#c00000", ls="--", lw=1)
+    ax.text(2.02, 0.675, "0.667 conventional floor", color="#c00000", fontsize=8)
+    ax.set_xticks([r["coders_per_unit"] for r in index["coder_curve"]["goemotions_28"]])
+    ax.set_xlabel("coders per unit (empirically resampled from the 5-coder units)")
+    ax.set_ylabel("Krippendorff's alpha")
+    ax.set_ylim(0.0, 0.72)
+    ax.set_title("Adding annotators buys precision, not reliability", fontsize=10)
+    ax.legend(fontsize=8, frameon=False, loc="center right")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(path, dpi=170)
+    plt.close(fig)
+    return path
+
+
+def coefficient_ladder(index: dict, path: Path) -> Path:
+    studies = list(index["coefficients"])
+    keys = [("alpha", "Krippendorff's alpha"), ("gwet_ac1", "Gwet's AC1"),
+            ("kappa_conger", "Conger's kappa"), ("kappa_fleiss", "Fleiss' kappa")]
+    values = {}
+    for k, _ in keys:
+        row = []
+        for s in studies:
+            entry = index["coefficients"][s]
+            if k == "alpha":
+                row.append(entry["alpha"].get("alpha"))
+            else:
+                payload = entry["coefficients"].get(k) or {}
+                row.append(payload.get("ac") if k == "gwet_ac1" else payload.get("kappa"))
+        values[k] = row
+
+    x = np.arange(len(studies))
+    width = 0.2
+    fig, ax = plt.subplots(figsize=(8.2, 3.6))
+    for i, (k, label) in enumerate(keys):
+        bars = ax.bar(x + (i - 1.5) * width, values[k], width, label=label)
+        for b, v in zip(bars, values[k]):
+            if v is not None:
+                ax.text(b.get_x() + b.get_width() / 2, v + 0.008, f"{v:.2f}", ha="center", fontsize=7)
+    ax.axhline(0.667, color="#c00000", ls="--", lw=1)
+    ax.set_xticks(x)
+    ax.set_xticklabels(["GoEmotions 28-way", "GoEmotions 5-way", "MT-Bench pairwise"], fontsize=8)
+    ax.set_ylabel("coefficient value")
+    ax.set_ylim(0, 0.78)
+    ax.set_title("Same ratings, four coefficients: the choice is part of the declaration", fontsize=10)
+    ax.legend(fontsize=7.5, frameon=False, ncol=2, loc="upper left")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(path, dpi=170)
+    plt.close(fig)
+    return path
+
+
+def queue_concentration(path: Path) -> Path:
+    fig, ax = plt.subplots(figsize=(7.4, 3.4))
+    for name, label in (("goemotions_28", "GoEmotions 28-way"), ("goemotions_5", "GoEmotions 5-way")):
+        per_unit = pd.read_parquet(L1 / name / "per_unit.parquet")
+        mass = per_unit["d_o_contribution"].sort_values(ascending=False).to_numpy()
+        cumulative = np.cumsum(mass) / mass.sum()
+        frac = np.arange(1, len(cumulative) + 1) / len(cumulative)
+        ax.plot(frac * 100, cumulative * 100, lw=2, color=COLOURS[name], label=label,
+                ls="-" if name == "goemotions_28" else "--")
+        for pct in (1, 10):
+            idx = max(1, int(len(cumulative) * pct / 100)) - 1
+            ax.plot([pct], [cumulative[idx] * 100], "o", color=COLOURS[name], ms=5)
+            ax.annotate(f"{cumulative[idx]*100:.0f}%", (pct, cumulative[idx] * 100),
+                        textcoords="offset points", xytext=(4, -10), fontsize=8, color=COLOURS[name])
+    ax.set_xscale("log")
+    ax.set_xlabel("share of units, ranked by disagreement contribution (%, log scale)")
+    ax.set_ylabel("share of total observed disagreement (%)")
+    ax.set_title("Disagreement is diffuse: there is no short adjudication queue", fontsize=10)
+    ax.legend(fontsize=8, frameon=False, loc="lower right")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(path, dpi=170)
+    plt.close(fig)
+    return path
+
+
+def l2_figures(index: dict, figdir: Path) -> list[Path]:
+    figdir.mkdir(parents=True, exist_ok=True)
+    made = [
+        alpha_by_coders(index, figdir / "alpha_by_coders.png"),
+        coefficient_ladder(index, figdir / "coefficient_ladder.png"),
+        queue_concentration(figdir / "queue_concentration.png"),
+    ]
+    for p in made:
+        print("   wrote", p.name, f"{p.stat().st_size/1e3:.0f} kB")
+    return made
+
+
 def main() -> int:
     FIG.mkdir(parents=True, exist_ok=True)
     index = json.loads((L1 / "index.json").read_text(encoding="utf-8"))

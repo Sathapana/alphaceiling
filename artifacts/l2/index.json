@@ -1,0 +1,4457 @@
+{
+  "generated": "2026-12-12T17:54:16+00:00",
+  "reliability_lab": "0.7.0",
+  "thresholds": {
+    "conventional_floor": 0.667,
+    "strict": 0.8
+  },
+  "coefficients": {
+    "goemotions_28": {
+      "alpha": {
+        "alpha": 0.2684579590489762,
+        "d_o": 0.629866852880941,
+        "d_e": 0.8610125155105203,
+        "observed_agreement": 0.37013314711905904,
+        "units": 58011,
+        "pairable_values": 175231
+      },
+      "coefficients": {
+        "gwet_ac1": {
+          "coefficient": "AC1",
+          "ac": 0.38046760024457926,
+          "se": 0.0017496729194359476,
+          "low": 0.3770382312232168,
+          "high": 0.38389696926594175,
+          "pa": 0.4004908188012472,
+          "pe": 0.03231988926579585
+        },
+        "kappa_conger": {
+          "coefficient": "Conger's kappa",
+          "kappa": 0.3190302360352628,
+          "se": 0.002325966559620337,
+          "low": 0.31447132815272066,
+          "high": 0.32358914391780497,
+          "pa": 0.4004908188012472,
+          "pe": 0.11962437552543476
+        },
+        "kappa_fleiss": {
+          "coefficient": "Fleiss' kappa",
+          "kappa": 0.31299134209594326,
+          "se": 0.0018389534367503604,
+          "low": 0.3093869827453094,
+          "high": 0.3165957014465771,
+          "pa": 0.4004908188012472,
+          "pe": 0.12736298982351918
+        }
+      },
+      "refused": {
+        "kappa_cohen": "DesignError: variant='cohen' requires exactly 2 coders, but this study has 82; use variant='conger' for 3 or more coders",
+        "icc": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value 'admiration'",
+        "g_theory": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value 'admiration'"
+      }
+    },
+    "goemotions_5": {
+      "alpha": {
+        "alpha": 0.351740730119649,
+        "d_o": 0.4836344549422617,
+        "d_e": 0.7460509666626532,
+        "observed_agreement": 0.5163655450577382,
+        "units": 58011,
+        "pairable_values": 211225
+      },
+      "coefficients": {
+        "gwet_ac1": {
+          "coefficient": "AC1",
+          "ac": 0.4362995529408672,
+          "se": 0.0017659612896563648,
+          "low": 0.4328382601960334,
+          "high": 0.439760845685701,
+          "pa": 0.5411205651726181,
+          "pe": 0.1859516216079124
+        },
+        "kappa_conger": {
+          "coefficient": "Conger's kappa",
+          "kappa": 0.387640981300749,
+          "se": 0.001896269694471896,
+          "low": 0.38392428344662954,
+          "high": 0.3913576791548684,
+          "pa": 0.5411205651726181,
+          "pe": 0.25063660236095553
+        },
+        "kappa_fleiss": {
+          "coefficient": "Fleiss' kappa",
+          "kappa": 0.38306610227503657,
+          "se": 0.0017760142319142066,
+          "low": 0.37958510571432347,
+          "high": 0.38654709883574967,
+          "pa": 0.5411205651726181,
+          "pe": 0.2561935135683598
+        }
+      },
+      "refused": {
+        "kappa_cohen": "DesignError: variant='cohen' requires exactly 2 coders, but this study has 82; use variant='conger' for 3 or more coders",
+        "icc": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value 'Neutral'",
+        "g_theory": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value 'Neutral'"
+      }
+    },
+    "mtbench_contestant": {
+      "alpha": {
+        "alpha": 0.5862671177594232,
+        "d_o": 0.33476,
+        "d_e": 0.8091210884353742,
+        "observed_agreement": 0.6652399999999999,
+        "units": 1814,
+        "pairable_values": 3354
+      },
+      "coefficients": {
+        "gwet_ac1": {
+          "coefficient": "AC1",
+          "ac": 0.6193109785162055,
+          "se": 0.020856482121571197,
+          "low": 0.5784057165403473,
+          "high": 0.6602162404920637,
+          "pa": 0.6713293650793652,
+          "pe": 0.1366427283886726
+        },
+        "kappa_conger": {
+          "coefficient": "Conger's kappa",
+          "kappa": 0.6010984292147331,
+          "se": 0.021076695410764634,
+          "low": 0.5597612687896294,
+          "high": 0.6424355896398368,
+          "pa": 0.6713293650793652,
+          "pe": 0.1760608155199225
+        },
+        "kappa_fleiss": {
+          "coefficient": "Fleiss' kappa",
+          "kappa": 0.5991119337311174,
+          "se": 0.021168572451360893,
+          "low": 0.5575945773173877,
+          "high": 0.640629290144847,
+          "pa": 0.6713293650793652,
+          "pe": 0.18014362966796413
+        }
+      },
+      "refused": {
+        "kappa_cohen": "DesignError: variant='cohen' requires exactly 2 coders, but this study has 65; use variant='conger' for 3 or more coders",
+        "icc": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value 'alpaca-13b'",
+        "g_theory": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value 'alpaca-13b'"
+      }
+    }
+  },
+  "strata": {
+    "goemotions_28": [
+      {
+        "rows_per_unit": 2,
+        "units": 592,
+        "observed": 991,
+        "alpha": 0.912,
+        "low": 0.8843,
+        "high": 0.9441
+      },
+      {
+        "rows_per_unit": 3,
+        "units": 37335,
+        "observed": 90633,
+        "alpha": 0.4354,
+        "low": 0.4305,
+        "high": 0.4404
+      },
+      {
+        "rows_per_unit": 4,
+        "units": 2104,
+        "observed": 7207,
+        "alpha": 0.0371,
+        "low": 0.0294,
+        "high": 0.046
+      },
+      {
+        "rows_per_unit": 5,
+        "units": 17910,
+        "observed": 76337,
+        "alpha": 0.1008,
+        "low": 0.098,
+        "high": 0.1041
+      }
+    ],
+    "goemotions_5": [
+      {
+        "rows_per_unit": 2,
+        "units": 592,
+        "observed": 1184,
+        "alpha": 0.8167,
+        "low": 0.7805,
+        "high": 0.8552
+      },
+      {
+        "rows_per_unit": 3,
+        "units": 37335,
+        "observed": 112005,
+        "alpha": 0.4679,
+        "low": 0.4626,
+        "high": 0.4727
+      },
+      {
+        "rows_per_unit": 4,
+        "units": 2104,
+        "observed": 8416,
+        "alpha": 0.1065,
+        "low": 0.0972,
+        "high": 0.1203
+      },
+      {
+        "rows_per_unit": 5,
+        "units": 17910,
+        "observed": 89550,
+        "alpha": 0.2184,
+        "low": 0.2142,
+        "high": 0.2236
+      }
+    ]
+  },
+  "ceilings_by_rows": {
+    "goemotions_28": [
+      {
+        "k_coders_per_unit": 3,
+        "units": 22741,
+        "strict": {
+          "trials": 37292,
+          "accuracy": 0.593
+        },
+        "tie_broken": {
+          "trials": 68223,
+          "accuracy": 0.5199
+        },
+        "tie_share": 0.4534,
+        "rows_per_unit": 3,
+        "units_dropped_incomplete": 14594
+      },
+      {
+        "k_coders_per_unit": 5,
+        "units": 9014,
+        "strict": {
+          "trials": 30159,
+          "accuracy": 0.338
+        },
+        "tie_broken": {
+          "trials": 45070,
+          "accuracy": 0.2653
+        },
+        "tie_share": 0.3308,
+        "rows_per_unit": 5,
+        "units_dropped_incomplete": 8896
+      }
+    ],
+    "goemotions_5": [
+      {
+        "k_coders_per_unit": 3,
+        "units": 37335,
+        "strict": {
+          "trials": 68250,
+          "accuracy": 0.718
+        },
+        "tie_broken": {
+          "trials": 112005,
+          "accuracy": 0.588
+        },
+        "tie_share": 0.3907,
+        "rows_per_unit": 3,
+        "units_dropped_incomplete": 0
+      },
+      {
+        "k_coders_per_unit": 5,
+        "units": 17910,
+        "strict": {
+          "trials": 73232,
+          "accuracy": 0.5013
+        },
+        "tie_broken": {
+          "trials": 89550,
+          "accuracy": 0.4645
+        },
+        "tie_share": 0.1822,
+        "rows_per_unit": 5,
+        "units_dropped_incomplete": 0
+      }
+    ]
+  },
+  "coder_curve": {
+    "goemotions_28": [
+      {
+        "coders_per_unit": 2,
+        "units": 17910,
+        "ratings": 30474,
+        "alpha": 0.0974,
+        "low": 0.0906,
+        "high": 0.1051,
+        "interval_width": 0.0145
+      },
+      {
+        "coders_per_unit": 3,
+        "units": 17910,
+        "ratings": 45843,
+        "alpha": 0.099,
+        "low": 0.094,
+        "high": 0.1036,
+        "interval_width": 0.0095
+      },
+      {
+        "coders_per_unit": 4,
+        "units": 17910,
+        "ratings": 61053,
+        "alpha": 0.1016,
+        "low": 0.0977,
+        "high": 0.1059,
+        "interval_width": 0.0082
+      },
+      {
+        "coders_per_unit": 5,
+        "units": 17910,
+        "ratings": 76337,
+        "alpha": 0.1008,
+        "low": 0.0971,
+        "high": 0.1041,
+        "interval_width": 0.007
+      }
+    ],
+    "goemotions_5": [
+      {
+        "coders_per_unit": 2,
+        "units": 17910,
+        "ratings": 35820,
+        "alpha": 0.2146,
+        "low": 0.2057,
+        "high": 0.2237,
+        "interval_width": 0.018
+      },
+      {
+        "coders_per_unit": 3,
+        "units": 17910,
+        "ratings": 53730,
+        "alpha": 0.2149,
+        "low": 0.2082,
+        "high": 0.2211,
+        "interval_width": 0.0129
+      },
+      {
+        "coders_per_unit": 4,
+        "units": 17910,
+        "ratings": 71640,
+        "alpha": 0.2199,
+        "low": 0.2145,
+        "high": 0.225,
+        "interval_width": 0.0105
+      },
+      {
+        "coders_per_unit": 5,
+        "units": 17910,
+        "ratings": 89550,
+        "alpha": 0.2184,
+        "low": 0.2135,
+        "high": 0.2227,
+        "interval_width": 0.0092
+      }
+    ]
+  },
+  "planning": {
+    "analytical": [
+      {
+        "smallest_prevalence": 0.341,
+        "note": "neutral, the largest category",
+        "summary": "Sample-size plan (minimum_alpha)\nGenerator: krippendorff_analytical\nMeasurement: nominal\n  Planned units: 23, coders/unit: 3, pairable values: 67\n  Significance: 0.050 (two-sided confidence=0.900)\nParameters:\n  alpha_min: 0.667\n  smallest_prevalence: 0.341\n  missing: 0.000\nNotes:\n  - Analytical rule derived for two-coder nominal agreement treating pairable values as independent across coders (Krippendorff, 2011, Table 1; Bloch & Kraemer, 1989).\n  - With 3 or more coders per unit, ratings on the same unit are dependent; use plan_alpha() for cluster-aware simulation planning.",
+        "planned_units": 23
+      },
+      {
+        "smallest_prevalence": 0.1,
+        "note": "a mid-frequency label",
+        "summary": "Sample-size plan (minimum_alpha)\nGenerator: krippendorff_analytical\nMeasurement: nominal\n  Planned units: 58, coders/unit: 3, pairable values: 172\n  Significance: 0.050 (two-sided confidence=0.900)\nParameters:\n  alpha_min: 0.667\n  smallest_prevalence: 0.100\n  missing: 0.000\nNotes:\n  - Analytical rule derived for two-coder nominal agreement treating pairable values as independent across coders (Krippendorff, 2011, Table 1; Bloch & Kraemer, 1989).\n  - With 3 or more coders per unit, ratings on the same unit are dependent; use plan_alpha() for cluster-aware simulation planning.",
+        "planned_units": 58
+      },
+      {
+        "smallest_prevalence": 0.032,
+        "note": "grief, the rarest label",
+        "summary": "Sample-size plan (minimum_alpha)\nGenerator: krippendorff_analytical\nMeasurement: nominal\n  Planned units: 169, coders/unit: 3, pairable values: 507\n  Significance: 0.050 (two-sided confidence=0.900)\nParameters:\n  alpha_min: 0.667\n  smallest_prevalence: 0.032\n  missing: 0.000\nNotes:\n  - Analytical rule derived for two-coder nominal agreement treating pairable values as independent across coders (Krippendorff, 2011, Table 1; Bloch & Kraemer, 1989).\n  - With 3 or more coders per unit, ratings on the same unit are dependent; use plan_alpha() for cluster-aware simulation planning.",
+        "planned_units": 169
+      }
+    ],
+    "simulation": {
+      "question": "a rewritten rubric that reaches alpha=0.70; 3 coders per unit",
+      "summary": "Sample-size plan (minimum_alpha)\nGenerator: latent_class_simulation\nMeasurement: nominal\n  Planned units: 980, coders/unit: 3\n  Power: target=0.800, achieved=0.834 (confidence=0.950, one-sided significance=0.025)\nParameters:\n  alpha: 0.700\n  alpha_min: 0.667\n  scheme: units\n  method: percentile\n  errors: random\n  missing: 0.000\n  failures: 0.000\n  hard_share: 0.000\n  hard_penalty: 0.250\n  cluster_size: 1\n  cohesion: 0.000\n  rho: 0.000\n  hard_failures: 0.000\n  n_sim: 120\n  n_resamples: 400\nEvaluated power curve:\n  n_units=539 (clusters=539): empirical=0.500, fitted=0.513, undefined=0.000, mean_width=0.063\n  n_units=603 (clusters=603): empirical=0.567, fitted=0.575, undefined=0.000, mean_width=0.059\n  n_units=671 (clusters=671): empirical=0.633, fitted=0.635, undefined=0.000, mean_width=0.056\n  n_units=743 (clusters=743): empirical=0.700, fitted=0.692, undefined=0.000, mean_width=0.053\n  n_units=818 (clusters=818): empirical=0.775, fitted=0.745, undefined=0.000, mean_width=0.051\n  n_units=897 (clusters=897): empirical=0.792, fitted=0.792, undefined=0.000, mean_width=0.049\n  n_units=909 (clusters=909): empirical=0.800, fitted=0.799, undefined=0.000, mean_width=0.048\n  n_units=980 (clusters=980): empirical=0.817, fitted=0.834, undefined=0.000, mean_width=0.046",
+      "planned_units": 980,
+      "elapsed_s": 34.6
+    },
+    "elapsed_s": 34.6
+  },
+  "adjudication": {
+    "concentration": {
+      "goemotions_28": {
+        "top_1pct": {
+          "units": 580,
+          "share_of_observation_mass": 0.027
+        },
+        "top_5pct": {
+          "units": 2901,
+          "share_of_observation_mass": 0.1273
+        },
+        "top_10pct": {
+          "units": 5801,
+          "share_of_observation_mass": 0.243
+        },
+        "top_25pct": {
+          "units": 14503,
+          "share_of_observation_mass": 0.5275
+        }
+      },
+      "goemotions_5": {
+        "top_1pct": {
+          "units": 580,
+          "share_of_observation_mass": 0.026
+        },
+        "top_5pct": {
+          "units": 2901,
+          "share_of_observation_mass": 0.1248
+        },
+        "top_10pct": {
+          "units": 5801,
+          "share_of_observation_mass": 0.2375
+        },
+        "top_25pct": {
+          "units": 14503,
+          "share_of_observation_mass": 0.5137
+        }
+      }
+    },
+    "queue": {
+      "goemotions_28": [
+        {
+          "unit_id": "eehqkua",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "No problem! Glad to help."
+        },
+        {
+          "unit_id": "edgjsvn",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "that is the most obnoxious chant ever the chiefs do it too"
+        },
+        {
+          "unit_id": "ed4r98y",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Be glad you don't know the answer."
+        },
+        {
+          "unit_id": "eetplj6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This post and thread are killing me"
+        },
+        {
+          "unit_id": "efgu75e",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "IL is working double OT now to catch up to all that retardedness. They want ammo serialized ffs."
+        },
+        {
+          "unit_id": "edj56zj",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Just got done reading that part. Even [NAME] saw it in her dream and she never knows shit."
+        },
+        {
+          "unit_id": "ee650ob",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "wow that is MINT"
+        },
+        {
+          "unit_id": "ef4qvwh",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I envy flippers, but am in Canada where postage is so high, shipping would eat any profit."
+        },
+        {
+          "unit_id": "edgtzu0",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "yeah it's not like the subreddit is filled with that super-unique criticism . \"anyone who disagrees with me is a fanboy!!\""
+        },
+        {
+          "unit_id": "eewph9r",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I would gladly commit insurance fraud to save my child."
+        },
+        {
+          "unit_id": "eeysedx",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "yep, I witnessed a broken blood vessel in the eye from stifling a sneeze"
+        },
+        {
+          "unit_id": "ed8jaor",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Well...... can only hope it works out in America\u2019s best interest now"
+        },
+        {
+          "unit_id": "edetqot",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This is reddit, unfortunately it's entirely possible he isn't being sarcastic"
+        },
+        {
+          "unit_id": "eda9a2v",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Going through this, tonight, right now, and it SUCKS"
+        },
+        {
+          "unit_id": "ef6fxj6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Sucks when people misunderstand philosophy right"
+        },
+        {
+          "unit_id": "eek42tb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "my first thought as well. they look completely recognizable to me."
+        },
+        {
+          "unit_id": "edcs5yu",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "You're not short. You're the perfect height for a short girlfriend."
+        },
+        {
+          "unit_id": "edwxs65",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "We aren\u2019t done until we are mathematically eliminated. Always hold out hope"
+        },
+        {
+          "unit_id": "edw4reb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Read decrease at first and thought \"Oh boy, reddit is gonna love this one\""
+        },
+        {
+          "unit_id": "ed60yz3",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This is why I have trust issues"
+        },
+        {
+          "unit_id": "edxduqv",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I like it so far I\u2019d heard of it ages ago just never got round to watching it."
+        },
+        {
+          "unit_id": "ee7xatm",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Awesome. But not good awesome.. awesome the way nuclear bombs and hurricanes are awesome."
+        },
+        {
+          "unit_id": "edp6oa6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "[NAME] spam them till they bleed out."
+        },
+        {
+          "unit_id": "edhs9hb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "False false false It's about having a good group of friends to go out with and knowing the right places to go to meet new people."
+        },
+        {
+          "unit_id": "ed4b924",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "[NAME] the curse is real. This ones on you LeBatard."
+        },
+        {
+          "unit_id": "eep2csd",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "ROI for that is too low. Truth is customers are willing to put up with shitty employees."
+        },
+        {
+          "unit_id": "efejctc",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Happy cake day !"
+        },
+        {
+          "unit_id": "ed4fewz",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Wow, someones lived a sheltered life."
+        },
+        {
+          "unit_id": "eemedcb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Made one while back, very messy. I'll stick to mop..."
+        },
+        {
+          "unit_id": "ee8no6q",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "But beat the warriors Celtics and rockets. Pistons love messing with our emotions"
+        },
+        {
+          "unit_id": "eeeu70k",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I will never be able to comprehend that beautiful flick into a headshot hanzos seem to do."
+        },
+        {
+          "unit_id": "efdceca",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "yeah my face goes numb in 20 degrees and lower windchill, I can't even imagine how I would feel in that!"
+        },
+        {
+          "unit_id": "eems57y",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yeah, sometimes you just remember stuff! It's a little weird to thank yourself publicly, but why not?"
+        },
+        {
+          "unit_id": "eeucruv",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "From what I understand it's effectively an authoritarian state right now."
+        },
+        {
+          "unit_id": "edwui9i",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "When someone is that crazy, it's probably best to deescalate and go about your day rather than risk them doing something truly crazy. "
+        },
+        {
+          "unit_id": "ee8xgsg",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "[NAME] hates us man. He\u2019s a stone cold killer."
+        },
+        {
+          "unit_id": "eex0b2y",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I keep forgetting she won! Just goes Bob Alaska Aquaria for me until I\u2019m reminded!"
+        },
+        {
+          "unit_id": "ed7a9y8",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "How is it a risk to the vaccinated kids?"
+        },
+        {
+          "unit_id": "eer2b4v",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Sure but its exclusion isn't some big travesty"
+        },
+        {
+          "unit_id": "edfrawt",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Welcome to the NFC Payoffs -Life long Vikings Fan-"
+        },
+        {
+          "unit_id": "ef9iulg",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Kind of telling that I haven't received a response really"
+        },
+        {
+          "unit_id": "eelpaoa",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Hes literally making 15 an hour"
+        },
+        {
+          "unit_id": "eenjiey",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Wow my wh had toxic friends too"
+        },
+        {
+          "unit_id": "eel6a4r",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "My bad on the phrasing, it\u2019s more of a hole with a vent cover "
+        },
+        {
+          "unit_id": "ed9h959",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "By the end I was I hysterics. Not a single reply from the wife too."
+        },
+        {
+          "unit_id": "eeijs1a",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This would just be to make it on/off, [why make it look even more amazing."
+        },
+        {
+          "unit_id": "eeazj1o",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "> but it isn't just motivated in hate Selfishness and greed, then? The need to dominate in order to feel powerful?"
+        },
+        {
+          "unit_id": "efdsu5w",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That fool does not look like it has been in the oven. It looks like they made a foil bowl and poured whatever that is in there."
+        },
+        {
+          "unit_id": "eddh9t6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Probably because they are trying to talk about the issues that \"corporate dems\" tend to ignore. "
+        },
+        {
+          "unit_id": "edkv76q",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I doubt it, serial killers enjoy killing, the stuff they do afterwards is just the icing on the cake for them. "
+        },
+        {
+          "unit_id": "ef5s1n6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Will the RNG fuck me as with XCOM?"
+        },
+        {
+          "unit_id": "ed74czc",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "She wants to connect, alright. With your wallet."
+        },
+        {
+          "unit_id": "eeqi8r7",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Let go or you will be dragged"
+        },
+        {
+          "unit_id": "eejfjoa",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That's professor [NAME] to you, savage!"
+        },
+        {
+          "unit_id": "eelp1r7",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This sounds rough"
+        },
+        {
+          "unit_id": "eeuy61l",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "The grass pupper looks so clean and fluffy!"
+        },
+        {
+          "unit_id": "ee0tlcd",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "football is my best cope. its like chess to me"
+        },
+        {
+          "unit_id": "ed1f2ae",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I remember one of my friends was ~~super~~ into this in High School. It was super weird."
+        },
+        {
+          "unit_id": "eehwcsw",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Harder than you think? Not to be super morbid but uh - if someone wants to truly die, it won\u2019t be a failed attempt."
+        },
+        {
+          "unit_id": "ed3ufus",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "My relationship ended the first morning of 2019...Crazy way to start the New Year"
+        },
+        {
+          "unit_id": "eeqvvxa",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Well at least we got to see Detroit miss an open goal..."
+        },
+        {
+          "unit_id": "edy66p8",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I mean it's not wrong"
+        },
+        {
+          "unit_id": "eey629w",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I don\u2019t know anybody of 22 who gets 10 hours of sleep every night"
+        },
+        {
+          "unit_id": "eet386q",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "You mean like how Skyrim is only good because of all the mods? Lol"
+        },
+        {
+          "unit_id": "efd9puo",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Here's a gun \"oh good something to beat it with\""
+        },
+        {
+          "unit_id": "ed02nla",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "We are killing this planet"
+        },
+        {
+          "unit_id": "edwmq9v",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "You got the law all wrong..."
+        },
+        {
+          "unit_id": "ef5idor",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I want to call bs on this after smelling my boyfriend's. Have to leave the room whenever he lets one out..."
+        },
+        {
+          "unit_id": "edo21ts",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I'm not sure the game is balanced with always having access to healing or bouncing from lane. Much harder to wear down a hero."
+        },
+        {
+          "unit_id": "edyvoch",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Not good idea, unless you mean \"money\" as gold. She would ruin it with inflation."
+        },
+        {
+          "unit_id": "eeo4py6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "She can be crazy fo sho"
+        },
+        {
+          "unit_id": "edf5mde",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "As you can see in the second half, it's not like he's completely without ability to score or drive and kick. It'll come! "
+        },
+        {
+          "unit_id": "ed74f9c",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "44 is chilly. I'm in Colorado and we were single digits earlier in the week so 50 today was like a heatwave! Stay warm ;)"
+        },
+        {
+          "unit_id": "edg7cdt",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Some people would be too ashamed to speak up though"
+        },
+        {
+          "unit_id": "ed3ejdx",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Good lord, that 'chandelier' made entirely out of antlers is pretty ridiculous \ud83d\udc40 "
+        },
+        {
+          "unit_id": "eere8wx",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That was at Nats Park. I remember that poor guy."
+        },
+        {
+          "unit_id": "eewwnt7",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Maybe that is where the confusion lies: Vaccines don\u2019t make a child AUtistic, they make them AUstralian."
+        },
+        {
+          "unit_id": "eedllbg",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Don't worry, you'll get to keep your same plan. It'll just double in price."
+        },
+        {
+          "unit_id": "eeb4zdg",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "You're going NOWHERE! Edit: [NAME]"
+        },
+        {
+          "unit_id": "ee0add4",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "We weren't just husband and wife, we were best friends (i thought)"
+        },
+        {
+          "unit_id": "edzdwxi",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I didn't think it was that bad tbh"
+        },
+        {
+          "unit_id": "eesit6h",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I don't see anything about harassment in that statement. Weird."
+        },
+        {
+          "unit_id": "eeaj81v",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I made the big time!"
+        },
+        {
+          "unit_id": "ef9fyys",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yes, at home recuperating from a fractured ankle. "
+        },
+        {
+          "unit_id": "ed6687b",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "When I play duel for fun I usually go attack speed GEB xD"
+        },
+        {
+          "unit_id": "eddjchm",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Welcome to the subreddit!"
+        },
+        {
+          "unit_id": "ee4n8x6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I think girls are interested in kinky things. Depends how kinky, but every kink has an audience, and women are pretty sexual creatures once comfortable "
+        },
+        {
+          "unit_id": "edfqeda",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I guess that was a compromise with that native sarong that he likes to wear."
+        },
+        {
+          "unit_id": "een13oi",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Already have one of those, mate :) just looking for a good replacement so I can continue using my [NAME]"
+        },
+        {
+          "unit_id": "eeefbpu",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Laid there until he was done.. don't you feel abused?"
+        },
+        {
+          "unit_id": "edimfkd",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That gives me flashbacks to when my mom used to record me crying because she thought it was funny. Ugh."
+        },
+        {
+          "unit_id": "edd445c",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yes. I often dream of death or further isolation"
+        },
+        {
+          "unit_id": "eeb9rae",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "People feeling bad for [NAME], but he did this to himself teaming up with [NAME]. /s"
+        },
+        {
+          "unit_id": "ef9xe72",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Maybe it is offended which is why he commented in the first place"
+        },
+        {
+          "unit_id": "ee9rdpv",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I believe [NAME] only has control over if the speech is held inside the House of Representatives, not if it will be held in some other place."
+        },
+        {
+          "unit_id": "edt1fga",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "But in the end, it doesn\u2019t even matter"
+        },
+        {
+          "unit_id": "edxxspz",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I like how you can see how it really looks with the minimap"
+        },
+        {
+          "unit_id": "ef3hfp7",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "She's a complete nut but she's def a good one"
+        },
+        {
+          "unit_id": "eefwj4e",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "When will this copypasta die, it must be going strong for 10 years"
+        },
+        {
+          "unit_id": "ef2xrue",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Young [NAME] works to hard for his name to be slandered like this."
+        },
+        {
+          "unit_id": "ee8zkep",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "No, it's the curds, they just feel really strange in my mouth."
+        },
+        {
+          "unit_id": "eeqo97d",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "lmao ok buddy good luck with those demonstrably false statements in future"
+        },
+        {
+          "unit_id": "ee1mg4d",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Okay I kind of misread that as \u201cbe with him\u201d, but my point still stands."
+        },
+        {
+          "unit_id": "eeyoenm",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Wow I\u2019m dealing with this too been blocked for a while miss them tremendously but no dice only choice is moving on"
+        },
+        {
+          "unit_id": "edd2r53",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I was just busting chops. Glad to hear your health is better. I think you've inspired a post on r/intj my friend. Stay tuned."
+        },
+        {
+          "unit_id": "ed37e40",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "There is no Ana meta. Pro meta atm is Zen GOATS mirror match"
+        },
+        {
+          "unit_id": "eelh64o",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Hyelp! There's been an accident!"
+        },
+        {
+          "unit_id": "edirxz6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "[NAME] goes to insults when you have nothing smart to say. goodbye"
+        },
+        {
+          "unit_id": "edwyt5h",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Wow! You are lucky to have survived!"
+        },
+        {
+          "unit_id": "edmyqop",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Dont call your self pansexual if you've never deepthroted a pan."
+        },
+        {
+          "unit_id": "efh33m0",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That's gotta cut deep!"
+        },
+        {
+          "unit_id": "edlpr9c",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Oh I forgot how gross [NAME] can be"
+        },
+        {
+          "unit_id": "edm5uz0",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I feel like [NAME] would be upset about this too"
+        },
+        {
+          "unit_id": "eera571",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Ok, so don't report anything then and keep whining on Reddit about it. That will surely help."
+        },
+        {
+          "unit_id": "edfmaua",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "YES YES YES VERY EPIC"
+        },
+        {
+          "unit_id": "efbkene",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Both are weird."
+        },
+        {
+          "unit_id": "eegc94t",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Nah, I'm a straight girl infiltrating this sub because the memes are so spicy"
+        },
+        {
+          "unit_id": "ee3f6wc",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "yeah i guess being a sexually unsuccessful giant dweeb is being red pilled"
+        },
+        {
+          "unit_id": "ee8t2u6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I swear, I don't know where the bombs are! Only the miners know that!"
+        },
+        {
+          "unit_id": "edb4ig6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Not relatable I am not cool in public"
+        },
+        {
+          "unit_id": "edsazhn",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Also worth noting that OP was the racist, violent instigator in that situation."
+        },
+        {
+          "unit_id": "edaq8rh",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That CAT driver needs to be held accountable. Lucky he didn\u2019t kill someone."
+        },
+        {
+          "unit_id": "eetogrh",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "No guns = no gun violence! How come no one has ever thought of this before!"
+        },
+        {
+          "unit_id": "efdd6ci",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Oh look a [NAME] flair why am I not surprised"
+        },
+        {
+          "unit_id": "ed4k685",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Haters gonna hate that which they don't understand."
+        },
+        {
+          "unit_id": "eeqdi25",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "/u/allegedlynerdy is referring to China not Russia, as obviously Russia is not \u201creligion free,\u201d but atheist China is still very homophobic."
+        },
+        {
+          "unit_id": "eennjfg",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Even assuming that it's possible to take nothing, god DAMN I feel bad for anyone that has to look at the second dude's head during sex"
+        },
+        {
+          "unit_id": "eehabdl",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Dying because of too much vitamin c sounds odd, since it's water soluble iirc"
+        },
+        {
+          "unit_id": "efbaetc",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "The day I get the phone call: \"your Nmom/Ndad/Nbrother have passed away.\" \"Fuuuuuuuuuuucking ***FINALLY***\""
+        },
+        {
+          "unit_id": "edm9chh",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "ok, im sorry"
+        },
+        {
+          "unit_id": "ed0a9kb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Dance with the devil by immortal technique Honestly one of the most messed up rap songs they will ever hear."
+        },
+        {
+          "unit_id": "edejkal",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Some of us disagree with the socially constructed sexual binary concerning how we were assigned at birth."
+        },
+        {
+          "unit_id": "efg59i9",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "what has helped me was to figure out the root cause of the anger and address those feelings rather than hold onto the anger."
+        },
+        {
+          "unit_id": "edjqig9",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This person is being a killjoy but there is a difference between being a killjoy and acting smart."
+        },
+        {
+          "unit_id": "edxylg9",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Did the same thing more than 20 years ago and I still think about it periodically. Brutal."
+        },
+        {
+          "unit_id": "efcielk",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "> Suggestions like this are why Blizzard don't take their own community seriously. This should be this sub's slogan."
+        },
+        {
+          "unit_id": "ee67y3p",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "No thanks, I prefer my [NAME] with red laser-swords."
+        },
+        {
+          "unit_id": "eehogqo",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "My favorite kind of chilled delectable from Georgia. Sort of like candy apples, but crunchier. "
+        },
+        {
+          "unit_id": "eerjw6c",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "As an [NAME], I expected something different."
+        },
+        {
+          "unit_id": "ee3le0x",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Not enough power, need at least 85 power, preferably 90+ to compete in 18"
+        },
+        {
+          "unit_id": "edzsalc",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Please keep making them mad"
+        },
+        {
+          "unit_id": "eeyl128",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "LMAO why are [NAME] so bad at this primarying thing. [NAME] and [NAME] are both gonna win their primaries at this point."
+        },
+        {
+          "unit_id": "edwv958",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "If it comes out that [NAME] or [NAME] were sexual predetors I am going to be pretty god damn upset."
+        },
+        {
+          "unit_id": "efh2h3o",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Ah that video"
+        },
+        {
+          "unit_id": "edw4pn8",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "An MRI would be infinitely more entertaining."
+        },
+        {
+          "unit_id": "edeqmkt",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "You are not well-informed. Their policy is in accordance with language used in ITS OWN platform, not elsewhere. So no."
+        },
+        {
+          "unit_id": "ee5qu16",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I feel like I saw this literally last week, these reposts are getting adventurous lads "
+        },
+        {
+          "unit_id": "ed75g03",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "GG Chicago, [NAME] played out of his damn mind tonight"
+        },
+        {
+          "unit_id": "efb68h1",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "The fact that he allowed himself to be bullied and pressured means he obviously lacks the courage of his convictions and should step down"
+        },
+        {
+          "unit_id": "edodrlz",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Wouldn't it be better if it was like 2017. More OL available later on for us."
+        },
+        {
+          "unit_id": "eeyj6tp",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I like how they\u2019re not facing each other."
+        },
+        {
+          "unit_id": "ee28uy4",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I bet if anyone else had his condition without being a Veteran would have served some sort of punishment."
+        },
+        {
+          "unit_id": "ed0aqez",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Honestly not mad at that lineup at all. Let's make it happen VH1!"
+        },
+        {
+          "unit_id": "edv4dhi",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Not his fault [NAME] got butterfingers."
+        },
+        {
+          "unit_id": "ed3r9ha",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I'd have to really think about BEST, but off the top of my head [NAME] EASILY is better then [NAME]."
+        },
+        {
+          "unit_id": "eei44zs",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "We may destroy the rest of the world in the process."
+        },
+        {
+          "unit_id": "ed2xpwm",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Baby steps and patience with yourself!"
+        },
+        {
+          "unit_id": "ed0brlz",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I know. Maybe if they realize this, they'll stop using that app."
+        },
+        {
+          "unit_id": "eduvro7",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Damn, maybe its just the facial expression, but she looks exhausted :/"
+        },
+        {
+          "unit_id": "eew1myb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "It's not conceited at all. We artists put fragments of ourselves into our work, either intentionally or otherwise. You have every right to be upset. "
+        },
+        {
+          "unit_id": "edem4zy",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Ugh I did this at a work conference and ran straight into the guest speaker. The flashbacks are rough, probably for her too I imagine. "
+        },
+        {
+          "unit_id": "ee53yai",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "yeah its cool"
+        },
+        {
+          "unit_id": "ef2ciud",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Not terribly many of those jumping fences in the UK I think. :P"
+        },
+        {
+          "unit_id": "eersdlb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I think the Chiefs need to get [NAME] so their defense is weak enough for us to beat them"
+        },
+        {
+          "unit_id": "ee5nn7b",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Solid. Giving the other customer sauces for free was especially petty, I like."
+        },
+        {
+          "unit_id": "ed3aiug",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That proposed sub name took me way too long to figure out ."
+        },
+        {
+          "unit_id": "eeca7do",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "It took you a month to answer and every single word is wrong. That's almost an accomplishment."
+        },
+        {
+          "unit_id": "eexipxz",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Unreal Engine is terrible for MMOs, yet devs keep using it."
+        },
+        {
+          "unit_id": "edfglh7",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Honestly I would have no idea if it weren't for the logo. This is unholy."
+        },
+        {
+          "unit_id": "edadqba",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Me when I spent 90% of the art exam time finishing the head and need to rush the rest of the body."
+        },
+        {
+          "unit_id": "eeg30z7",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "good thing it was our only car and we worked hard to get it"
+        },
+        {
+          "unit_id": "eeex10f",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yeah I just saw that. The wheels are turnin' :)"
+        },
+        {
+          "unit_id": "ef9veb0",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I think the use of taxpayer money was a secondary point behind the potential government use of an actor to mislead."
+        },
+        {
+          "unit_id": "ed9kmbb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "All I want to do is stuff my face with pizza but when you cut you gotta commit"
+        },
+        {
+          "unit_id": "edv7kav",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "My reaction was a dejected \"ahhhh damn.....\""
+        },
+        {
+          "unit_id": "edy15kp",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This pretty boy didn't meet [NAME] ! That's why he's still full of life !"
+        },
+        {
+          "unit_id": "effele1",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "[NAME] I hate when people rhyme things for no reason"
+        },
+        {
+          "unit_id": "ef4ul60",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Reads the title... so what? Reads the rest... oh. OH. Always nice to see reverse clickbait"
+        },
+        {
+          "unit_id": "ef26ul5",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Maybe you should try learning more about a situation besides repeating what you heard from the government before you cheer for American coup"
+        },
+        {
+          "unit_id": "efaacig",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "One you don't like. It keeps messing up your contacts as well."
+        },
+        {
+          "unit_id": "ee3xjtp",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I feel [NAME] and [NAME] got off the boat but that's just my opinion though."
+        },
+        {
+          "unit_id": "eei0qli",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Np! Good luck!!"
+        },
+        {
+          "unit_id": "eeptyor",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I thought they were butt fugly"
+        },
+        {
+          "unit_id": "eea0lre",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yeah right, like other government look to [NAME] to learn something our politics is hot mess won't happen, will stay a dream I guess"
+        },
+        {
+          "unit_id": "edrkl7s",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I might be wrong about the details. But it is odd."
+        },
+        {
+          "unit_id": "efg35wk",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "No, you were not stupid. You were young and vulnerable, and they took advantage of that."
+        },
+        {
+          "unit_id": "eev2kb9",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I can relate, and I blame sexual tension because of it."
+        },
+        {
+          "unit_id": "ee4h3c5",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "From my experience minoxidil only stops loss, unfortunately it doesn't encourage new growth"
+        },
+        {
+          "unit_id": "effq5ll",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I\u2019m seeing \u2018bad gateway\u2019, not the maintenance page. "
+        },
+        {
+          "unit_id": "ee413ir",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "if you know the names of your applications you can use spotlight to find them. 10 times faster than going through a folder or using launch pad"
+        },
+        {
+          "unit_id": "eed5tvz",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "It would definitely suck!!"
+        },
+        {
+          "unit_id": "eep0gy0",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "the problem is that it's arbitrary. USA already has too high standards for immigration"
+        },
+        {
+          "unit_id": "ed9sdxg",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I'm so glad my dog hasn't figured out how to jump the 6' fence."
+        },
+        {
+          "unit_id": "ed8q9k6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "It's actually just the [NAME] they hate. [NAME] is just their current object of scorn"
+        },
+        {
+          "unit_id": "ed8649i",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "They\u2019re more just controversial opinions, not unpopular ones. "
+        },
+        {
+          "unit_id": "edv6fo2",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "They also oftentimes are not friendly environments for women and queer folk in my experience"
+        },
+        {
+          "unit_id": "ed5r62e",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "The last Super Bowl Champion your dad saw was the New York Football Giants. Take solace in that. Sorry for your loss, friend."
+        },
+        {
+          "unit_id": "ed5c0b5",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I mean, yeah, [NAME] and Pedophiles are two different kinds of immensely awfuls, one is just slightly slimier, in my reasonable opinion."
+        },
+        {
+          "unit_id": "edx29it",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I got used to it with Voltron, but I still yet to watch the last season."
+        },
+        {
+          "unit_id": "ednn9dr",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.9340484587443388e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "It sounds like you\u2019re enzyme deficient, I\u2019ve never heard of someone becoming sensitive to a drug from using it "
+        }
+      ],
+      "goemotions_5": [
+        {
+          "unit_id": "eefopz9",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "And what do you think the most important issues are? This one seems fairly fucking important."
+        },
+        {
+          "unit_id": "ee0b8qa",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Bye that's it for me. I'ts all over."
+        },
+        {
+          "unit_id": "eddh27s",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yeah, I might have used the wrong word."
+        },
+        {
+          "unit_id": "efh59d6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I've had all this... except for the last part."
+        },
+        {
+          "unit_id": "edc3oxs",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I\u2019m guessing you\u2019re talking about when I burned my arm. 2nd degree and luckily no scaring"
+        },
+        {
+          "unit_id": "edwnlg6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "While we certainly have these people, we also have an election coming up which makes me suspicious of this group."
+        },
+        {
+          "unit_id": "eebb2ck",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "If you don't understand that question then you be receptive to any of my ideas."
+        },
+        {
+          "unit_id": "efdyfr6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "They can be upset about both. Believe me, I've heard the lecture about how Catholicism is a cult and the abortion tirade in the same sitting."
+        },
+        {
+          "unit_id": "eeab41c",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "If the restaurant had only been around for 20 years clearly he\u2019s mistaken when he claimed he\u2019d been coming there for 40"
+        },
+        {
+          "unit_id": "eeas4fb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I can't imagine it's going to be easy to come to the realization that your parents murdered your brother."
+        },
+        {
+          "unit_id": "ee3bmo3",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This gives me anxiety and heartburn just looking at it!"
+        },
+        {
+          "unit_id": "edkuxit",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Definitely teased you ;) I think it was punishment for lifting at 8 instead of 5 this morning Prez."
+        },
+        {
+          "unit_id": "ef4vhz8",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I don't think either of them took that bump outside any worse than the other. That was jarring."
+        },
+        {
+          "unit_id": "ef6mwqy",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Oh and I forgot to say HAPPY BIRTHDAY!!"
+        },
+        {
+          "unit_id": "eerot5c",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Sounds like you may be demisexual? I know I am. Just wouldn't be able to be casually intimate with someone personally"
+        },
+        {
+          "unit_id": "eezdmnb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That comment about \"kill him with kindness\" was kinda unnecessary. How about just kindness for kindness sake? lol"
+        },
+        {
+          "unit_id": "edbj9hn",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This is way too far down. Probably the quickest 3 hour movie I\u2019ve ever seen. Totally engrossing."
+        },
+        {
+          "unit_id": "eew4e9a",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "yea he had 6 assists which created 13 points, if he had 13 points and no assists people would be calling it a great game for him"
+        },
+        {
+          "unit_id": "edd7mc3",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I don't think so. I think he is courting a secular crowd of young confused secular people searching for meaning in their lives."
+        },
+        {
+          "unit_id": "ed5ttja",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "need to stop over reacting about *everything*."
+        },
+        {
+          "unit_id": "eerr224",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "dude - just get the hell outta CA ! there's plenty of other states without the immigration problem rampant in frickin california..."
+        },
+        {
+          "unit_id": "eeyjdi7",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Honestly don't know why they are still working so hard on this trade, really need another starter."
+        },
+        {
+          "unit_id": "ede4o2v",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "would you kiss a girl if you're drunk tho? Edit : why the downvotes? It's just a question, geez"
+        },
+        {
+          "unit_id": "eezi4ic",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "What's wrong with that? [NAME] scandal is funny but not something to focus on in 2020."
+        },
+        {
+          "unit_id": "eeo40ko",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I was actually thinking about that during tonight's episode. I don't think the show would last long without [NAME] though."
+        },
+        {
+          "unit_id": "edvaj97",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Oh, I'm dying to know if you noticed any reaction from him!"
+        },
+        {
+          "unit_id": "edqdqpy",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Funny because I only owe 20k... I guess no one told these kids community college exists."
+        },
+        {
+          "unit_id": "edyr0h4",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Perm what? Seems like it\u2019s like permanent virginity with a haircut lookin like that"
+        },
+        {
+          "unit_id": "eev3xqs",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I think the teacher was right though. Money would make a terrible aggregate."
+        },
+        {
+          "unit_id": "ee47dou",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "It's the first two themes in the themes section lol - what game did you get :)"
+        },
+        {
+          "unit_id": "ednza02",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Crazy how before the offseason everyone was talking 350-400 mill deals for [NAME] and [NAME] as if that was all but inevitable"
+        },
+        {
+          "unit_id": "eff9fwb",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "it's basically summer here right now. these posts are clueless."
+        },
+        {
+          "unit_id": "eegum9w",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Woooooooooo it took long enough but the UYU boys finally did it and made the league"
+        },
+        {
+          "unit_id": "ed8fv74",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "She is blackmailing him, which is illegal. If she releases the pics, that would also be illegal. How old is/was she?"
+        },
+        {
+          "unit_id": "ees4e9o",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Did someone say [NAME] I love or hate her but I love her don\u2019t @ me"
+        },
+        {
+          "unit_id": "edpsbdn",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Pretty sure they claimed he resisted arrest. If I remember correctly he was just peacefully sitting on the curb when the cops decided he was resisting."
+        },
+        {
+          "unit_id": "edpr67w",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Excuse me, but define what a \"good world\" is"
+        },
+        {
+          "unit_id": "eeqahzr",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "> [NAME] mother allegedly vandalized [NAME] grave, stating that she had ruined her son's life. No...."
+        },
+        {
+          "unit_id": "edx077x",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I'd be more worried about the kids needing eye protection at that point."
+        },
+        {
+          "unit_id": "ee9ivbs",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Here in the UK I\u2019m pretty sure I\u2019ve never seen a taco"
+        },
+        {
+          "unit_id": "ee41n3f",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I don't control the Lib Dems, shockingly."
+        },
+        {
+          "unit_id": "ee4owox",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I have a 1080ti and an i7 8700k and on very fast at 40k bitrate I'm already hitting 50% cpu usage on obs alone, any suggestions?"
+        },
+        {
+          "unit_id": "eegw9dw",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Holy moly. She's terrible. You dodged a bullet honestly"
+        },
+        {
+          "unit_id": "ef1a5hz",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This is the whitest thing I\u2019ve ever seen in my life"
+        },
+        {
+          "unit_id": "eejdsn0",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": ">it should be **illegal** to teach **religion** to young children Do you believe in a separation of church in state though?"
+        },
+        {
+          "unit_id": "ee6ft98",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Exactly. Last year we were saying, \u201cDon\u2019t worry...next year we will get [NAME] or [NAME]. Or both.\u201d What a joke "
+        },
+        {
+          "unit_id": "ee16cep",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Most countries function as a faux democracy I think. Especially in the USA whereby Congress takes lobbyists money it becomes more of an oligarchy"
+        },
+        {
+          "unit_id": "eeiov4c",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Do all you can. Really everything is put in perspective, my work seems very unimportant right now. "
+        },
+        {
+          "unit_id": "effjfum",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Trolls are okay in this sub but let's be more serious here"
+        },
+        {
+          "unit_id": "eeldnnq",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Here's a purple heart for you recapping that! OMG matching romantic scoots I'm cryin'"
+        },
+        {
+          "unit_id": "eczezzv",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Please don\u2019t! Don\u2019t stop fighting! I made it through NY you can too, we all can x"
+        },
+        {
+          "unit_id": "ef2jhkr",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yes and that is very intimidating for me, hence why I need help"
+        },
+        {
+          "unit_id": "efb9v9d",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "When I was maybe 8 I discovered that I liked hot dog buns with just ketchup. I shortly discovered what heartburn was."
+        },
+        {
+          "unit_id": "edfqsv7",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Who are these women messaging [NAME]? He looks like a very average-looking teenager."
+        },
+        {
+          "unit_id": "eesj7jd",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "A little too old to be skateboarding"
+        },
+        {
+          "unit_id": "edndmoa",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I agree with that sentiment. But Doordash is not a job worth doing. I worked for less than minimum wage all summer."
+        },
+        {
+          "unit_id": "edmd4mj",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "[NAME] gets eliminated the 3rd time she's in the bottom so this is wrong and [NAME] would have the best track record if this is true"
+        },
+        {
+          "unit_id": "educzba",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yeah I think it's up near beaches or something, I don't really go up that area "
+        },
+        {
+          "unit_id": "ed0i62x",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Pretty sure I\u2019ve seen this. He swings away with the harness he is wearing. Still looks painful but I think he lives"
+        },
+        {
+          "unit_id": "eenstol",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Ok I tried to search the sub... is it too late to get a flair? It won\u2019t work for me"
+        },
+        {
+          "unit_id": "edfiw49",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Exactly what I was thinking. \"Oh, I'm sorry, let me just undo that for you then\""
+        },
+        {
+          "unit_id": "ee6lj3g",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "My name is [NAME] too. It's so strange hearing my favorite bravolebs say it on TV."
+        },
+        {
+          "unit_id": "eep2flt",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Impact? I'm merely interested in how low you will sink."
+        },
+        {
+          "unit_id": "ed4jda0",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I wouldn't be surprised if the Cheetos dust was coming out of his sweat."
+        },
+        {
+          "unit_id": "eez3l42",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I mean, I try to just avoid grizzly bears, don't you?"
+        },
+        {
+          "unit_id": "eegehss",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "You too! (FYI I accidentally initially replied in a new comment, in case you didn\u2019t see my other reply)"
+        },
+        {
+          "unit_id": "effp7ym",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Maybe they are just horrible people, and because you aren't like them they don't like you. "
+        },
+        {
+          "unit_id": "ed2ry5f",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "He forgot the most important law : Everyone can be stupid, and everyone will be at some point. Although he does illustrate it very well with his article."
+        },
+        {
+          "unit_id": "eezq83l",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Maybe it has something to do with difficulty? I'm playing on hard. Just did another quest in this line, also gave me 407. Weird. "
+        },
+        {
+          "unit_id": "ed6afry",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Sorry, you're going to claim wanting to destroy Israel is completely fine? And the rabbi in question seems to be in bed with Holocaust deniers?"
+        },
+        {
+          "unit_id": "eexraon",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Where are all the memes about tops ending up with another top? Cause trust me, it sucks just as much, if not more. "
+        },
+        {
+          "unit_id": "ed5w5wr",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I think you'll find that dating is really difficult for poly men. It's the biggest reason why I'm monogamous."
+        },
+        {
+          "unit_id": "eerm4we",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Good [NAME], what a waste of [NAME] time. Wait, is [NAME] a nutritionist?? WUT?"
+        },
+        {
+          "unit_id": "edgscir",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This sent chills down my spine. What in the world!! I can\u2019t imagine what they were planning"
+        },
+        {
+          "unit_id": "edlylg2",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "NL West had 3 teams in the playoffs in 2017 and 2 in 2018......wtf you on about"
+        },
+        {
+          "unit_id": "eee0ews",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That's certainly one part of the puzzle, though arguably they are non-noahide as they historically advocated for incest marriage, but maybe it is different now."
+        },
+        {
+          "unit_id": "eerz7qt",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I have no idea if this is sarcasm..."
+        },
+        {
+          "unit_id": "ednotxo",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "> It's upsetting. What can be done? We'll have to take it to the high courts, let them decide!"
+        },
+        {
+          "unit_id": "eeeibwx",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I can\u2019t wait for this Narrative to stop. DLO has the best numbers just look."
+        },
+        {
+          "unit_id": "eekdp24",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "And if they got it, they'd get destroyed and whine about how the judge was deep state or something."
+        },
+        {
+          "unit_id": "efa770d",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Spent time with them. Argue with them. Laugh with them. Cry with them. We all get lonely when we are old."
+        },
+        {
+          "unit_id": "ed16m40",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "\"almost\" and \"nagging\" not \"killed\" and \"forced\". Wow... When did roleplayers get so damn whinny. "
+        },
+        {
+          "unit_id": "eeqn53u",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I\u2019m dying! Perfect!"
+        },
+        {
+          "unit_id": "efdeiv1",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yeah I totally wasn\u2019t going to until I saw this comment."
+        },
+        {
+          "unit_id": "ef8x267",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "For a second i thought you were talking about dubai expo 2020 lol stupid me"
+        },
+        {
+          "unit_id": "ef6ezm0",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "[NAME] so is mine! I bought so much damn clothes with the money I earned. A year later...I've grown out of all of them"
+        },
+        {
+          "unit_id": "eemb2pg",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I came here to tell you that this wins this sub and I\u2019ll never be able to finish reading it."
+        },
+        {
+          "unit_id": "eer8fgx",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Don't understand the question. Obviously you make up the rules in the middle of the game."
+        },
+        {
+          "unit_id": "efcy11z",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Wow! If they were to follow that logic, they would have to ask why on earth we were given doctors! Insanity."
+        },
+        {
+          "unit_id": "edj5eqp",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I have an idea. Hear me out in this. Maybe we shouldn\u2019t get upset about [NAME] until.... they...sign... elsewhere? Too radical?"
+        },
+        {
+          "unit_id": "eetd2f1",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "\u201cI doubt I\u2019m done writing\u201d Kill me"
+        },
+        {
+          "unit_id": "ef0tnl6",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Because the content creators don't deserve to be paid, your seconds spent listening to ads are too valuable!"
+        },
+        {
+          "unit_id": "ee9zl8n",
+          "pairable_values": 5,
+          "disagreement": 1.0,
+          "d_o_contribution": 2.367928772702516e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "You\u2019re right, 5 minutes won\u2019t be enough, earlier could be 10 minutes. Weird how that works."
+        },
+        {
+          "unit_id": "edoks13",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Men don't tend to have bags as big, I reckon"
+        },
+        {
+          "unit_id": "ed4p24s",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "While living in Japan? Never say never... but it is very hard to imagine."
+        },
+        {
+          "unit_id": "eewhzsp",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "You have to be REALLY old to be too old to appreciate rap music. Rap music started in the 1970s."
+        },
+        {
+          "unit_id": "eczuekb",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "He isn't as big, but he's still quite popular. I've heard the same thing about his content. Never watched him much."
+        },
+        {
+          "unit_id": "edsfr0q",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Denigrating your opponents as either racist xenophobes or labelling them too stupid to understand the issue at hand will have that effect."
+        },
+        {
+          "unit_id": "ee6ea7y",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Seems more first thought is to stop and make sure to call 911."
+        },
+        {
+          "unit_id": "ed61xat",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Her license hasnt been revoked though ;( If purposefully giving people the wrong medecine isnt enough of a reason then idk what."
+        },
+        {
+          "unit_id": "efdj2z7",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "IANL I have never thought twice about doing a little extra shoveling to help a neighbor. Can't imagine that it could be illegal."
+        },
+        {
+          "unit_id": "eet1qp5",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Is it bad that I\u2019ve never listened to Sabaton?"
+        },
+        {
+          "unit_id": "ee739ym",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Describe these demographic changes plz. If you own the shops you decide what people eat."
+        },
+        {
+          "unit_id": "ef7zaqw",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Well they do have cheap surgery there lol those lucky bastards"
+        },
+        {
+          "unit_id": "edkmzu4",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I was just kind of born into it, although ironically I was raised a cubs fan as well."
+        },
+        {
+          "unit_id": "ef95cd7",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Your attempts to belittle me show only more insecurities on your part."
+        },
+        {
+          "unit_id": "edxi4h0",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Truth never changes. Maybe it's questionable to you, but... "
+        },
+        {
+          "unit_id": "eeex3e6",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "B plug? What the hell. Use an A plug or you're never going to become doctor some day."
+        },
+        {
+          "unit_id": "ee0ddzz",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Maybe their inability to spell the word \"atheist\" is why they're a [NAME]."
+        },
+        {
+          "unit_id": "ef405kj",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "He was shrieking at everything up until then. Like I said I was worried in the beginning but sometimes it works out."
+        },
+        {
+          "unit_id": "ee9cxi4",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I'm American and only speak English and didn't get that pun either..."
+        },
+        {
+          "unit_id": "ed5rlwn",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That sounds like a reasonable estimation. So what are YOU going to do? Because you can\u2019t force them to treat you like real people."
+        },
+        {
+          "unit_id": "ef9ohyc",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "LONDON I honestly don't even understand this one"
+        },
+        {
+          "unit_id": "ef6i885",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Nah man you need to have NEGATIVE IQ to enjoy that show, cuz the weed ain't working."
+        },
+        {
+          "unit_id": "eeoidlg",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Wow! I feel like a grade A moron"
+        },
+        {
+          "unit_id": "eeawufv",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I\u2019m a HR professional and deal with this all the time. You\u2019d be surprised how ignorant most people are about their paychecks."
+        },
+        {
+          "unit_id": "ef14gra",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Another sick burn! You're fun when you're wrong."
+        },
+        {
+          "unit_id": "ee44dv2",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "The Guardian are covering it. Naturally they think we're far-right activists and misogynists whose displeasure proves the necessity of the [NAME] campaign..."
+        },
+        {
+          "unit_id": "efd6fgi",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "As someone who went through school before the internet existed, yes, weird creepy kids existed. Although it was more in your face. "
+        },
+        {
+          "unit_id": "edwyv5r",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I\u2019m pretty sure your thinking of [NAME], although I could be wrong"
+        },
+        {
+          "unit_id": "edgwccg",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I have visions of someone being at a [10] blasted out of their skull and actually doing this."
+        },
+        {
+          "unit_id": "edgehbu",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "That's a lot of calories!"
+        },
+        {
+          "unit_id": "ef75fc6",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Did not know that. Not bad"
+        },
+        {
+          "unit_id": "edq1rmk",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Oh damn it! I was just on my way to the post box"
+        },
+        {
+          "unit_id": "eetl6eg",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Ain\u2019t that the truth. August is Hell!!"
+        },
+        {
+          "unit_id": "eeq0lrd",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "My mom wrote a paper for me once in 5th grade. I got a B-. Needless to say, I learned my lesson."
+        },
+        {
+          "unit_id": "efdceca",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "yeah my face goes numb in 20 degrees and lower windchill, I can't even imagine how I would feel in that!"
+        },
+        {
+          "unit_id": "eeppbtl",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I used the call screening on my sister for a laugh.. she was not as amused as I was :)"
+        },
+        {
+          "unit_id": "eda9o9n",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Did you include Euterpe street... you know I have strong feelings about it /u/mojomartini"
+        },
+        {
+          "unit_id": "edxzxx1",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I've been here too long. My first response was: \"I imagined worse.\""
+        },
+        {
+          "unit_id": "eenk3ui",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "He only does it when I'm playing a fast-paced racing game where I need to always see where I'm going."
+        },
+        {
+          "unit_id": "edm0olf",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I could upload this to YouTube if I wanted to. No problem. You couldn\u2019t do anything."
+        },
+        {
+          "unit_id": "edl2fdy",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": ">They played three games in a week three separate times. [NAME], that's absolutely brutal"
+        },
+        {
+          "unit_id": "edpwp63",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Welp. Guess I'm gonna get fat."
+        },
+        {
+          "unit_id": "ed5ohzm",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "They\u2019re not just investments. They\u2019re deliberately exploitative and China\u2019s not operating in good faith"
+        },
+        {
+          "unit_id": "ed9va29",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Gotcha. That can happen sometimes too but make sure you follow up with your gyno just incase."
+        },
+        {
+          "unit_id": "edtk3zt",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Looks like some salty Detroit fans downvoting you lol"
+        },
+        {
+          "unit_id": "edkfubj",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "My friends thought I was asexual"
+        },
+        {
+          "unit_id": "ef9vthw",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I can\u2019t even count how many times I heard \u201cyou always have to be right\u201d"
+        },
+        {
+          "unit_id": "edkhiby",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yhea but you wouldn't be surprised then."
+        },
+        {
+          "unit_id": "een3zjq",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This reminds me - I need to feed my horse......thanks AOC"
+        },
+        {
+          "unit_id": "eds2tlm",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "[NAME], I guess you are the one who got whooshed"
+        },
+        {
+          "unit_id": "efe1q71",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Well, Detroit isn't currently marred by ownership and front office incompetence."
+        },
+        {
+          "unit_id": "ed6ip6k",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "[NAME] can stuff it, but I\u2019ll take the disengagement from the Administration for what it is."
+        },
+        {
+          "unit_id": "ee8rphq",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "He s ugly and short. It's pretty clear."
+        },
+        {
+          "unit_id": "ef5u1md",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Are all the people in that thread praising SB2...SB2? They all talk in a similar manner. It's odd."
+        },
+        {
+          "unit_id": "ed3g67k",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": ">You're worth a lot more than that and there are so many other impressive and interesting things about you. What an outrageous lie."
+        },
+        {
+          "unit_id": "eede1ce",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Discord. It\u2019s there in the FAQ."
+        },
+        {
+          "unit_id": "ee3j9re",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "So. Much. *Effort.* I ca't believe a tree died for this sin."
+        },
+        {
+          "unit_id": "ed8ia0o",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Ehhh, it's an opinion, it's not wrong or right, just highly unpopular and ill-informed."
+        },
+        {
+          "unit_id": "ef3esrz",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Can you update this 20th century \"meme\"? I thought millenials were the \"entitled\" generation. "
+        },
+        {
+          "unit_id": "ee82653",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Lmao I wonder how much effort it takes to reread 2 lines that she deemed too straining. What an era to live in..."
+        },
+        {
+          "unit_id": "eejbkc3",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Did you buy a new saddle as well. Also need to go to settings and set as default or make it active."
+        },
+        {
+          "unit_id": "edk4rxz",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Surely you've read this sub's rules. Come on, man."
+        },
+        {
+          "unit_id": "edoxmip",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Lol I don\u2019t disagree, but the perimeter defense let them walk into the paint. You can blame [NAME] too."
+        },
+        {
+          "unit_id": "eeb2pd3",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Other than family, I neither remember the last time I got a compliment "
+        },
+        {
+          "unit_id": "eedqf48",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Marry her or I will. Cause when my GF sees this comment I'll be pretty single."
+        },
+        {
+          "unit_id": "eeagckg",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This is me and my wife. She squeals with delight whenever it snows and I start looking for property in Arizona."
+        },
+        {
+          "unit_id": "eex2urn",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "> 420 blaze it!! wasn't that the red sox payroll doe? they got their ring....."
+        },
+        {
+          "unit_id": "edeg1wm",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Does that caption say [NAME] and [NAME] are planning to move to Austin....? Dear [NAME] PLEASE no we already have [NAME]!"
+        },
+        {
+          "unit_id": "ef1dtv6",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "[NAME] lol. I eat what I want."
+        },
+        {
+          "unit_id": "ed9z4i6",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I wish [NAME] would debate [NAME], if he was alive :(. "
+        },
+        {
+          "unit_id": "ed7s2a4",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "The wow at the end without an ! really had not emthamused!"
+        },
+        {
+          "unit_id": "eeh2kxy",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I had a year that felt very, very long. There are way worse things than life feeling short."
+        },
+        {
+          "unit_id": "ed9lbup",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "> to my knowledge she is straight Don\u2019t say you have a chrush on her it will only make your relationship between each other weird."
+        },
+        {
+          "unit_id": "eeuyriw",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Somehow I feel like it needs an NSFW tag."
+        },
+        {
+          "unit_id": "edhzby0",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Especially mean! I\u2019m with you. I like the funny posts but people use social media as an excuse to just be horrible people"
+        },
+        {
+          "unit_id": "efct3kc",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Not that I fully disagree but this seems a lot more like a rant that you want people to back you up on rather than a genuine question."
+        },
+        {
+          "unit_id": "efgayen",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Oh right. I can probably google it. I\u2019m sure it\u2019s in horrible taste, but I\u2019m like dying to know now"
+        },
+        {
+          "unit_id": "edcr3jb",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I have access to some LCMS'. But I don't think it's useful for thermate."
+        },
+        {
+          "unit_id": "ef6a6iu",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "As much fun as I've had yanking their chains, does anyone know the background behind these particular scam calls? I've gotten several of them lately."
+        },
+        {
+          "unit_id": "edgc8lq",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I misread World Championship of Carp-fishing to be the World Championship of Cat-fishing..."
+        },
+        {
+          "unit_id": "eelkqop",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "yeah. it's like you know something real bad is gonna happen at any time. that's why I never try to get my hopes up too much."
+        },
+        {
+          "unit_id": "ee4tv7z",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Champaign\u2019s a weird town in that aspect.."
+        },
+        {
+          "unit_id": "ee8sgbn",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "You would never attack someone's character."
+        },
+        {
+          "unit_id": "efdz7w4",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "\"I have to deal with this, so now you have to also.\" "
+        },
+        {
+          "unit_id": "ef2o1l8",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Would you rather I hadn't posted this article? Don't want to talk about it?"
+        },
+        {
+          "unit_id": "eegg6z2",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Sure. Let\u2019s start with the terrorists with the biggest guns. How about Israel, or Saudi Arabia? "
+        },
+        {
+          "unit_id": "ef8vpbo",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "You're not my STBXH hehe. He doesn't type like you."
+        },
+        {
+          "unit_id": "edlnb0y",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "No it\u2019s ok. How does [NAME] feel about his mom hovering? Are there plans to move out or is this a permanent thing?"
+        },
+        {
+          "unit_id": "ef75ws9",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Weird how the cops can pick and choose which laws to enforce and when, but I guess that explains a lot."
+        },
+        {
+          "unit_id": "eeo70nr",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Ah, victory "
+        },
+        {
+          "unit_id": "edl1179",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Yeah I think you understood my issue then"
+        },
+        {
+          "unit_id": "ef5s1n6",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Will the RNG fuck me as with XCOM?"
+        },
+        {
+          "unit_id": "eeswprf",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Wow....."
+        },
+        {
+          "unit_id": "edni2jh",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "I do not trust our defense at all. I do not believe you can increase the range of Andujar."
+        },
+        {
+          "unit_id": "ef7mup0",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Maybe. You're running the risk of the trolley and kids being stuck on the carriage with the mum at the previous station. But hey, free groceries!"
+        },
+        {
+          "unit_id": "eecgtp6",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Don't apologize for a joke,especially when its true."
+        },
+        {
+          "unit_id": "eeijs1a",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "This would just be to make it on/off, [why make it look even more amazing."
+        },
+        {
+          "unit_id": "eek999a",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Dudes really out there looking like he glued pubes to his face"
+        },
+        {
+          "unit_id": "edoha88",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "How is she at all mobile at that weight? Bones are incredible things!"
+        },
+        {
+          "unit_id": "ef801br",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "What happened that she was so pissed and did this live?"
+        },
+        {
+          "unit_id": "ed9avq5",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "... so we're pretending that this wouldn't be totally awesome had it been 1 administration back?"
+        },
+        {
+          "unit_id": "edr59eq",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "When he puts it in too fast and you don't have time to let your walls expands, this is exactly how it feels... "
+        },
+        {
+          "unit_id": "efegwit",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Wow, just wow. Thats a catagory 5 non sequitur."
+        },
+        {
+          "unit_id": "ee8wtlr",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Like at the time, he wasn't one of the best defenders in the league. But grew into one. "
+        },
+        {
+          "unit_id": "ee5ztzi",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "The fact that you put [NAME] above [NAME] is proof that you\u2019re a troll or mentally handicapped."
+        },
+        {
+          "unit_id": "ee99usi",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Since I was a kid I knew I preferred funny, smart, interesting girls to conventionally attractive ones. Really tore me up the feeling wasn't mutual."
+        },
+        {
+          "unit_id": "ed39pp7",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Weird, huh, how people always seem to look for ways to justify our per capita emissions. "
+        },
+        {
+          "unit_id": "eesorwj",
+          "pairable_values": 5,
+          "disagreement": 0.9,
+          "d_o_contribution": 2.1311358954322646e-05,
+          "abstained": 0,
+          "inapplicable": 0,
+          "failed": 0,
+          "text": "Y'all really out here supporting authoritarian Venezuelan dictators huh."
+        }
+      ]
+    },
+    "overlap": {
+      "top_units_each": 1000,
+      "shared": 92,
+      "jaccard": 0.0482
+    }
+  },
+  "verdicts": {
+    "goemotions_28": {
+      "alpha": 0.2684579590489762,
+      "meets_floor_0667": false,
+      "meets_strict_080": false,
+      "margin_to_floor": -0.3985
+    },
+    "goemotions_5": {
+      "alpha": 0.351740730119649,
+      "meets_floor_0667": false,
+      "meets_strict_080": false,
+      "margin_to_floor": -0.3153
+    },
+    "mtbench_contestant": {
+      "alpha": 0.5862671177594232,
+      "meets_floor_0667": false,
+      "meets_strict_080": false,
+      "margin_to_floor": -0.0807
+    }
+  },
+  "elapsed_s": 144.1
+}

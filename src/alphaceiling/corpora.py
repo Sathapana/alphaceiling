@@ -121,6 +121,8 @@ def goemotions_long(level: str = "28") -> pd.DataFrame:
         "value": value,
         "status": status,
         "subreddit": df["subreddit"].to_numpy(),
+        # protocol stratum: how many rating rows this unit received, independent of any encoding
+        "rows": df.groupby("id")["id"].transform("size").to_numpy(),
     })
     return out
 
