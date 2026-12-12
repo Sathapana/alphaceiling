@@ -22,6 +22,7 @@ src/alphaceiling/
   corpora.py   # content-pinned loaders; explicit status per coding
   ceiling.py   # leave-one-coder-out majority-vote ceiling
   run_l1.py    # L1: four declared studies + slice sweep + ceilings -> artifacts/
+  figures.py   # study-level figures from the saved tables -> artifacts/l1/figures/
 research/
   concept-charter.md   # matrix, verification log, L1-L3 plan
   probes/              # exploratory scripts that produced the charter's numbers

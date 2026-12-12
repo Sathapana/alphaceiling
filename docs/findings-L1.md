@@ -108,4 +108,8 @@ Artifacts: `artifacts/l1/index.json` (all numbers), `<study>/study.json`, `<stud
 (units sorted by `d_o_contribution` = the adjudication queue), `<study>/policy_forest.png`,
 `<study>/coincidence.png`, `<study>/coder_influence.png`.
 
+Study-level figures (`python -m alphaceiling.figures`), drawn from the saved tables because the
+per-study coincidence plot collides at 28 categories:
+`artifacts/l1/figures/studies_forest.png`, `goemotions_28_residual.png`, `ceiling_bars.png`.
+
 `alpha.json` and `tables/result.json` are git-ignored: they are regenerable and 29 MB each.
