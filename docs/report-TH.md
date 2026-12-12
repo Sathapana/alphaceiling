@@ -6,7 +6,7 @@
 | **เวอร์ชันรายงาน** | 1.0 (2026-12-12) |
 | **ผู้จัดทำ** | Sathapana Chawananon · ดำเนินการร่วมกับ Hermes Agent |
 | **สภาพแวดล้อม** | CPython 3.12.6 · `reliability-lab` 0.7.0 · pandas 3.1.2 · pyarrow 26.0.1 · matplotlib 3.11.2 · Windows 11, 8 cores, 15.6 GB RAM, ไม่มี GPU |
-| **คลังโค้ด** | `C:\Users\satha\projects\alphaceiling` (git, 6 commits: `ba514cb` → `98710d4`) |
+| **คลังโค้ด** | `C:\Users\satha\projects\alphaceiling` (git, 7 commits: `ba514cb` → `8df1ef9`) |
 | **เอกสารประกอบ** | `research/concept-charter.md` (charter) · `docs/findings-L1.md` · `docs/findings-L2.md` · `docs/writeup-EN.md` · `docs/writeup-FR.md` |
 
 ---
@@ -504,6 +504,7 @@ alphaceiling/
 | `b296160` | docs: ชี้ไปที่รูป |
 | `979c7a6` | L2: coefficient ladder, strata, coder curve, planning, queues |
 | `98710d4` | L3: gate, manifests, CI, writeups EN/FR |
+| `8df1ef9` | docs: รายงานฉบับภาษาไทย + รูปเพิ่มเติม 2 ใบ + renderer |
 
 ## ภาคผนวก C — อภิธาน
 
