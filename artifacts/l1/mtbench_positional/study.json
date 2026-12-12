@@ -1,0 +1,92 @@
+{
+  "study": "mtbench_positional",
+  "note": "counter-example only: positional labels name a different model in every unit",
+  "measurement": "nominal",
+  "values": 3,
+  "declared": {},
+  "units": 1814,
+  "ratings": 3354,
+  "coders": 65,
+  "observed": 3354,
+  "coding_density": 0.0284,
+  "status_counts": {
+    "observed": 3354,
+    "abstained": 0,
+    "inapplicable": 0,
+    "parse_error": 0,
+    "provider_error": 0
+  },
+  "alpha": 0.1542,
+  "d_o": 0.5502,
+  "d_e": 0.6505,
+  "agreement": 0.4498,
+  "pairable_values": 2500,
+  "pairable_units": 960,
+  "units_below_two_pairable": 854,
+  "interval_units": {
+    "low": 0.1161,
+    "high": 0.1925,
+    "method": "percentile",
+    "resamples": 2000
+  },
+  "jackknife": {
+    "low": 0.0958,
+    "high": 0.2126,
+    "se": 0.0292,
+    "most_influential": [
+      {
+        "estimate": "as_missing",
+        "coder": "expert_2",
+        "units_rated": 44,
+        "alpha_without": 0.14567029773087914,
+        "influence": 0.008524256602029046
+      },
+      {
+        "estimate": "as_category",
+        "coder": "expert_2",
+        "units_rated": 44,
+        "alpha_without": 0.14567029773087936,
+        "influence": 0.008524256602028601
+      },
+      {
+        "estimate": "as_category",
+        "coder": "expert_38",
+        "units_rated": 44,
+        "alpha_without": 0.14689404541248563,
+        "influence": 0.007300508920422333
+      },
+      {
+        "estimate": "as_missing",
+        "coder": "expert_38",
+        "units_rated": 44,
+        "alpha_without": 0.14689404541248585,
+        "influence": 0.007300508920422333
+      },
+      {
+        "estimate": "as_missing",
+        "coder": "expert_31",
+        "units_rated": 44,
+        "alpha_without": 0.14696493281293088,
+        "influence": 0.007229621519977303
+      }
+    ]
+  },
+  "category_skew": {
+    "n_categories": 3,
+    "normalised_entropy": 0.9761196004708741,
+    "effective_categories": 2.922317565484425,
+    "largest_value": "model_b",
+    "largest_share": 0.38600000000000007
+  },
+  "coder_agreement": {
+    "pairs": 2080,
+    "mean_exact_agreement": 0.44984660508372487,
+    "min_exact_agreement": 0.0
+  },
+  "figures": {
+    "policy_forest.png": "policy_forest.png",
+    "coincidence.png": "coincidence.png",
+    "coder_influence.png": "coder_influence.png"
+  },
+  "elapsed_s": 2.1
+}

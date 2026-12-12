@@ -1,0 +1,46 @@
+Krippendorff's alpha | design: human_panel | measurement: nominal
+values: admiration, amusement, anger, annoyance, approval, caring, confusion, curiosity, desire, disappointment, disapproval, disgust, embarrassment, excitement, fear, gratitude, grief, joy, love, nervousness, optimism, pride, realization, relief, remorse, sadness, surprise, neutral | coders by: rater_id
+units 58011 | ratings 211225 | coders 82 | coding density 0.037
+status: observed 175231, inapplicable 35994
+
+estimate                     alpha      D_o      D_e  agreement  pairable
+as_missing                   0.268    0.630    0.861      0.370    170413
+as_category                  0.268    0.630    0.861      0.370    170413
+
+6057 of 58011 units have fewer than two pairable values (as_missing) and contribute nothing.
+
+Diagnostics
+  coder_agreement: pairs 3321, mean_exact_agreement 0.286, min_exact_agreement 0.000
+  category_skew: n_categories 28, normalised_entropy 0.801, effective_categories 14.429, largest_value neutral, largest_share 0.341
+
+Notes
+  - Inter-coder reliability of a human panel.
+  - No counted rating is a failed attempt, so every missing-data policy coincides.
+
+Bootstrap intervals | design: human_panel | measurement: nominal
+scheme units (resampling 58011 units; coders fixed) | method percentile | 95% | 2000 resamples | seed 7
+
+estimate                     alpha      low     high  failed  interval                  
+as_missing                   0.268    0.265    0.272       0  | ──────────●─────────── |
+as_category                  0.268    0.265    0.272       0  | ──────────●─────────── |
+
+Notes
+  - Units scheme: whole units are resampled with replacement, and D_e is recomputed in every replicate. The coders are held fixed: the interval generalises to new units rated by these coders.
+  - All estimates use the same resamples, so their intervals are paired.
+
+Coder jackknife | design: human_panel | measurement: nominal
+leave one of 82 coders out | t interval | 95%
+
+estimate                     alpha      low     high       SE
+as_missing                   0.268    0.240    0.297    0.014
+as_category                  0.268    0.240    0.297    0.014
+
+Influence on as_missing (alpha minus alpha without the coder)
+  37                         0.008  without: 0.261
+  61                         0.008  without: 0.261
+  70                         0.003  without: 0.265
+  51                         0.003  without: 0.265
+  55                         0.003  without: 0.266
+
+Notes
+  - Coder jackknife: alpha is recomputed 82 times, each time without one coder. The standard error measures how much alpha depends on which coders were sampled, with the units held fixed; the interval uses t with 81 degrees of freedom. The influence of a coder is alpha minus alpha without that coder: a large positive value means the coder raises agreement.

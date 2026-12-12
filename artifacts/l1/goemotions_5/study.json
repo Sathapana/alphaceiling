@@ -1,0 +1,92 @@
+{
+  "study": "goemotions_5",
+  "note": "5-way collapse; every rating representable, so nothing is inapplicable",
+  "measurement": "nominal",
+  "values": 5,
+  "declared": {},
+  "units": 58011,
+  "ratings": 211225,
+  "coders": 82,
+  "observed": 211225,
+  "coding_density": 0.0444,
+  "status_counts": {
+    "observed": 211225,
+    "abstained": 0,
+    "inapplicable": 0,
+    "parse_error": 0,
+    "provider_error": 0
+  },
+  "alpha": 0.3517,
+  "d_o": 0.4836,
+  "d_e": 0.7461,
+  "agreement": 0.5164,
+  "pairable_values": 211155,
+  "pairable_units": 57941,
+  "units_below_two_pairable": 70,
+  "interval_units": {
+    "low": 0.3485,
+    "high": 0.3552,
+    "method": "percentile",
+    "resamples": 2000
+  },
+  "jackknife": {
+    "low": 0.3246,
+    "high": 0.3789,
+    "se": 0.0136,
+    "most_influential": [
+      {
+        "estimate": "as_missing",
+        "coder": "37",
+        "units_rated": 9161,
+        "alpha_without": 0.3459001485064779,
+        "influence": 0.005840581613171136
+      },
+      {
+        "estimate": "as_category",
+        "coder": "37",
+        "units_rated": 9161,
+        "alpha_without": 0.3459001485064779,
+        "influence": 0.005840581613171136
+      },
+      {
+        "estimate": "as_missing",
+        "coder": "61",
+        "units_rated": 9930,
+        "alpha_without": 0.346122856595509,
+        "influence": 0.005617873524140005
+      },
+      {
+        "estimate": "as_category",
+        "coder": "61",
+        "units_rated": 9930,
+        "alpha_without": 0.3461228565955091,
+        "influence": 0.005617873524139894
+      },
+      {
+        "estimate": "as_missing",
+        "coder": "81",
+        "units_rated": 5271,
+        "alpha_without": 0.34897510085421735,
+        "influence": 0.0027656292654316683
+      }
+    ]
+  },
+  "category_skew": {
+    "n_categories": 5,
+    "normalised_entropy": 0.9091138053448092,
+    "effective_categories": 4.319597493175739,
+    "largest_value": "Positive",
+    "largest_share": 0.33951362743008634
+  },
+  "coder_agreement": {
+    "pairs": 3321,
+    "mean_exact_agreement": 0.4587768797254942,
+    "min_exact_agreement": 0.0
+  },
+  "figures": {
+    "policy_forest.png": "policy_forest.png",
+    "coincidence.png": "coincidence.png",
+    "coder_influence.png": "coder_influence.png"
+  },
+  "elapsed_s": 29.1
+}

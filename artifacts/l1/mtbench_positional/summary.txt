@@ -1,0 +1,46 @@
+Krippendorff's alpha | design: human_panel | measurement: nominal
+values: model_a, model_b, tie | coders by: rater_id
+units 1814 | ratings 3354 | coders 65 | coding density 0.028
+status: observed 3354
+
+estimate                     alpha      D_o      D_e  agreement  pairable
+as_missing                   0.154    0.550    0.651      0.450      2500
+as_category                  0.154    0.550    0.651      0.450      2500
+
+854 of 1814 units have fewer than two pairable values (as_missing) and contribute nothing.
+
+Diagnostics
+  coder_agreement: pairs 2080, mean_exact_agreement 0.450, min_exact_agreement 0.000
+  category_skew: n_categories 3, normalised_entropy 0.976, effective_categories 2.922, largest_value model_b, largest_share 0.386
+
+Notes
+  - Inter-coder reliability of a human panel.
+  - No counted rating is a failed attempt, so every missing-data policy coincides.
+
+Bootstrap intervals | design: human_panel | measurement: nominal
+scheme units (resampling 1814 units; coders fixed) | method percentile | 95% | 2000 resamples | seed 7
+
+estimate                     alpha      low     high  failed  interval                  
+as_missing                   0.154    0.116    0.192       0  | ──────────●─────────── |
+as_category                  0.154    0.116    0.192       0  | ──────────●─────────── |
+
+Notes
+  - Units scheme: whole units are resampled with replacement, and D_e is recomputed in every replicate. The coders are held fixed: the interval generalises to new units rated by these coders.
+  - All estimates use the same resamples, so their intervals are paired.
+
+Coder jackknife | design: human_panel | measurement: nominal
+leave one of 65 coders out | t interval | 95%
+
+estimate                     alpha      low     high       SE
+as_missing                   0.154    0.096    0.213    0.029
+as_category                  0.154    0.096    0.213    0.029
+
+Influence on as_missing (alpha minus alpha without the coder)
+  expert_2                   0.009  without: 0.146
+  expert_16                 -0.008  without: 0.162
+  author_3                  -0.008  without: 0.162
+  expert_38                  0.007  without: 0.147
+  expert_31                  0.007  without: 0.147
+
+Notes
+  - Coder jackknife: alpha is recomputed 65 times, each time without one coder. The standard error measures how much alpha depends on which coders were sampled, with the units held fixed; the interval uses t with 64 degrees of freedom. The influence of a coder is alpha minus alpha without that coder: a large positive value means the coder raises agreement.

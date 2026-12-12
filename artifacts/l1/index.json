@@ -1,0 +1,1814 @@
+{
+  "generated": "2026-12-12T17:24:28+00:00",
+  "python": "3.12.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "reliability_lab": "0.7.0",
+  "provenance": {
+    "goemotions": {
+      "repo": "google-research-datasets/go_emotions",
+      "sha": "add492243ff905527e67aeb8b80c082af02207c3",
+      "path": "raw/train-00000-of-00001.parquet",
+      "license": "Apache-2.0",
+      "expected_rows": 211225
+    },
+    "mtbench": {
+      "repo": "lmsys/mt_bench_human_judgments",
+      "sha": "f7d2896d2cc5d80f8b55c2bbc722613555233c25",
+      "path": "data/human-00000-of-00001-25f4910818759289.parquet",
+      "license": "CC-BY-4.0",
+      "expected_rows": 3355
+    }
+  },
+  "studies": {
+    "goemotions_28": {
+      "study": "goemotions_28",
+      "note": "28-way nominal; multi-label ratings recorded as inapplicable, not deleted",
+      "measurement": "nominal",
+      "values": 28,
+      "declared": {
+        "inapplicable_as": "missing"
+      },
+      "units": 58011,
+      "ratings": 211225,
+      "coders": 82,
+      "observed": 175231,
+      "coding_density": 0.0368,
+      "status_counts": {
+        "observed": 175231,
+        "abstained": 0,
+        "inapplicable": 35994,
+        "parse_error": 0,
+        "provider_error": 0
+      },
+      "alpha": 0.2685,
+      "d_o": 0.6299,
+      "d_e": 0.861,
+      "agreement": 0.3701,
+      "pairable_values": 170413,
+      "pairable_units": 51954,
+      "units_below_two_pairable": 6057,
+      "interval_units": {
+        "low": 0.2652,
+        "high": 0.2717,
+        "method": "percentile",
+        "resamples": 2000
+      },
+      "jackknife": {
+        "low": 0.24,
+        "high": 0.2969,
+        "se": 0.0143,
+        "most_influential": [
+          {
+            "estimate": "as_missing",
+            "coder": "37",
+            "units_rated": 5617,
+            "alpha_without": 0.26092002108264767,
+            "influence": 0.007537937966328512
+          },
+          {
+            "estimate": "as_category",
+            "coder": "37",
+            "units_rated": 5617,
+            "alpha_without": 0.26092002108264767,
+            "influence": 0.007537937966328512
+          },
+          {
+            "estimate": "as_category",
+            "coder": "61",
+            "units_rated": 6372,
+            "alpha_without": 0.26092490951785696,
+            "influence": 0.007533049531119218
+          },
+          {
+            "estimate": "as_missing",
+            "coder": "61",
+            "units_rated": 6372,
+            "alpha_without": 0.26092490951785696,
+            "influence": 0.007533049531119218
+          },
+          {
+            "estimate": "as_missing",
+            "coder": "70",
+            "units_rated": 4694,
+            "alpha_without": 0.26514468093910326,
+            "influence": 0.003313278109872919
+          }
+        ]
+      },
+      "category_skew": {
+        "n_categories": 28,
+        "normalised_entropy": 0.8010508587946196,
+        "effective_categories": 14.42936382085615,
+        "largest_value": "neutral",
+        "largest_share": 0.34051979602495247
+      },
+      "coder_agreement": {
+        "pairs": 3321,
+        "mean_exact_agreement": 0.28621574264682564,
+        "min_exact_agreement": 0.0
+      },
+      "figures": {
+        "policy_forest.png": "policy_forest.png",
+        "coincidence.png": "coincidence.png",
+        "coder_influence.png": "coder_influence.png"
+      },
+      "elapsed_s": 35.2
+    },
+    "goemotions_5": {
+      "study": "goemotions_5",
+      "note": "5-way collapse; every rating representable, so nothing is inapplicable",
+      "measurement": "nominal",
+      "values": 5,
+      "declared": {},
+      "units": 58011,
+      "ratings": 211225,
+      "coders": 82,
+      "observed": 211225,
+      "coding_density": 0.0444,
+      "status_counts": {
+        "observed": 211225,
+        "abstained": 0,
+        "inapplicable": 0,
+        "parse_error": 0,
+        "provider_error": 0
+      },
+      "alpha": 0.3517,
+      "d_o": 0.4836,
+      "d_e": 0.7461,
+      "agreement": 0.5164,
+      "pairable_values": 211155,
+      "pairable_units": 57941,
+      "units_below_two_pairable": 70,
+      "interval_units": {
+        "low": 0.3485,
+        "high": 0.3552,
+        "method": "percentile",
+        "resamples": 2000
+      },
+      "jackknife": {
+        "low": 0.3246,
+        "high": 0.3789,
+        "se": 0.0136,
+        "most_influential": [
+          {
+            "estimate": "as_missing",
+            "coder": "37",
+            "units_rated": 9161,
+            "alpha_without": 0.3459001485064779,
+            "influence": 0.005840581613171136
+          },
+          {
+            "estimate": "as_category",
+            "coder": "37",
+            "units_rated": 9161,
+            "alpha_without": 0.3459001485064779,
+            "influence": 0.005840581613171136
+          },
+          {
+            "estimate": "as_missing",
+            "coder": "61",
+            "units_rated": 9930,
+            "alpha_without": 0.346122856595509,
+            "influence": 0.005617873524140005
+          },
+          {
+            "estimate": "as_category",
+            "coder": "61",
+            "units_rated": 9930,
+            "alpha_without": 0.3461228565955091,
+            "influence": 0.005617873524139894
+          },
+          {
+            "estimate": "as_missing",
+            "coder": "81",
+            "units_rated": 5271,
+            "alpha_without": 0.34897510085421735,
+            "influence": 0.0027656292654316683
+          }
+        ]
+      },
+      "category_skew": {
+        "n_categories": 5,
+        "normalised_entropy": 0.9091138053448092,
+        "effective_categories": 4.319597493175739,
+        "largest_value": "Positive",
+        "largest_share": 0.33951362743008634
+      },
+      "coder_agreement": {
+        "pairs": 3321,
+        "mean_exact_agreement": 0.4587768797254942,
+        "min_exact_agreement": 0.0
+      },
+      "figures": {
+        "policy_forest.png": "policy_forest.png",
+        "coincidence.png": "coincidence.png",
+        "coder_influence.png": "coder_influence.png"
+      },
+      "elapsed_s": 29.1
+    },
+    "mtbench_contestant": {
+      "study": "mtbench_contestant",
+      "note": "pairwise votes keyed by contestant name (admissible value domain)",
+      "measurement": "nominal",
+      "values": 7,
+      "declared": {},
+      "units": 1814,
+      "ratings": 3354,
+      "coders": 65,
+      "observed": 3354,
+      "coding_density": 0.0284,
+      "status_counts": {
+        "observed": 3354,
+        "abstained": 0,
+        "inapplicable": 0,
+        "parse_error": 0,
+        "provider_error": 0
+      },
+      "alpha": 0.5863,
+      "d_o": 0.3348,
+      "d_e": 0.8091,
+      "agreement": 0.6652,
+      "pairable_values": 2500,
+      "pairable_units": 960,
+      "units_below_two_pairable": 854,
+      "interval_units": {
+        "low": 0.5536,
+        "high": 0.6154,
+        "method": "percentile",
+        "resamples": 2000
+      },
+      "jackknife": {
+        "low": 0.5425,
+        "high": 0.63,
+        "se": 0.0219,
+        "most_influential": [
+          {
+            "estimate": "as_missing",
+            "coder": "author_2",
+            "units_rated": 102,
+            "alpha_without": 0.5791794286143284,
+            "influence": 0.007087689145094833
+          },
+          {
+            "estimate": "as_category",
+            "coder": "author_2",
+            "units_rated": 102,
+            "alpha_without": 0.5791794286143283,
+            "influence": 0.007087689145094833
+          },
+          {
+            "estimate": "as_missing",
+            "coder": "expert_28",
+            "units_rated": 43,
+            "alpha_without": 0.5798884954679642,
+            "influence": 0.006378622291459024
+          },
+          {
+            "estimate": "as_category",
+            "coder": "expert_28",
+            "units_rated": 43,
+            "alpha_without": 0.5798884954679642,
+            "influence": 0.006378622291458913
+          },
+          {
+            "estimate": "as_category",
+            "coder": "expert_27",
+            "units_rated": 48,
+            "alpha_without": 0.5803670981231059,
+            "influence": 0.005900019636317144
+          }
+        ]
+      },
+      "category_skew": {
+        "n_categories": 7,
+        "normalised_entropy": 0.8977500013627814,
+        "effective_categories": 5.737025319424877,
+        "largest_value": "gpt-3.5-turbo",
+        "largest_share": 0.2612
+      },
+      "coder_agreement": {
+        "pairs": 2080,
+        "mean_exact_agreement": 0.6550858184155642,
+        "min_exact_agreement": 0.0
+      },
+      "figures": {
+        "policy_forest.png": "policy_forest.png",
+        "coincidence.png": "coincidence.png",
+        "coder_influence.png": "coder_influence.png"
+      },
+      "elapsed_s": 2.3
+    },
+    "mtbench_positional": {
+      "study": "mtbench_positional",
+      "note": "counter-example only: positional labels name a different model in every unit",
+      "measurement": "nominal",
+      "values": 3,
+      "declared": {},
+      "units": 1814,
+      "ratings": 3354,
+      "coders": 65,
+      "observed": 3354,
+      "coding_density": 0.0284,
+      "status_counts": {
+        "observed": 3354,
+        "abstained": 0,
+        "inapplicable": 0,
+        "parse_error": 0,
+        "provider_error": 0
+      },
+      "alpha": 0.1542,
+      "d_o": 0.5502,
+      "d_e": 0.6505,
+      "agreement": 0.4498,
+      "pairable_values": 2500,
+      "pairable_units": 960,
+      "units_below_two_pairable": 854,
+      "interval_units": {
+        "low": 0.1161,
+        "high": 0.1925,
+        "method": "percentile",
+        "resamples": 2000
+      },
+      "jackknife": {
+        "low": 0.0958,
+        "high": 0.2126,
+        "se": 0.0292,
+        "most_influential": [
+          {
+            "estimate": "as_missing",
+            "coder": "expert_2",
+            "units_rated": 44,
+            "alpha_without": 0.14567029773087914,
+            "influence": 0.008524256602029046
+          },
+          {
+            "estimate": "as_category",
+            "coder": "expert_2",
+            "units_rated": 44,
+            "alpha_without": 0.14567029773087936,
+            "influence": 0.008524256602028601
+          },
+          {
+            "estimate": "as_category",
+            "coder": "expert_38",
+            "units_rated": 44,
+            "alpha_without": 0.14689404541248563,
+            "influence": 0.007300508920422333
+          },
+          {
+            "estimate": "as_missing",
+            "coder": "expert_38",
+            "units_rated": 44,
+            "alpha_without": 0.14689404541248585,
+            "influence": 0.007300508920422333
+          },
+          {
+            "estimate": "as_missing",
+            "coder": "expert_31",
+            "units_rated": 44,
+            "alpha_without": 0.14696493281293088,
+            "influence": 0.007229621519977303
+          }
+        ]
+      },
+      "category_skew": {
+        "n_categories": 3,
+        "normalised_entropy": 0.9761196004708741,
+        "effective_categories": 2.922317565484425,
+        "largest_value": "model_b",
+        "largest_share": 0.38600000000000007
+      },
+      "coder_agreement": {
+        "pairs": 2080,
+        "mean_exact_agreement": 0.44984660508372487,
+        "min_exact_agreement": 0.0
+      },
+      "figures": {
+        "policy_forest.png": "policy_forest.png",
+        "coincidence.png": "coincidence.png",
+        "coder_influence.png": "coder_influence.png"
+      },
+      "elapsed_s": 2.1
+    }
+  },
+  "slices": {
+    "goemotions_28": [
+      {
+        "subreddit": "NYGiants",
+        "units": 184,
+        "ratings": 695,
+        "alpha": 0.2092,
+        "low": 0.1544,
+        "high": 0.2566
+      },
+      {
+        "subreddit": "unpopularopinion",
+        "units": 160,
+        "ratings": 608,
+        "alpha": 0.2092,
+        "low": 0.1518,
+        "high": 0.2629
+      },
+      {
+        "subreddit": "rpdrcringe",
+        "units": 204,
+        "ratings": 749,
+        "alpha": 0.2109,
+        "low": 0.1632,
+        "high": 0.2563
+      },
+      {
+        "subreddit": "steelers",
+        "units": 176,
+        "ratings": 637,
+        "alpha": 0.2117,
+        "low": 0.151,
+        "high": 0.2796
+      },
+      {
+        "subreddit": "TalesFromRetail",
+        "units": 152,
+        "ratings": 573,
+        "alpha": 0.2122,
+        "low": 0.1559,
+        "high": 0.2725
+      },
+      {
+        "subreddit": "cringe",
+        "units": 239,
+        "ratings": 895,
+        "alpha": 0.2154,
+        "low": 0.1745,
+        "high": 0.2626
+      },
+      {
+        "subreddit": "nononono",
+        "units": 177,
+        "ratings": 667,
+        "alpha": 0.2158,
+        "low": 0.1667,
+        "high": 0.2629
+      },
+      {
+        "subreddit": "SubredditSimulator",
+        "units": 161,
+        "ratings": 593,
+        "alpha": 0.2163,
+        "low": 0.1503,
+        "high": 0.2727
+      },
+      {
+        "subreddit": "insanepeoplefacebook",
+        "units": 151,
+        "ratings": 570,
+        "alpha": 0.2172,
+        "low": 0.1623,
+        "high": 0.2729
+      },
+      {
+        "subreddit": "ScottishFootball",
+        "units": 152,
+        "ratings": 576,
+        "alpha": 0.2174,
+        "low": 0.1627,
+        "high": 0.2706
+      },
+      {
+        "subreddit": "ShitPoliticsSays",
+        "units": 162,
+        "ratings": 602,
+        "alpha": 0.218,
+        "low": 0.1703,
+        "high": 0.2741
+      },
+      {
+        "subreddit": "badunitedkingdom",
+        "units": 159,
+        "ratings": 587,
+        "alpha": 0.2184,
+        "low": 0.1583,
+        "high": 0.2845
+      },
+      {
+        "subreddit": "Documentaries",
+        "units": 161,
+        "ratings": 609,
+        "alpha": 0.2193,
+        "low": 0.1621,
+        "high": 0.2703
+      },
+      {
+        "subreddit": "atheism",
+        "units": 153,
+        "ratings": 578,
+        "alpha": 0.2209,
+        "low": 0.165,
+        "high": 0.2707
+      },
+      {
+        "subreddit": "minnesotavikings",
+        "units": 201,
+        "ratings": 742,
+        "alpha": 0.2212,
+        "low": 0.1747,
+        "high": 0.2664
+      },
+      {
+        "subreddit": "Whatcouldgowrong",
+        "units": 182,
+        "ratings": 671,
+        "alpha": 0.2218,
+        "low": 0.1711,
+        "high": 0.2704
+      },
+      {
+        "subreddit": "AnimalsBeingJerks",
+        "units": 202,
+        "ratings": 761,
+        "alpha": 0.2239,
+        "low": 0.1795,
+        "high": 0.2808
+      },
+      {
+        "subreddit": "politics",
+        "units": 153,
+        "ratings": 561,
+        "alpha": 0.2249,
+        "low": 0.1635,
+        "high": 0.287
+      },
+      {
+        "subreddit": "49ers",
+        "units": 174,
+        "ratings": 640,
+        "alpha": 0.2251,
+        "low": 0.1666,
+        "high": 0.2743
+      },
+      {
+        "subreddit": "DenverBroncos",
+        "units": 172,
+        "ratings": 622,
+        "alpha": 0.2251,
+        "low": 0.1714,
+        "high": 0.2749
+      },
+      {
+        "subreddit": "AdviceAnimals",
+        "units": 154,
+        "ratings": 564,
+        "alpha": 0.2257,
+        "low": 0.1753,
+        "high": 0.2817
+      },
+      {
+        "subreddit": "WatchPeopleDieInside",
+        "units": 160,
+        "ratings": 576,
+        "alpha": 0.2263,
+        "low": 0.1665,
+        "high": 0.2814
+      },
+      {
+        "subreddit": "UpliftingNews",
+        "units": 172,
+        "ratings": 656,
+        "alpha": 0.2269,
+        "low": 0.1651,
+        "high": 0.2854
+      },
+      {
+        "subreddit": "rant",
+        "units": 180,
+        "ratings": 675,
+        "alpha": 0.2271,
+        "low": 0.172,
+        "high": 0.2769
+      },
+      {
+        "subreddit": "JordanPeterson",
+        "units": 157,
+        "ratings": 582,
+        "alpha": 0.2304,
+        "low": 0.1714,
+        "high": 0.2804
+      },
+      {
+        "subreddit": "PoliticalHumor",
+        "units": 152,
+        "ratings": 566,
+        "alpha": 0.2304,
+        "low": 0.159,
+        "high": 0.2952
+      },
+      {
+        "subreddit": "awfuleverything",
+        "units": 191,
+        "ratings": 707,
+        "alpha": 0.2314,
+        "low": 0.1783,
+        "high": 0.2874
+      },
+      {
+        "subreddit": "forhonor",
+        "units": 165,
+        "ratings": 611,
+        "alpha": 0.2329,
+        "low": 0.1688,
+        "high": 0.2896
+      },
+      {
+        "subreddit": "IncelTears",
+        "units": 176,
+        "ratings": 648,
+        "alpha": 0.2339,
+        "low": 0.1813,
+        "high": 0.2878
+      },
+      {
+        "subreddit": "Anarchism",
+        "units": 156,
+        "ratings": 567,
+        "alpha": 0.2341,
+        "low": 0.1702,
+        "high": 0.2938
+      },
+      {
+        "subreddit": "ChoosingBeggars",
+        "units": 187,
+        "ratings": 698,
+        "alpha": 0.2343,
+        "low": 0.1851,
+        "high": 0.2839
+      },
+      {
+        "subreddit": "gay_irl",
+        "units": 182,
+        "ratings": 678,
+        "alpha": 0.2345,
+        "low": 0.1857,
+        "high": 0.2845
+      },
+      {
+        "subreddit": "VoteBlue",
+        "units": 172,
+        "ratings": 626,
+        "alpha": 0.2348,
+        "low": 0.1826,
+        "high": 0.2899
+      },
+      {
+        "subreddit": "ForeverAlone",
+        "units": 178,
+        "ratings": 649,
+        "alpha": 0.2351,
+        "low": 0.1747,
+        "high": 0.2961
+      },
+      {
+        "subreddit": "vaxxhappened",
+        "units": 172,
+        "ratings": 649,
+        "alpha": 0.2372,
+        "low": 0.1828,
+        "high": 0.2888
+      },
+      {
+        "subreddit": "HadToHurt",
+        "units": 154,
+        "ratings": 538,
+        "alpha": 0.2381,
+        "low": 0.1792,
+        "high": 0.2977
+      },
+      {
+        "subreddit": "forwardsfromgrandma",
+        "units": 172,
+        "ratings": 640,
+        "alpha": 0.2402,
+        "low": 0.1829,
+        "high": 0.2905
+      },
+      {
+        "subreddit": "MensRights",
+        "units": 166,
+        "ratings": 610,
+        "alpha": 0.2414,
+        "low": 0.189,
+        "high": 0.2809
+      },
+      {
+        "subreddit": "Anarcho_Capitalism",
+        "units": 163,
+        "ratings": 607,
+        "alpha": 0.2415,
+        "low": 0.185,
+        "high": 0.3012
+      },
+      {
+        "subreddit": "Overwatch",
+        "units": 177,
+        "ratings": 663,
+        "alpha": 0.2419,
+        "low": 0.1874,
+        "high": 0.293
+      },
+      {
+        "subreddit": "devils",
+        "units": 198,
+        "ratings": 731,
+        "alpha": 0.2424,
+        "low": 0.1833,
+        "high": 0.2968
+      },
+      {
+        "subreddit": "The_Mueller",
+        "units": 181,
+        "ratings": 683,
+        "alpha": 0.2433,
+        "low": 0.1846,
+        "high": 0.3011
+      },
+      {
+        "subreddit": "MurderedByWords",
+        "units": 156,
+        "ratings": 573,
+        "alpha": 0.2434,
+        "low": 0.1851,
+        "high": 0.3025
+      },
+      {
+        "subreddit": "confession",
+        "units": 205,
+        "ratings": 760,
+        "alpha": 0.2452,
+        "low": 0.1955,
+        "high": 0.2977
+      },
+      {
+        "subreddit": "relationship_advice",
+        "units": 163,
+        "ratings": 616,
+        "alpha": 0.2462,
+        "low": 0.1845,
+        "high": 0.3055
+      },
+      {
+        "subreddit": "WeWantPlates",
+        "units": 169,
+        "ratings": 612,
+        "alpha": 0.2469,
+        "low": 0.1932,
+        "high": 0.3062
+      },
+      {
+        "subreddit": "nba",
+        "units": 167,
+        "ratings": 626,
+        "alpha": 0.2476,
+        "low": 0.1918,
+        "high": 0.3035
+      },
+      {
+        "subreddit": "detroitlions",
+        "units": 164,
+        "ratings": 598,
+        "alpha": 0.2499,
+        "low": 0.1939,
+        "high": 0.3082
+      },
+      {
+        "subreddit": "90DayFiance",
+        "units": 216,
+        "ratings": 798,
+        "alpha": 0.2502,
+        "low": 0.2013,
+        "high": 0.3054
+      },
+      {
+        "subreddit": "Artifact",
+        "units": 163,
+        "ratings": 608,
+        "alpha": 0.2503,
+        "low": 0.1944,
+        "high": 0.3095
+      },
+      {
+        "subreddit": "SelfAwarewolves",
+        "units": 159,
+        "ratings": 583,
+        "alpha": 0.2507,
+        "low": 0.1904,
+        "high": 0.3003
+      },
+      {
+        "subreddit": "gaybros",
+        "units": 208,
+        "ratings": 759,
+        "alpha": 0.2509,
+        "low": 0.1997,
+        "high": 0.2978
+      },
+      {
+        "subreddit": "onguardforthee",
+        "units": 156,
+        "ratings": 575,
+        "alpha": 0.2517,
+        "low": 0.1849,
+        "high": 0.315
+      },
+      {
+        "subreddit": "tifu",
+        "units": 185,
+        "ratings": 685,
+        "alpha": 0.2522,
+        "low": 0.1923,
+        "high": 0.3042
+      },
+      {
+        "subreddit": "DoesAnybodyElse",
+        "units": 188,
+        "ratings": 706,
+        "alpha": 0.2523,
+        "low": 0.2,
+        "high": 0.3007
+      },
+      {
+        "subreddit": "justneckbeardthings",
+        "units": 196,
+        "ratings": 720,
+        "alpha": 0.2526,
+        "low": 0.205,
+        "high": 0.3095
+      },
+      {
+        "subreddit": "ENLIGHTENEDCENTRISM",
+        "units": 166,
+        "ratings": 612,
+        "alpha": 0.2528,
+        "low": 0.2008,
+        "high": 0.3103
+      },
+      {
+        "subreddit": "morbidquestions",
+        "units": 175,
+        "ratings": 628,
+        "alpha": 0.2531,
+        "low": 0.195,
+        "high": 0.2984
+      },
+      {
+        "subreddit": "torontoraptors",
+        "units": 168,
+        "ratings": 618,
+        "alpha": 0.2535,
+        "low": 0.199,
+        "high": 0.3071
+      },
+      {
+        "subreddit": "NYKnicks",
+        "units": 152,
+        "ratings": 575,
+        "alpha": 0.2537,
+        "low": 0.1915,
+        "high": 0.3092
+      },
+      {
+        "subreddit": "2meirl4meirl",
+        "units": 193,
+        "ratings": 731,
+        "alpha": 0.2539,
+        "low": 0.1968,
+        "high": 0.2995
+      },
+      {
+        "subreddit": "liberalgunowners",
+        "units": 156,
+        "ratings": 567,
+        "alpha": 0.2539,
+        "low": 0.1878,
+        "high": 0.3108
+      },
+      {
+        "subreddit": "SuicideWatch",
+        "units": 188,
+        "ratings": 675,
+        "alpha": 0.2544,
+        "low": 0.1938,
+        "high": 0.3158
+      },
+      {
+        "subreddit": "sadcringe",
+        "units": 189,
+        "ratings": 687,
+        "alpha": 0.2566,
+        "low": 0.207,
+        "high": 0.3126
+      },
+      {
+        "subreddit": "exchristian",
+        "units": 166,
+        "ratings": 626,
+        "alpha": 0.2567,
+        "low": 0.1919,
+        "high": 0.3174
+      },
+      {
+        "subreddit": "AskMenOver30",
+        "units": 153,
+        "ratings": 562,
+        "alpha": 0.2573,
+        "low": 0.1883,
+        "high": 0.323
+      },
+      {
+        "subreddit": "chelseafc",
+        "units": 164,
+        "ratings": 601,
+        "alpha": 0.258,
+        "low": 0.2042,
+        "high": 0.317
+      },
+      {
+        "subreddit": "greysanatomy",
+        "units": 175,
+        "ratings": 645,
+        "alpha": 0.2598,
+        "low": 0.2027,
+        "high": 0.3192
+      },
+      {
+        "subreddit": "4PanelCringe",
+        "units": 192,
+        "ratings": 695,
+        "alpha": 0.2615,
+        "low": 0.2135,
+        "high": 0.309
+      },
+      {
+        "subreddit": "cringepics",
+        "units": 185,
+        "ratings": 686,
+        "alpha": 0.2617,
+        "low": 0.2041,
+        "high": 0.3214
+      },
+      {
+        "subreddit": "IncelsWithoutHate",
+        "units": 158,
+        "ratings": 576,
+        "alpha": 0.2619,
+        "low": 0.1905,
+        "high": 0.3324
+      },
+      {
+        "subreddit": "socialanxiety",
+        "units": 232,
+        "ratings": 861,
+        "alpha": 0.2641,
+        "low": 0.2114,
+        "high": 0.3127
+      },
+      {
+        "subreddit": "Tinder",
+        "units": 174,
+        "ratings": 654,
+        "alpha": 0.2642,
+        "low": 0.208,
+        "high": 0.3255
+      },
+      {
+        "subreddit": "Jokes",
+        "units": 177,
+        "ratings": 676,
+        "alpha": 0.2645,
+        "low": 0.2067,
+        "high": 0.3178
+      },
+      {
+        "subreddit": "LifeProTips",
+        "units": 167,
+        "ratings": 600,
+        "alpha": 0.2646,
+        "low": 0.2097,
+        "high": 0.3224
+      },
+      {
+        "subreddit": "Blackops4",
+        "units": 181,
+        "ratings": 693,
+        "alpha": 0.2654,
+        "low": 0.207,
+        "high": 0.3212
+      },
+      {
+        "subreddit": "dating",
+        "units": 165,
+        "ratings": 605,
+        "alpha": 0.2659,
+        "low": 0.2035,
+        "high": 0.319
+      },
+      {
+        "subreddit": "My600lbLife",
+        "units": 190,
+        "ratings": 704,
+        "alpha": 0.266,
+        "low": 0.203,
+        "high": 0.3226
+      },
+      {
+        "subreddit": "raimimemes",
+        "units": 189,
+        "ratings": 699,
+        "alpha": 0.266,
+        "low": 0.2112,
+        "high": 0.3232
+      },
+      {
+        "subreddit": "INTP",
+        "units": 161,
+        "ratings": 591,
+        "alpha": 0.2663,
+        "low": 0.209,
+        "high": 0.3252
+      },
+      {
+        "subreddit": "nonononoyes",
+        "units": 210,
+        "ratings": 788,
+        "alpha": 0.2664,
+        "low": 0.2104,
+        "high": 0.3202
+      },
+      {
+        "subreddit": "NYYankees",
+        "units": 184,
+        "ratings": 694,
+        "alpha": 0.2675,
+        "low": 0.2154,
+        "high": 0.3274
+      },
+      {
+        "subreddit": "intj",
+        "units": 161,
+        "ratings": 586,
+        "alpha": 0.2684,
+        "low": 0.2051,
+        "high": 0.3282
+      },
+      {
+        "subreddit": "OkCupid",
+        "units": 214,
+        "ratings": 817,
+        "alpha": 0.2695,
+        "low": 0.2187,
+        "high": 0.3185
+      },
+      {
+        "subreddit": "Gunners",
+        "units": 178,
+        "ratings": 657,
+        "alpha": 0.2696,
+        "low": 0.2225,
+        "high": 0.3221
+      },
+      {
+        "subreddit": "danganronpa",
+        "units": 214,
+        "ratings": 787,
+        "alpha": 0.2697,
+        "low": 0.221,
+        "high": 0.3187
+      },
+      {
+        "subreddit": "gatekeeping",
+        "units": 189,
+        "ratings": 723,
+        "alpha": 0.27,
+        "low": 0.2102,
+        "high": 0.3207
+      },
+      {
+        "subreddit": "TalesFromYourServer",
+        "units": 205,
+        "ratings": 738,
+        "alpha": 0.2716,
+        "low": 0.221,
+        "high": 0.3288
+      },
+      {
+        "subreddit": "instant_regret",
+        "units": 184,
+        "ratings": 674,
+        "alpha": 0.2717,
+        "low": 0.2138,
+        "high": 0.3287
+      },
+      {
+        "subreddit": "barstoolsports",
+        "units": 197,
+        "ratings": 712,
+        "alpha": 0.2729,
+        "low": 0.219,
+        "high": 0.3161
+      },
+      {
+        "subreddit": "terriblefacebookmemes",
+        "units": 184,
+        "ratings": 686,
+        "alpha": 0.2729,
+        "low": 0.2208,
+        "high": 0.3232
+      },
+      {
+        "subreddit": "SubredditDrama",
+        "units": 154,
+        "ratings": 559,
+        "alpha": 0.2731,
+        "low": 0.2117,
+        "high": 0.3345
+      },
+      {
+        "subreddit": "OrlandoMagic",
+        "units": 194,
+        "ratings": 700,
+        "alpha": 0.2735,
+        "low": 0.2099,
+        "high": 0.3378
+      },
+      {
+        "subreddit": "lewronggeneration",
+        "units": 173,
+        "ratings": 653,
+        "alpha": 0.274,
+        "low": 0.2159,
+        "high": 0.3342
+      },
+      {
+        "subreddit": "vanderpumprules",
+        "units": 221,
+        "ratings": 810,
+        "alpha": 0.2741,
+        "low": 0.2197,
+        "high": 0.3212
+      },
+      {
+        "subreddit": "youseeingthisshit",
+        "units": 186,
+        "ratings": 687,
+        "alpha": 0.275,
+        "low": 0.2213,
+        "high": 0.327
+      },
+      {
+        "subreddit": "Wellthatsucks",
+        "units": 182,
+        "ratings": 638,
+        "alpha": 0.2753,
+        "low": 0.2169,
+        "high": 0.3318
+      },
+      {
+        "subreddit": "antiMLM",
+        "units": 194,
+        "ratings": 707,
+        "alpha": 0.2755,
+        "low": 0.2209,
+        "high": 0.3262
+      },
+      {
+        "subreddit": "Mavericks",
+        "units": 185,
+        "ratings": 685,
+        "alpha": 0.2769,
+        "low": 0.2249,
+        "high": 0.338
+      },
+      {
+        "subreddit": "TrueOffMyChest",
+        "units": 183,
+        "ratings": 668,
+        "alpha": 0.277,
+        "low": 0.2176,
+        "high": 0.3355
+      },
+      {
+        "subreddit": "Roadcam",
+        "units": 169,
+        "ratings": 634,
+        "alpha": 0.2772,
+        "low": 0.2194,
+        "high": 0.339
+      },
+      {
+        "subreddit": "holdmycosmo",
+        "units": 180,
+        "ratings": 662,
+        "alpha": 0.2773,
+        "low": 0.2193,
+        "high": 0.3328
+      },
+      {
+        "subreddit": "DetroitPistons",
+        "units": 193,
+        "ratings": 701,
+        "alpha": 0.2775,
+        "low": 0.2253,
+        "high": 0.3267
+      },
+      {
+        "subreddit": "datingoverthirty",
+        "units": 208,
+        "ratings": 783,
+        "alpha": 0.2778,
+        "low": 0.2182,
+        "high": 0.3427
+      },
+      {
+        "subreddit": "ProtectAndServe",
+        "units": 174,
+        "ratings": 638,
+        "alpha": 0.2781,
+        "low": 0.2213,
+        "high": 0.3368
+      },
+      {
+        "subreddit": "CollegeBasketball",
+        "units": 199,
+        "ratings": 740,
+        "alpha": 0.2782,
+        "low": 0.2242,
+        "high": 0.3356
+      },
+      {
+        "subreddit": "sabres",
+        "units": 151,
+        "ratings": 547,
+        "alpha": 0.2783,
+        "low": 0.2043,
+        "high": 0.3331
+      },
+      {
+        "subreddit": "TheSimpsons",
+        "units": 219,
+        "ratings": 815,
+        "alpha": 0.2788,
+        "low": 0.2306,
+        "high": 0.3335
+      },
+      {
+        "subreddit": "freefolk",
+        "units": 181,
+        "ratings": 659,
+        "alpha": 0.279,
+        "low": 0.2218,
+        "high": 0.3334
+      },
+      {
+        "subreddit": "thatHappened",
+        "units": 192,
+        "ratings": 708,
+        "alpha": 0.2791,
+        "low": 0.2209,
+        "high": 0.3345
+      },
+      {
+        "subreddit": "Judaism",
+        "units": 161,
+        "ratings": 580,
+        "alpha": 0.2798,
+        "low": 0.2107,
+        "high": 0.3403
+      },
+      {
+        "subreddit": "childfree",
+        "units": 177,
+        "ratings": 631,
+        "alpha": 0.2812,
+        "low": 0.2198,
+        "high": 0.3354
+      },
+      {
+        "subreddit": "arrow",
+        "units": 178,
+        "ratings": 649,
+        "alpha": 0.2826,
+        "low": 0.2231,
+        "high": 0.333
+      },
+      {
+        "subreddit": "DiWHY",
+        "units": 190,
+        "ratings": 691,
+        "alpha": 0.283,
+        "low": 0.2238,
+        "high": 0.3392
+      },
+      {
+        "subreddit": "SeattleWA",
+        "units": 150,
+        "ratings": 545,
+        "alpha": 0.2838,
+        "low": 0.2248,
+        "high": 0.3394
+      },
+      {
+        "subreddit": "Christianity",
+        "units": 160,
+        "ratings": 590,
+        "alpha": 0.284,
+        "low": 0.2063,
+        "high": 0.3553
+      },
+      {
+        "subreddit": "CoDCompetitive",
+        "units": 158,
+        "ratings": 584,
+        "alpha": 0.2869,
+        "low": 0.2169,
+        "high": 0.3504
+      },
+      {
+        "subreddit": "loveafterlockup",
+        "units": 241,
+        "ratings": 870,
+        "alpha": 0.2869,
+        "low": 0.238,
+        "high": 0.3381
+      },
+      {
+        "subreddit": "wholesomememes",
+        "units": 214,
+        "ratings": 773,
+        "alpha": 0.2873,
+        "low": 0.2334,
+        "high": 0.3429
+      },
+      {
+        "subreddit": "DunderMifflin",
+        "units": 176,
+        "ratings": 627,
+        "alpha": 0.2876,
+        "low": 0.2315,
+        "high": 0.3463
+      },
+      {
+        "subreddit": "fatlogic",
+        "units": 177,
+        "ratings": 640,
+        "alpha": 0.2893,
+        "low": 0.2283,
+        "high": 0.3494
+      },
+      {
+        "subreddit": "Dodgers",
+        "units": 179,
+        "ratings": 639,
+        "alpha": 0.2907,
+        "low": 0.2191,
+        "high": 0.3471
+      },
+      {
+        "subreddit": "sydney",
+        "units": 159,
+        "ratings": 571,
+        "alpha": 0.2908,
+        "low": 0.2242,
+        "high": 0.3657
+      },
+      {
+        "subreddit": "confessions",
+        "units": 220,
+        "ratings": 792,
+        "alpha": 0.2911,
+        "low": 0.234,
+        "high": 0.3434
+      },
+      {
+        "subreddit": "90dayfianceuncensored",
+        "units": 221,
+        "ratings": 789,
+        "alpha": 0.2933,
+        "low": 0.2333,
+        "high": 0.3495
+      },
+      {
+        "subreddit": "depression",
+        "units": 178,
+        "ratings": 633,
+        "alpha": 0.2933,
+        "low": 0.2168,
+        "high": 0.3543
+      },
+      {
+        "subreddit": "AskMen",
+        "units": 178,
+        "ratings": 634,
+        "alpha": 0.2945,
+        "low": 0.2283,
+        "high": 0.3625
+      },
+      {
+        "subreddit": "MaliciousCompliance",
+        "units": 184,
+        "ratings": 662,
+        "alpha": 0.2959,
+        "low": 0.2429,
+        "high": 0.3534
+      },
+      {
+        "subreddit": "TheWalkingDeadGame",
+        "units": 182,
+        "ratings": 653,
+        "alpha": 0.2961,
+        "low": 0.2383,
+        "high": 0.3577
+      },
+      {
+        "subreddit": "timberwolves",
+        "units": 220,
+        "ratings": 786,
+        "alpha": 0.298,
+        "low": 0.2475,
+        "high": 0.3473
+      },
+      {
+        "subreddit": "JUSTNOMIL",
+        "units": 159,
+        "ratings": 577,
+        "alpha": 0.2992,
+        "low": 0.2354,
+        "high": 0.3574
+      },
+      {
+        "subreddit": "Advice",
+        "units": 187,
+        "ratings": 667,
+        "alpha": 0.3008,
+        "low": 0.2346,
+        "high": 0.3658
+      },
+      {
+        "subreddit": "teenagers",
+        "units": 186,
+        "ratings": 674,
+        "alpha": 0.301,
+        "low": 0.2387,
+        "high": 0.3511
+      },
+      {
+        "subreddit": "GreenBayPackers",
+        "units": 181,
+        "ratings": 657,
+        "alpha": 0.3015,
+        "low": 0.2433,
+        "high": 0.3608
+      },
+      {
+        "subreddit": "traaaaaaannnnnnnnnns",
+        "units": 210,
+        "ratings": 769,
+        "alpha": 0.3038,
+        "low": 0.2547,
+        "high": 0.3498
+      },
+      {
+        "subreddit": "yesyesyesyesno",
+        "units": 196,
+        "ratings": 713,
+        "alpha": 0.3038,
+        "low": 0.2556,
+        "high": 0.3512
+      },
+      {
+        "subreddit": "videos",
+        "units": 190,
+        "ratings": 702,
+        "alpha": 0.3061,
+        "low": 0.2462,
+        "high": 0.3617
+      },
+      {
+        "subreddit": "EdmontonOilers",
+        "units": 185,
+        "ratings": 680,
+        "alpha": 0.3065,
+        "low": 0.2489,
+        "high": 0.3636
+      },
+      {
+        "subreddit": "TooAfraidToAsk",
+        "units": 196,
+        "ratings": 716,
+        "alpha": 0.3065,
+        "low": 0.2479,
+        "high": 0.3703
+      },
+      {
+        "subreddit": "TrollXChromosomes",
+        "units": 194,
+        "ratings": 718,
+        "alpha": 0.3065,
+        "low": 0.2424,
+        "high": 0.3593
+      },
+      {
+        "subreddit": "Conservative",
+        "units": 156,
+        "ratings": 571,
+        "alpha": 0.3066,
+        "low": 0.2353,
+        "high": 0.3724
+      },
+      {
+        "subreddit": "chicagobulls",
+        "units": 168,
+        "ratings": 626,
+        "alpha": 0.3068,
+        "low": 0.2465,
+        "high": 0.3623
+      },
+      {
+        "subreddit": "ComedyCemetery",
+        "units": 168,
+        "ratings": 599,
+        "alpha": 0.3081,
+        "low": 0.2494,
+        "high": 0.3662
+      },
+      {
+        "subreddit": "houston",
+        "units": 169,
+        "ratings": 607,
+        "alpha": 0.3104,
+        "low": 0.2477,
+        "high": 0.3719
+      },
+      {
+        "subreddit": "DeadBedrooms",
+        "units": 164,
+        "ratings": 603,
+        "alpha": 0.3128,
+        "low": 0.2545,
+        "high": 0.3708
+      },
+      {
+        "subreddit": "CFB",
+        "units": 181,
+        "ratings": 652,
+        "alpha": 0.3131,
+        "low": 0.2521,
+        "high": 0.3612
+      },
+      {
+        "subreddit": "KidsAreFuckingStupid",
+        "units": 176,
+        "ratings": 653,
+        "alpha": 0.3131,
+        "low": 0.2479,
+        "high": 0.3685
+      },
+      {
+        "subreddit": "deadbydaylight",
+        "units": 166,
+        "ratings": 622,
+        "alpha": 0.3157,
+        "low": 0.2551,
+        "high": 0.3746
+      },
+      {
+        "subreddit": "heroesofthestorm",
+        "units": 157,
+        "ratings": 566,
+        "alpha": 0.3158,
+        "low": 0.2512,
+        "high": 0.3795
+      },
+      {
+        "subreddit": "TeenMomOGandTeenMom2",
+        "units": 217,
+        "ratings": 783,
+        "alpha": 0.3174,
+        "low": 0.2561,
+        "high": 0.3841
+      },
+      {
+        "subreddit": "exmormon",
+        "units": 212,
+        "ratings": 777,
+        "alpha": 0.3192,
+        "low": 0.2619,
+        "high": 0.3786
+      },
+      {
+        "subreddit": "LGBTeens",
+        "units": 199,
+        "ratings": 723,
+        "alpha": 0.3193,
+        "low": 0.2582,
+        "high": 0.3796
+      },
+      {
+        "subreddit": "askwomenadvice",
+        "units": 182,
+        "ratings": 644,
+        "alpha": 0.3208,
+        "low": 0.2485,
+        "high": 0.3871
+      },
+      {
+        "subreddit": "nyjets",
+        "units": 166,
+        "ratings": 608,
+        "alpha": 0.3211,
+        "low": 0.2664,
+        "high": 0.3818
+      },
+      {
+        "subreddit": "texas",
+        "units": 151,
+        "ratings": 549,
+        "alpha": 0.3235,
+        "low": 0.2552,
+        "high": 0.3957
+      },
+      {
+        "subreddit": "Scotland",
+        "units": 164,
+        "ratings": 596,
+        "alpha": 0.3265,
+        "low": 0.2588,
+        "high": 0.3819
+      },
+      {
+        "subreddit": "entitledparents",
+        "units": 205,
+        "ratings": 777,
+        "alpha": 0.3266,
+        "low": 0.268,
+        "high": 0.3865
+      },
+      {
+        "subreddit": "EDAnonymous",
+        "units": 158,
+        "ratings": 558,
+        "alpha": 0.3282,
+        "low": 0.2647,
+        "high": 0.3906
+      },
+      {
+        "subreddit": "TIHI",
+        "units": 162,
+        "ratings": 594,
+        "alpha": 0.3328,
+        "low": 0.2714,
+        "high": 0.3972
+      },
+      {
+        "subreddit": "AskWomen",
+        "units": 195,
+        "ratings": 693,
+        "alpha": 0.3336,
+        "low": 0.2685,
+        "high": 0.4005
+      },
+      {
+        "subreddit": "reactiongifs",
+        "units": 176,
+        "ratings": 628,
+        "alpha": 0.3355,
+        "low": 0.2703,
+        "high": 0.4027
+      },
+      {
+        "subreddit": "Marriage",
+        "units": 182,
+        "ratings": 646,
+        "alpha": 0.336,
+        "low": 0.2651,
+        "high": 0.3973
+      },
+      {
+        "subreddit": "AnimalsBeingBros",
+        "units": 231,
+        "ratings": 827,
+        "alpha": 0.3383,
+        "low": 0.2856,
+        "high": 0.3931
+      },
+      {
+        "subreddit": "breakingmom",
+        "units": 163,
+        "ratings": 593,
+        "alpha": 0.3437,
+        "low": 0.2785,
+        "high": 0.4187
+      },
+      {
+        "subreddit": "NewYorkMets",
+        "units": 167,
+        "ratings": 609,
+        "alpha": 0.3445,
+        "low": 0.2755,
+        "high": 0.4209
+      },
+      {
+        "subreddit": "Divorce",
+        "units": 205,
+        "ratings": 721,
+        "alpha": 0.3457,
+        "low": 0.2868,
+        "high": 0.4019
+      },
+      {
+        "subreddit": "self",
+        "units": 195,
+        "ratings": 703,
+        "alpha": 0.3825,
+        "low": 0.3214,
+        "high": 0.4342
+      }
+    ]
+  },
+  "ceilings": {
+    "goemotions_28": [
+      {
+        "k_coders_per_unit": 3,
+        "units": 25829,
+        "strict": {
+          "trials": 38661,
+          "accuracy": 0.5829
+        },
+        "tie_broken": {
+          "trials": 77487,
+          "accuracy": 0.4742
+        },
+        "tie_share": 0.5011
+      },
+      {
+        "k_coders_per_unit": 5,
+        "units": 9014,
+        "strict": {
+          "trials": 30159,
+          "accuracy": 0.338
+        },
+        "tie_broken": {
+          "trials": 45070,
+          "accuracy": 0.2653
+        },
+        "tie_share": 0.3308
+      }
+    ],
+    "goemotions_5": [
+      {
+        "k_coders_per_unit": 3,
+        "units": 37335,
+        "strict": {
+          "trials": 68250,
+          "accuracy": 0.718
+        },
+        "tie_broken": {
+          "trials": 112005,
+          "accuracy": 0.588
+        },
+        "tie_share": 0.3907
+      },
+      {
+        "k_coders_per_unit": 5,
+        "units": 17910,
+        "strict": {
+          "trials": 73232,
+          "accuracy": 0.5013
+        },
+        "tie_broken": {
+          "trials": 89550,
+          "accuracy": 0.4645
+        },
+        "tie_share": 0.1822
+      }
+    ],
+    "mtbench_contestant": [
+      {
+        "k_coders_per_unit": 3,
+        "units": 271,
+        "strict": {
+          "trials": 513,
+          "accuracy": 0.7661
+        },
+        "tie_broken": {
+          "trials": 813,
+          "accuracy": 0.663
+        },
+        "tie_share": 0.369
+      }
+    ]
+  },
+  "mtbench_meta": {
+    "duplicate_rows_removed": 1,
+    "rows": 3354,
+    "units": 1814,
+    "judges": 65
+  },
+  "elapsed_s": 88.9
+}
