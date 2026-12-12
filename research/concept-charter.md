@@ -3,7 +3,7 @@
 - **Track**: Data Science / ML (measurement-quality engineering; portfolio case study)
 - **Target Difficulty**: 07/10 — statistical depth is high (measurement theory, resampling, panel design), streaming/systems complexity is deliberately low
 - **Language**: English (repo + writeup), French companion page, Thai working notes
-- **Status**: concept charter, grounded by live probes on 2026-12-12 (UTC); **L1 and L2 complete** (see `docs/findings-L1.md`, `docs/findings-L2.md`)
+- **Status**: concept charter, grounded by live probes on 2026-12-12 (UTC); **L1, L2 and L3 complete** (see `docs/findings-L1.md`, `docs/findings-L2.md`, `docs/writeup-EN.md`)
 - **Decision**: user selected the human-panel-only candidate; LLM judges are out of scope for v1
 
 ## Candidate Comparison Matrix
@@ -74,7 +74,7 @@ The last row is **not admissible**: `model_a` names a different model in every u
 
 - **L1 — Reproduce the ceiling (1 day).** Both corpora ingested as long-form frames with explicit statuses; pooled α under every missing-data policy; `category_skew`, `coder_agreement`, per-unit disagreement table; the 28-way vs 5-way vs pairwise declaration table.
 - **L2 — Turn α into decisions (3-4 days).** Slice intervals with the units scheme; coder jackknife influence; `plan_alpha` sample-size curves for a hypothetical re-annotation; majority-vote ceiling with a leave-one-coder-out estimator; companion coefficients (Gwet AC1, Conger/Fleiss κ, ICC where the level permits, G-theory D-study) to show the coefficient determines the story as much as the data does.
-- **L3 — Ship the gate (1 week).** `study.toml` specs + `reliability-lab evaluate` in CI with structured exit codes; frozen audit-set manifest so a re-audit compares the same units; versioned JSON + Parquet artifacts with provenance; FR/EN writeup; a small `alphaceiling audit <ratings> <spec>` wrapper.
+- **L3 — Ship the gate (1 week).** **Done.** `study/*.toml` generated from the same declarations the analysis uses, a frozen audit set per study (hash-selected ids + sha256 digest in `study/manifests/`), `alphaceiling.export` -> `gate.py` running `reliability-lab evaluate` with all four exit codes exercised (`synthetic_pass` 0, `trace_fixture` 3, three corpora 2, schema error 1), `.github/workflows/reliability-gate.yml` asserting `study/expected_exit_codes.json`, and the FR/EN writeups.
 
 ## Deliverables (portfolio case study)
 

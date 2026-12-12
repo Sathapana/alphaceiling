@@ -1,0 +1,112 @@
+[
+  {
+    "study": "goemotions_28",
+    "exit_code": 2,
+    "decision": "threshold failure",
+    "alpha": 0.27253971269401744,
+    "report": "artifacts\\gate\\goemotions_28.json",
+    "stdout_tail": [
+      "",
+      "Notes",
+      "  - Units scheme: whole units are resampled with replacement, and D_e is recomputed in every replicate. The coders are held fixed: the interval generalises to new units rated by these coders.",
+      "  - All estimates use the same resamples, so their intervals are paired.",
+      "",
+      "Gate status: FAIL (gate) (exit code 2)",
+      "  policy=as_missing, alpha=0.2725, CI=[0.2615, 0.2841]",
+      "  policy=as_category, alpha=0.2725, CI=[0.2615, 0.2841]",
+      "  failure: as_missing: alpha=0.2725 < min_alpha=0.6670",
+      "  failure: as_missing: low=0.2615 < min_low=0.6000",
+      "  failure: as_category: alpha=0.2725 < min_alpha=0.6670",
+      "  failure: as_category: low=0.2615 < min_low=0.6000"
+    ],
+    "stderr_tail": []
+  },
+  {
+    "study": "goemotions_5",
+    "exit_code": 2,
+    "decision": "threshold failure",
+    "alpha": 0.35067519017524096,
+    "report": "artifacts\\gate\\goemotions_5.json",
+    "stdout_tail": [
+      "",
+      "Notes",
+      "  - Units scheme: whole units are resampled with replacement, and D_e is recomputed in every replicate. The coders are held fixed: the interval generalises to new units rated by these coders.",
+      "  - All estimates use the same resamples, so their intervals are paired.",
+      "",
+      "Gate status: FAIL (gate) (exit code 2)",
+      "  policy=as_missing, alpha=0.3507, CI=[0.3394, 0.3624]",
+      "  policy=as_category, alpha=0.3507, CI=[0.3394, 0.3624]",
+      "  failure: as_missing: alpha=0.3507 < min_alpha=0.6670",
+      "  failure: as_missing: low=0.3394 < min_low=0.6000",
+      "  failure: as_category: alpha=0.3507 < min_alpha=0.6670",
+      "  failure: as_category: low=0.3394 < min_low=0.6000"
+    ],
+    "stderr_tail": []
+  },
+  {
+    "study": "mtbench_contestant",
+    "exit_code": 2,
+    "decision": "threshold failure",
+    "alpha": 0.5862671177594232,
+    "report": "artifacts\\gate\\mtbench_contestant.json",
+    "stdout_tail": [
+      "as_missing                   0.586    0.555    0.615       0    0.013  | :\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 |",
+      "as_category                  0.586    0.555    0.615       0    0.013  | :\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 |",
+      "",
+      "Notes",
+      "  - Units scheme: whole units are resampled with replacement, and D_e is recomputed in every replicate. The coders are held fixed: the interval generalises to new units rated by these coders.",
+      "  - All estimates use the same resamples, so their intervals are paired.",
+      "",
+      "Gate status: FAIL (gate) (exit code 2)",
+      "  policy=as_missing, alpha=0.5863, CI=[0.5548, 0.6147]",
+      "  policy=as_category, alpha=0.5863, CI=[0.5548, 0.6147]",
+      "  failure: as_missing: alpha=0.5863 < min_alpha=0.6670",
+      "  failure: as_category: alpha=0.5863 < min_alpha=0.6670"
+    ],
+    "stderr_tail": []
+  },
+  {
+    "study": "synthetic_pass",
+    "exit_code": 0,
+    "decision": "pass",
+    "alpha": 0.8469344484562837,
+    "report": "artifacts\\gate\\synthetic_pass.json",
+    "stdout_tail": [
+      "",
+      "estimate                     alpha      low     high  failed  P(<min)  interval                  ",
+      "as_missing                   0.847    0.821    0.873       0    0.000  | :               \u2500\u2500\u2500\u25cf\u2500\u2500 |",
+      "as_category                  0.789    0.762    0.815       0    0.000  | :          \u2500\u2500\u25cf\u2500\u2500\u2500      |",
+      "",
+      "Notes",
+      "  - Units scheme: whole units are resampled with replacement, and D_e is recomputed in every replicate. The coders are held fixed: the interval generalises to new units rated by these coders.",
+      "  - All estimates use the same resamples, so their intervals are paired.",
+      "",
+      "Gate status: PASS (exit code 0)",
+      "  policy=as_missing, alpha=0.8469, CI=[0.8205, 0.8732]",
+      "  policy=as_category, alpha=0.7887, CI=[0.7621, 0.8149]"
+    ],
+    "stderr_tail": []
+  },
+  {
+    "study": "trace_fixture",
+    "exit_code": 3,
+    "decision": "pass with findings",
+    "alpha": 0.7950875752599891,
+    "report": "artifacts\\gate\\trace_fixture.json",
+    "stdout_tail": [
+      "as_missing                   0.795    0.720    0.864       0    0.000  | :         \u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500 |",
+      "as_category                  0.795    0.720    0.864       0    0.000  | :         \u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500 |",
+      "",
+      "Notes",
+      "  - Units scheme: whole units are resampled with replacement, and D_e is recomputed in every replicate. The coders are held fixed: the interval generalises to new units rated by these coders.",
+      "  - All estimates use the same resamples, so their intervals are paired.",
+      "",
+      "Gate status: FAIL (strict warnings/findings) (exit code 3)",
+      "  policy=as_missing, alpha=0.7951, CI=[0.7201, 0.8639]",
+      "  policy=as_category, alpha=0.7951, CI=[0.7201, 0.8639]",
+      "  strict finding: TraceWarning: Conditions differ in temperature as well as the prompt {'prompt_v1': 0.0, 'prompt_v2': 0.7}; differences are not attributable to the prompt alone.",
+      "  strict finding: trace_finding: Conditions differ in temperature as well as the prompt {'prompt_v1': 0.0, 'prompt_v2': 0.7}; differences are not attributable to the prompt alone."
+    ],
+    "stderr_tail": []
+  }
+]

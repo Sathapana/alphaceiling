@@ -1,0 +1,8 @@
+{
+  "_comment": "Expected exit codes for the frozen audit sets. 0 = pass, 2 = below the pre-registered floor, 3 = pass with a design finding. A change here is a deliberate decision, not a fix.",
+  "goemotions_28": 2,
+  "goemotions_5": 2,
+  "mtbench_contestant": 2,
+  "synthetic_pass": 0,
+  "trace_fixture": 3
+}

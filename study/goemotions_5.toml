@@ -1,0 +1,29 @@
+# AlphaCeiling gate — GoEmotions collapsed to five values
+# Audit set: study/manifests/goemotions_5.json (frozen unit ids, digest-checked at load)
+# Run: reliability-lab evaluate study/goemotions_5.toml data/audit/goemotions_5.parquet --output reports/goemotions_5.json
+
+[study]
+measurement = "nominal"
+values = ["Neutral", "Positive", "Negative", "Ambiguous", "Mixed"]
+coders = ["rater_id"]
+design = "human_panel"
+missing_policies = ["as_missing", "as_category"]
+# inapplicable_as = "missing"
+
+[columns]
+unit = "unit_id"
+rater = "rater_id"
+value = "value"
+status = "status"
+
+[bootstrap]
+scheme = "units"
+method = "percentile"
+confidence = 0.95
+n_resamples = 1000
+seed = 7
+
+[gate]
+min_alpha = 0.667
+min_low = 0.6
+strict = false

@@ -20,14 +20,22 @@ encoding*.
 ```
 src/alphaceiling/
   corpora.py   # content-pinned loaders; explicit status per coding
-  ceiling.py   # leave-one-coder-out majority-vote ceiling
-  run_l1.py    # L1: four declared studies + slice sweep + ceilings -> artifacts/
-  figures.py   # study-level figures from the saved tables -> artifacts/l1/figures/
-research/
-  concept-charter.md   # matrix, verification log, L1-L3 plan
-  probes/              # exploratory scripts that produced the charter's numbers
-artifacts/l1/          # versioned reports (JSON, Parquet, figures) — generated, not hand-edited
-data/                  # corpus downloads (git-ignored)
+  ceiling.py   # leave-one-coder-out plurality ceiling
+  manifest.py  # hash-selected, digest-checked audit sets
+  run_l1.py    # L1: four declared studies + slice sweep + ceilings -> artifacts/l1/
+  run_l2.py    # L2: coefficient ladder, strata, coder curve, planning, queues -> artifacts/l2/
+  figures.py   # study-level figures
+  specs.py     # writes the TOML study specifications from the same declarations
+  export.py    # writes the canonical ratings tables the gate runs on
+  gate.py      # runs reliability-lab evaluate and maps its exit code to a verdict
+study/
+  *.toml                     # generated study specifications (one per gate)
+  manifests/*.json           # frozen audit sets: unit ids + sha256 digest
+  expected_exit_codes.json   # the pre-registered verdicts CI asserts
+research/concept-charter.md  # matrix, verification log, L1-L3 plan
+docs/                        # findings + writeups (EN, FR)
+artifacts/                   # versioned reports, figures, gate output — generated, not hand-edited
+data/                        # corpus downloads and audit tables (git-ignored)
 ```
 
 ## Run
@@ -35,10 +43,31 @@ data/                  # corpus downloads (git-ignored)
 ```bash
 C:/Python312/python.exe -m venv .venv
 ./.venv/Scripts/python.exe -m pip install -r requirements.txt
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l1
+PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l1   # headline + ceiling, ~90 s
+PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l2   # decisions, ~145 s
 ```
 
 Corpora download on first run into `data/` and are verified against an expected row count.
+
+## The gate
+
+```bash
+PYTHONPATH=src python -m alphaceiling.specs       # TOML specs from the declarations
+PYTHONPATH=src python -m alphaceiling.export      # canonical tables, filtered to the frozen manifest
+PYTHONPATH=src python -m alphaceiling.gate --study all --expect study/expected_exit_codes.json
+```
+
+| study | α (audit set) | exit | meaning |
+| :--- | ---: | ---: | :--- |
+| `goemotions_28` | 0.2725 | 2 | below the 0.667 floor |
+| `goemotions_5` | 0.3507 | 2 | below the floor |
+| `mtbench_contestant` | 0.5863 | 2 | below the floor |
+| `synthetic_pass` | 0.8469 | 0 | passes — the gate opens |
+| `trace_fixture` | 0.7951 | 3 | passes, but its two conditions differ in temperature as well as prompt |
+
+Exit codes are the library's: `0` pass, `1` usage/schema, `2` threshold failure, `3` pass with a design
+finding. `.github/workflows/reliability-gate.yml` runs all five and fails if any drifts from
+`study/expected_exit_codes.json`.
 
 ## Declared encodings
 
@@ -51,15 +80,15 @@ Corpora download on first run into `data/` and are verified against an expected 
 
 ## Status
 
-**L1 and L2 complete** (2026-12-12). L1: four declared studies, coverage of every rating status,
+**L1, L2 and L3 complete** (2026-12-12). L1: four declared studies, coverage of every rating status,
 category skew, coder jackknife, a 167-slice subreddit sweep, and the plurality ceiling per protocol
 stratum (`docs/findings-L1.md`). L2: coefficient ladder, protocol-stratum α, an empirical coder-count
-curve, planning rules, and the adjudication queues (`docs/findings-L2.md`).
+curve, planning rules, and the adjudication queues (`docs/findings-L2.md`). L3: TOML specs, frozen
+audit manifests, the CI gate with all four exit codes exercised, and bilingual writeups
+(`docs/writeup-EN.md`, `docs/writeup-FR.md`).
 
 Four numbers carry the case: GoEmotions α **0.2685** at its published 28-way level (17.0 % of ratings
 inexpressible there) against **0.3517** at five values; MT-Bench pairwise **0.5863** with the
 admissible encoding against **0.1542** positional; the panel's own majority matching a held-out
 annotator **58.3 %** of the time with **50.1 %** of trials having no majority at all; and the pooled
 α sitting between a 0.435 and a 0.037 stratum, matching neither.
-
-L3 (the CI gate, TOML specs, manifests) follows the charter in `research/concept-charter.md`.

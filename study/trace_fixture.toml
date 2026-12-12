@@ -1,0 +1,37 @@
+# AlphaCeiling gate — a passing judge study whose two conditions also differ in temperature (the gate must report a design finding, exit 3)
+# Audit set: study/manifests/trace_fixture.json (frozen unit ids, digest-checked at load)
+# Run: reliability-lab evaluate study/trace_fixture.toml data/audit/trace_fixture.parquet --output reports/trace_fixture.json
+
+[study]
+measurement = "nominal"
+values = ["good", "bad"]
+coders = ["condition_id"]
+design = "prompt_robustness"
+missing_policies = ["as_missing", "as_category"]
+# inapplicable_as = "missing"
+
+[columns]
+unit = "unit_id"
+rater = "rater_id"
+value = "value"
+status = "status"
+condition_id = "condition_id"
+model_id = "model_id"
+
+[trace]
+path = "../data/audit/trace_fixture.trace.parquet"
+condition = "condition_id"
+prompt_hash = "prompt_sha"
+temperature = "temperature"
+
+[bootstrap]
+scheme = "units"
+method = "percentile"
+confidence = 0.95
+n_resamples = 500
+seed = 7
+
+[gate]
+min_alpha = 0.7
+min_low = 0.6
+strict = true

@@ -8,3 +8,7 @@ logs/
 # regenerable and large (per_unit serialised as a JSON list): 29 MB per study
 artifacts/l1/*/alpha.json
 artifacts/l1/*/tables/result.json
+
+# gate reports embed per_unit too; keep only the compact summary
+artifacts/gate/*.json
+!artifacts/gate/results.json
