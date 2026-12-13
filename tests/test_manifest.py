@@ -15,7 +15,7 @@ def test_selection_is_deterministic_and_order_independent():
     b = manifest.select_ids(["u4", "u2", "u1", "u3"], n=2, seed=7)
     assert a == b
     assert len(a) == 2
-    assert manifest.select_ids(["u3", "u1", "u2", "u4"], n=2, seed=8) != a or len(a) == 0
+    assert manifest.select_ids(["u3", "u1", "u2", "u4"], n=2, seed=8) != a
 
 
 def test_selection_is_a_stable_subset():
@@ -39,9 +39,9 @@ def test_edited_manifest_is_rejected(tmp_path, monkeypatch):
     monkeypatch.setattr(manifest, "MANIFESTS", tmp_path)
     manifest.build("demo", frame(["a", "b", "c"]), n=2, corpus_sha={})
     path = tmp_path / "demo.json"
-    payload = json.loads(path.read_text())
+    payload = json.loads(path.read_text(encoding="utf-8"))
     payload["ids"] = payload["ids"] + ["injected"]
-    path.write_text(json.dumps(payload))
+    path.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(RuntimeError, match="digest mismatch"):
         manifest.load("demo")
 

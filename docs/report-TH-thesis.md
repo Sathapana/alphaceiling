@@ -37,7 +37,7 @@
 
 งานวิจัยนี้มีวัตถุประสงค์เพื่อวัดความน่าเชื่อถือของคำตอบมนุษย์ที่ถูกใช้เป็น "คำตอบอ้างอิง" (ground truth) ในชุดข้อมูลสาธารณะ และเพื่ออธิบายกลไกที่ทำให้ค่าความน่าเชื่อถือเป็นเช่นนั้น งานใช้ **การวิจัยแบบผสมวิธี ประเภทอธิบายต่อเนื่อง (Explanatory Sequential Design: QUAN → qual → Integration)** ระยะที่หนึ่งเป็นการวิจัยเชิงปริมาณแบบสำมะโนต่อชุดข้อมูล (census) บนหน่วยวิเคราะห์ 58,011 หน่วยจากผู้ให้คะแนน 82 คน (GoEmotions) และ 1,814 หน่วยจากผู้ตัดสิน 65 คน (MT-Bench) โดยใช้ค่าสัมประสิทธิ์แอลฟาของ Krippendorff พร้อมช่วงความเชื่อมั่นสองแบบ (การสุ่มซ้ำระดับหน่วย และ jackknife ระดับผู้ให้คะแนน) และเพิ่มตัววัดที่ผู้วิจัยนิยามขึ้นคือ "เพดานเสียงข้างมาก" (plurality ceiling) ระยะที่สองเป็นการวิจัยเชิงคุณภาพแบบอธิบายต่อเนื่องจากผลเชิงปริมาณ ประกอบด้วยการวิเคราะห์เอกสาร (dataset cards เทียบกับข้อมูลที่เผยแพร่จริง) และการวิเคราะห์เนื้อหาแบบเปิดรหัสบน 60 หน่วยที่มีส่วนร่วมต่อความขัดแย้งสูงสุด (จาก 200 หน่วยที่คัดแบบเจาะจง) ระยะที่สามเป็นการบูรณาการด้วยตาราง Joint Display
 
-ผลการวิจัยเชิงปริมาณพบว่า (1) ที่ระดับ 28 หมวดตามที่ตีพิมพ์ ค่า α = 0.2685 (ช่วงความเชื่อมั่น 95% ของหน่วย 0.2652–0.2717; แบบ jackknife 0.2400–0.2969) ต่ำกว่าเกณฑ์ 0.667 อยู่ 0.3985 และมี 17.04% ของการให้คะแนนที่แสดงออกในระดับนี้ไม่ได้ (บันทึกเป็น `inapplicable` ไม่ใช่ลบทิ้ง) (2) การให้คะแนนชุดเดียวกันเมื่อประกาศเป็น 5 หมวดได้ α = 0.3517 (3) การเข้ารหัสคู่ของ MT-Bench ให้ α = 0.5863 เมื่อใช้ชื่อผู้ชนะ แต่ได้เพียง 0.1542 เมื่อใช้ป้ายตำแหน่ง ซึ่งเป็นโดเมนที่ไม่ชอบด้วยเหตุผล (4) เพดานเสียงข้างมากอยู่ที่ 58.3% ในชั้น 3 คน และ 71.8% ในชั้น 5 คน ที่ระดับ 5 หมวด โดยมี 50.1% และ 39.1% ของการทดลองตามลำดับที่ไม่มีเสียงข้างมากให้ลอกเลย (5) α แทบไม่เปลี่ยนเมื่อเพิ่มผู้ให้คะแนนจาก 2 เป็น 5 คน (ต่างกันไม่เกิน ±0.005) แต่ความกว้างของช่วงความเชื่อมั่นลดลงครึ่งหนึ่ง (6) α แบบรวม (pooled) ไม่ตรงกับชั้นใดในข้อมูล (0.912 / 0.435 / 0.037 / 0.101) เพราะชุดข้อมูลใช้ระเบียบวิธีแบบ escalate
+ผลการวิจัยเชิงปริมาณพบว่า (1) ที่ระดับ 28 หมวดตามที่ตีพิมพ์ ค่า α = 0.2685 (ช่วงความเชื่อมั่น 95% ของหน่วย 0.2652–0.2717; แบบ jackknife 0.2400–0.2969) ต่ำกว่าเกณฑ์ 0.667 อยู่ 0.3985 และมี 17.04% ของการให้คะแนนที่แสดงออกในระดับนี้ไม่ได้ (บันทึกเป็น `inapplicable` ไม่ใช่ลบทิ้ง) (2) การให้คะแนนชุดเดียวกันเมื่อประกาศเป็น 5 หมวดได้ α = 0.3517 (3) การเข้ารหัสคู่ของ MT-Bench ให้ α = 0.5863 เมื่อใช้ชื่อผู้ชนะ แต่ได้เพียง 0.1542 เมื่อใช้ป้ายตำแหน่ง ซึ่งเป็นโดเมนที่ไม่ชอบด้วยเหตุผล (4) เพดานเสียงข้างมากอยู่ที่ 58.3% ในชั้น 3 คน (ตามจำนวนค่าที่สังเกตได้; หรือ 59.3% เมื่อแบ่งตามชั้น 3 แถวของระเบียบวิธี) และ 71.8% ในชั้น 3 คน ที่ระดับ 5 หมวด โดยมี 50.1% (45.3% ในชั้น 3 แถว) และ 39.1% ของการทดลองตามลำดับที่ไม่มีเสียงข้างมากให้ลอกเลย (5) α แทบไม่เปลี่ยนเมื่อเพิ่มผู้ให้คะแนนจาก 2 เป็น 5 คน (ต่างกันไม่เกิน ±0.005) แต่ความกว้างของช่วงความเชื่อมั่นลดลงครึ่งหนึ่ง (6) α แบบรวม (pooled) ไม่ตรงกับชั้นใดในข้อมูล (0.912 / 0.435 / 0.037 / 0.101) เพราะชุดข้อมูลใช้ระเบียบวิธีแบบ escalate
 
 ผลการวิจัยเชิงคุณภาพพบหกธีมในหน่วยที่ขัดแย้งสูงสุด โดยเรียงตามความถี่: ความกำกวมของความเข้มข้นหรือหมวดที่ใกล้กัน (37/60, 61.7%), ความรู้ภายนอกหรือความรู้เฉพาะกลุ่ม (25/60, 41.7%), อารมณ์ผสมหรืออารมณ์ที่เปลี่ยนกลางประโยค (20/60, 33.3%), การประชดและการกล่าวเกินจริง (19/60, 31.7%), ข้อความสั้นหรือขาดบริบท (17/60, 28.3%) และคำหยาบ/ความเป็นปฏิปักษ์ (5/60, 8.3%) โดยเฉลี่ย 2.05 รหัสต่อหน่วย
 
@@ -49,7 +49,7 @@
 
 This study measures the reliability of the human judgements that public corpora offer as ground truth, and explains the mechanism behind the resulting coefficients. It uses an **explanatory sequential mixed-methods design (QUAN → qual → Integration)**. The quantitative phase is a census of two corpora: 58,011 units rated by 82 annotators (GoEmotions) and 1,814 units judged by 65 raters (MT-Bench), estimated with Krippendorff's alpha under two interval schemes (unit resampling and a coder jackknife), plus a plurality ceiling defined here as the accuracy a model would reach by copying the panel's own majority. The qualitative phase follows from those results: document analysis of the dataset cards against the released data, and open coding of the 60 units contributing most to observed disagreement (purposively drawn from the top 200). The third phase integrates both strands in a joint display.
 
-Quantitative results: (1) at its published 28-way level, GoEmotions reaches α = 0.2685 (95 % unit interval 0.2652–0.2717; coder jackknife 0.2400–0.2969), 0.3985 below the conventional 0.667 floor, with 17.04 % of ratings inexpressible at that level (recorded as `inapplicable`, not deleted); (2) the same judgements collapsed to five values reach α = 0.3517; (3) the MT-Bench pairwise votes give α = 0.5863 under a contestant-keyed encoding but only 0.1542 under a positional one, the latter being an inadmissible value domain; (4) the plurality ceiling is 58.3 % in the three-coder stratum and 71.8 % at five values, with 50.1 % and 39.1 % of hold-out trials respectively offering no majority at all; (5) raising coders per unit from 2 to 5 moves α by at most ±0.005 while halving the interval width; (6) the pooled α matches no stratum in the corpus (0.912 / 0.435 / 0.037 / 0.101), because the protocol escalates disputed units to extra annotators.
+Quantitative results: (1) at its published 28-way level, GoEmotions reaches α = 0.2685 (95 % unit interval 0.2652–0.2717; coder jackknife 0.2400–0.2969), 0.3985 below the conventional 0.667 floor, with 17.04 % of ratings inexpressible at that level (recorded as `inapplicable`, not deleted); (2) the same judgements collapsed to five values reach α = 0.3517; (3) the MT-Bench pairwise votes give α = 0.5863 under a contestant-keyed encoding but only 0.1542 under a positional one, the latter being an inadmissible value domain; (4) the plurality ceiling is 58.3 % in the three-coder stratum by observed codings (59.3 % when stratified by protocol rows-3) and 71.8 % in the three-coder stratum at five values, with 50.1 % (45.3 % in rows-3) and 39.1 % of hold-out trials respectively offering no majority at all; (5) raising coders per unit from 2 to 5 moves α by at most ±0.005 while halving the interval width; (6) the pooled α matches no stratum in the corpus (0.912 / 0.435 / 0.037 / 0.101), because the protocol escalates disputed units to extra annotators.
 
 Qualitative results: six themes, by frequency — intensity or nearest-category ambiguity (37/60, 61.7 %), external or in-group knowledge (25/60, 41.7 %), mixed or shifting affect (20/60, 33.3 %), sarcasm and hyperbole (19/60, 31.7 %), short or context-free text (17/60, 28.3 %), and profanity or hostility (5/60, 8.3 %), averaging 2.05 codes per unit.
 
@@ -774,19 +774,20 @@ alphaceiling/
 ## ภาคผนวก ค — คำสั่งที่ใช้ทำซ้ำ
 
 ```bash
-C:/Python312/python.exe -m venv .venv
-./.venv/Scripts/python.exe -m pip install -r requirements.txt
+python -m venv .venv
+# Activate .venv (Linux/macOS: source .venv/bin/activate | Windows: .venv\Scripts\Activate.ps1)
+python -m pip install -r requirements.txt
 
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l1     # ~90 s
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l2     # ~145 s
-./.venv/Scripts/python.exe scripts/qualitative_coding.py             # รหัสเชิงคุณภาพ
-./.venv/Scripts/python.exe scripts/thesis_figures.py                 # รูปประกอบรายงาน
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.specs
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.export
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.gate --study all \
+PYTHONPATH=src python -m alphaceiling.run_l1     # ~90 s
+PYTHONPATH=src python -m alphaceiling.run_l2     # ~145 s
+python scripts/qualitative_coding.py             # รหัสเชิงคุณภาพ
+python scripts/thesis_figures.py                 # รูปประกอบรายงาน
+PYTHONPATH=src python -m alphaceiling.specs
+PYTHONPATH=src python -m alphaceiling.export
+PYTHONPATH=src python -m alphaceiling.gate --study all \
     --expect study/expected_exit_codes.json
-PYTHONPATH=src ./.venv/Scripts/python.exe -m pytest tests -q
-./.venv/Scripts/python.exe scripts/render_report.py docs/report-TH-thesis.md docs/report-TH-thesis.html
+PYTHONPATH=src python -m pytest tests -q
+python scripts/render_report.py docs/report-TH-thesis.md docs/report-TH-thesis.html
 ```
 
 ## ภาคผนวก ง — ตารางเทียบข้อผิดพลาดที่พบและแก้ไขระหว่างการวิจัย

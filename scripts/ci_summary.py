@@ -6,7 +6,8 @@ import json
 import os
 from pathlib import Path
 
-RESULTS = Path("artifacts/gate/results.json")
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "artifacts" / "gate" / "results.json"
 
 
 def main() -> int:

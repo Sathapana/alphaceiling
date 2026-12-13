@@ -1,6 +1,5 @@
 # AlphaCeiling gate — simulated panel at alpha = 0.85 (the gate must open here)
-# Audit set: study/manifests/synthetic_pass.json (frozen unit ids, digest-checked at load)
-# Run: reliability-lab evaluate study/synthetic_pass.toml data/audit/synthetic_pass.parquet --output reports/synthetic_pass.json
+# Run: reliability-lab evaluate study/synthetic_pass.toml data/audit/synthetic_pass.parquet --output artifacts/gate/synthetic_pass.json
 
 [study]
 measurement = "nominal"

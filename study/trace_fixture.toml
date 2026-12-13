@@ -1,6 +1,5 @@
 # AlphaCeiling gate — a passing judge study whose two conditions also differ in temperature (the gate must report a design finding, exit 3)
-# Audit set: study/manifests/trace_fixture.json (frozen unit ids, digest-checked at load)
-# Run: reliability-lab evaluate study/trace_fixture.toml data/audit/trace_fixture.parquet --output reports/trace_fixture.json
+# Run: reliability-lab evaluate study/trace_fixture.toml data/audit/trace_fixture.parquet --output artifacts/gate/trace_fixture.json
 
 [study]
 measurement = "nominal"

@@ -78,8 +78,8 @@ The last row is **not admissible**: `model_a` names a different model in every u
 
 ## Deliverables (portfolio case study)
 
-1. `C:\Users\satha\projects\alphaceiling\` — repo: `src/` audit wrapper, `study/` TOML specs, `artifacts/` reports + figures, `docs/`.
-2. Public writeup (EN + FR page): *"Human ground truth is not a constant"* — three numbers (0.268 / 0.352 / 36.6 %), one gate, and the declaration table as the method.
+1. `alphaceiling/` — repo: `src/` audit wrapper, `study/` TOML specs, `artifacts/` reports + figures, `docs/`.
+2. Public writeup (EN + FR page): *"Human ground truth is not a constant"* — three numbers (0.268 / 0.352 / 59.3 % rows-3 ceiling), one gate, and the declaration table as the method.
 3. Reproducible artifacts: pinned shas, manifests, JSON reports, the four declaration figures.
 4. Reusable gate: one command that returns a verdict for any long-form ratings table.
 
@@ -107,19 +107,20 @@ prunes after 24 h). Paths are relative to `research/probes/`.
 ```bash
 # environment used (CPython 3.12.6 — this is the interpreter every number below was produced on;
 # the host's 3.14 interpreter was not used for the study)
-C:/Python312/python.exe -m venv rlenv
-./rlenv/Scripts/python.exe -m pip install "reliability-lab[sklearn,parquet,plot]"
+python -m venv rlenv
+# Activate rlenv (Linux/macOS: source rlenv/bin/activate | Windows: rlenv\Scripts\Activate.ps1)
+python -m pip install "reliability-lab[sklearn,parquet,plot]"
 
 # corpus probes, in order
-python3 probe_judge_sources.py     # HF dataset cards, rows endpoint, statistics
-python3 probe_pairwise.py          # MT-Bench config/split enumeration and row counts
+python probe_judge_sources.py     # HF dataset cards, rows endpoint, statistics
+python probe_pairwise.py          # MT-Bench config/split enumeration and row counts
 curl -sSL -o goemotions_raw.parquet \
   "https://huggingface.co/datasets/google-research-datasets/go_emotions/resolve/main/raw/train-00000-of-00001.parquet"
 
 # measurements (require the parquet + the venv)
-./rlenv/Scripts/python.exe probe_goemotions_alpha.py     # 28-way α, skew, units bootstrap, jackknife
-./rlenv/Scripts/python.exe probe_level_and_compare.py    # 5-way collapse, drop accounting
-./rlenv/Scripts/python.exe probe_humanceiling.py         # MT-Bench pairwise α, two encodings
-./rlenv/Scripts/python.exe probe_ceiling.py              # slice intervals, majority-vote ceiling
-./rlenv/Scripts/python.exe probe_compare_plan.py         # compare/non-inferiority + plan_non_inferiority smoke test
+python probe_goemotions_alpha.py     # 28-way α, skew, units bootstrap, jackknife
+python probe_level_and_compare.py    # 5-way collapse, drop accounting
+python probe_humanceiling.py         # MT-Bench pairwise α, two encodings
+python probe_ceiling.py              # slice intervals, majority-vote ceiling
+python probe_compare_plan.py         # compare/non-inferiority + plan_non_inferiority smoke test
 ```

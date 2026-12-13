@@ -1,6 +1,6 @@
 # AlphaCeiling gate — MT-Bench pairwise votes keyed by contestant
 # Audit set: study/manifests/mtbench_contestant.json (frozen unit ids, digest-checked at load)
-# Run: reliability-lab evaluate study/mtbench_contestant.toml data/audit/mtbench_contestant.parquet --output reports/mtbench_contestant.json
+# Run: reliability-lab evaluate study/mtbench_contestant.toml data/audit/mtbench_contestant.parquet --output artifacts/gate/mtbench_contestant.json
 
 [study]
 measurement = "nominal"

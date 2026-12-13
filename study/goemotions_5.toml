@@ -1,6 +1,6 @@
 # AlphaCeiling gate — GoEmotions collapsed to five values
 # Audit set: study/manifests/goemotions_5.json (frozen unit ids, digest-checked at load)
-# Run: reliability-lab evaluate study/goemotions_5.toml data/audit/goemotions_5.parquet --output reports/goemotions_5.json
+# Run: reliability-lab evaluate study/goemotions_5.toml data/audit/goemotions_5.parquet --output artifacts/gate/goemotions_5.json
 
 [study]
 measurement = "nominal"

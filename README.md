@@ -33,7 +33,10 @@ study/
   manifests/*.json           # frozen audit sets: unit ids + sha256 digest
   expected_exit_codes.json   # the pre-registered verdicts CI asserts
 research/concept-charter.md  # matrix, verification log, L1-L3 plan
-docs/                        # findings + writeups (EN, FR)
+analysis/                    # qualitative coding of top-disagreement units (CSV + summary JSON)
+scripts/                     # report rendering, qualitative coding, and thesis figure scripts
+tests/                       # unit and gate regression tests
+docs/                        # findings, writeups (EN, FR), and full research reports (TH)
 artifacts/                   # versioned reports, figures, gate output — generated, not hand-edited
 data/                        # corpus downloads and audit tables (git-ignored)
 ```
@@ -41,10 +44,11 @@ data/                        # corpus downloads and audit tables (git-ignored)
 ## Run
 
 ```bash
-C:/Python312/python.exe -m venv .venv
-./.venv/Scripts/python.exe -m pip install -r requirements.txt
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l1   # headline + ceiling, ~90 s
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l2   # decisions, ~145 s
+python -m venv .venv
+# Activate .venv (Linux/macOS: source .venv/bin/activate | Windows: .venv\Scripts\Activate.ps1)
+python -m pip install -r requirements.txt
+PYTHONPATH=src python -m alphaceiling.run_l1   # headline + ceiling, ~90 s
+PYTHONPATH=src python -m alphaceiling.run_l2   # decisions, ~145 s
 ```
 
 Corpora download on first run into `data/` and are verified against an expected row count.
@@ -102,5 +106,5 @@ audit manifests, the CI gate with all four exit codes exercised, and bilingual w
 Four numbers carry the case: GoEmotions α **0.2685** at its published 28-way level (17.0 % of ratings
 inexpressible there) against **0.3517** at five values; MT-Bench pairwise **0.5863** with the
 admissible encoding against **0.1542** positional; the panel's own majority matching a held-out
-annotator **58.3 %** of the time with **50.1 %** of trials having no majority at all; and the pooled
+annotator **59.3 %** of the time (rows-3 stratum) with **45.3 %** of trials having no majority at all; and the pooled
 α sitting between a 0.435 and a 0.037 stratum, matching neither.

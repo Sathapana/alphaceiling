@@ -46,10 +46,10 @@ exactement, on retire un codeur, on prend la pluralité des autres et on la comp
 | 5 valeurs, 5 codeurs | 50,1 % | 18,2 % |
 | 28 valeurs, 3 codeurs | 59,3 % | 45,3 % |
 
-Un modèle qui reproduirait parfaitement l'étiquette majoritaire du panel se tromperait encore quatre
-fois sur dix face à un annotateur neuf, au niveau à cinq valeurs ; et dans presque la moitié des essais
-à 28 valeurs, il n'y a aucune majorité à reproduire. C'est le chiffre à donner à quiconque compte
-utiliser le corpus comme cible supervisée.
+Un modèle qui reproduirait parfaitement l'étiquette majoritaire du panel se tromperait encore environ
+trois fois sur dix face à un annotateur neuf au niveau à cinq valeurs (et quatre fois sur dix à
+28 valeurs) ; et dans presque la moitié des essais à 28 valeurs, il n'y a aucune majorité à reproduire.
+C'est le chiffre à donner à quiconque compte utiliser le corpus comme cible supervisée.
 
 ## Le corpus n'est pas une seule population
 
@@ -132,7 +132,9 @@ commun. Le chiffre dont un lecteur doit le plus se méfier est celui qui arrive 
 ## Reproduire
 
 ```bash
-python -m venv .venv && ./.venv/Scripts/python.exe -m pip install -r requirements.txt
+python -m venv .venv
+# Activer .venv (Linux/macOS : source .venv/bin/activate | Windows : .venv\Scripts\Activate.ps1)
+python -m pip install -r requirements.txt
 PYTHONPATH=src python -m alphaceiling.run_l1   # ~90 s : les chiffres principaux et le plafond
 PYTHONPATH=src python -m alphaceiling.run_l2   # ~145 s : strates, courbe codeurs, planification, files
 PYTHONPATH=src python -m alphaceiling.specs

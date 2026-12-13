@@ -6,7 +6,7 @@
 | **เวอร์ชันรายงาน** | 1.0 (2026-12-12) |
 | **ผู้จัดทำ** | Sathapana Chawananon · ดำเนินการร่วมกับ Hermes Agent |
 | **สภาพแวดล้อม** | CPython 3.12.6 · `reliability-lab` 0.7.0 · pandas 3.1.2 · pyarrow 26.0.1 · matplotlib 3.11.2 · Windows 11, 8 cores, 15.6 GB RAM, ไม่มี GPU |
-| **คลังโค้ด** | `C:\Users\satha\projects\alphaceiling` (git, 7 commits: `ba514cb` → `8df1ef9`) |
+| **คลังโค้ด** | `alphaceiling` (git repository) |
 | **เอกสารประกอบ** | `research/concept-charter.md` (charter) · `docs/findings-L1.md` · `docs/findings-L2.md` · `docs/writeup-EN.md` · `docs/writeup-FR.md` |
 
 ---
@@ -20,7 +20,7 @@
 1. **GoEmotions ที่ระดับ 28 หมวดตามที่ตีพิมพ์: α = 0.2685** (ช่วงความเชื่อมั่น 95% ของหน่วย 0.2652–0.2717; แบบ jackknife 0.2400–0.2969) ต่ำกว่าเกณฑ์ 0.667 อยู่ 0.40 และมี **17.0% ของการให้คะแนนที่แสดงออกที่ระดับนั้นไม่ได้เลย** (multi-label 35,994 จาก 211,225 รายการ)
 2. **การให้คะแนนชุดเดียวกันเมื่อประกาศเป็น 5 หมวด: α = 0.3517** — เปลี่ยนแค่ "ระดับการวัด" ที่ประกาศ ได้ +0.083 และทุกคะแนนแสดงออกได้
 3. **MT-Bench pairwise: α = 0.5863** เมื่อ label คือชื่อผู้ชนะ ( admissible) เทียบกับ **0.1542** เมื่อใช้ `model_a`/`model_b` (inadmissible — `model_a` หมายถึงคนละโมเดลในแต่ละ unit ทำให้ marginal และ D_e ไม่มีความหมาย) — คะแนนเสียงชุดเดียวกัน ห่างกัน 3.8 เท่า
-4. **เพดานของ panel: majority ของกรรมการที่เหลือตรงกับกรรมการที่ถูกกันออกเพียง 58.3%** (stratum 3 คน) และ **ใน 50.1% ของการทดลอง ไม่มี majority ให้ลอกเลย**; ที่ระดับ 5 หมวดได้ 71.8%
+4. **เพดานของ panel: majority ของกรรมการที่เหลือตรงกับกรรมการที่ถูกกันออกเพียง 58.3%** (stratum 3 คนตามค่าที่สังเกตได้; หรือ **59.3%** เมื่อแบ่งตามชั้น 3 แถวของระเบียบวิธีหลัง L2) และ **ใน 50.1% ของการทดลอง ไม่มี majority ให้ลอกเลย** (45.3% ในชั้น 3 แถว); ที่ระดับ 5 หมวดได้ 71.8%
 
 ผลพ่วงเชิงระเบียบวิธีที่สำคัญที่สุด: **α แบบ pooled ไม่ตรงกับ stratum ใดในข้อมูลเลย** (0.912 / 0.435 / 0.037 / 0.101 เทียบกับ pooled 0.2685) เพราะชุดข้อมูลนี้ใช้ protocol แบบ *escalate* — ส่ง unit ที่กรรมการเถียงกันไปหา rater เพิ่ม จำนวน rows ต่อ unit จึงเป็นป้ายบอกความยาก ไม่ใช่ตัวแปรกลาง ๆ
 
@@ -32,7 +32,7 @@
 | :--- | :--- | :--- | :--- |
 | RQ1 | panel มนุษย์ในชุดข้อมูลสาธารณะเชื่อถือได้เพียงใด | α พร้อมช่วงความเชื่อมั่นสองแบบ (units / jackknife) | 0.2685 / 0.3517 / 0.5863 (ตาราง §7.1) |
 | RQ2 | การประกาศระดับการวัดเปลี่ยนคำตอบแค่ไหน | วัด α ที่ 28 / 5 / 7 / 3 ค่า บนคะแนนเสียงชุดเดียวกัน | ต่างกันถึง 3.8 เท่า (§7.2) |
-| RQ3 | โมเดลที่ทำนาย majority ของ panel ได้สมบูรณ์ จะตรงกับคนใหม่แค่ไหน | plurality ceiling แบบ leave-one-coder-out | 58.3% / 33.8% / 71.8% (§7.3) |
+| RQ3 | โมเดลที่ทำนาย majority ของ panel ได้สมบูรณ์ จะตรงกับคนใหม่แค่ไหน | plurality ceiling แบบ leave-one-coder-out | 58.3% (59.3% rows-3) / 33.8% / 71.8% (§7.3) |
 | RQ4 | เพิ่ม annotator แก้ปัญหาได้หรือไม่ | empirical D-study: สุ่ม k จาก 5 coding ต่อ unit | α แบน ±0.005 แต่ interval แคบลงครึ่ง (§7.5) |
 | RQ5 | ต้องใช้ตัวอย่างเท่าไรจึงจะ *demonstrate* ความน่าเชื่อถือ | กฎ analytical + simulation planning | 23–169 unit / 980 unit (§7.6) |
 | RQ6 | จะบังคับใช้เกณฑ์นี้ใน CI ได้อย่างไร | TOML spec + CLI gate + exit code | ครบ 4 รหัส (§8) |
@@ -399,16 +399,17 @@ trace_fixture          alpha=0.7951   exit=3 pass with findings
 ### 9.1 คำสั่งทั้งหมด
 
 ```bash
-C:/Python312/python.exe -m venv .venv
-./.venv/Scripts/python.exe -m pip install -r requirements.txt
+python -m venv .venv
+# Activate .venv (Linux/macOS: source .venv/bin/activate | Windows: .venv\Scripts\Activate.ps1)
+python -m pip install -r requirements.txt
 
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l1      # ~90 s
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l2      # ~145 s
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.specs
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.export
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.gate --study all \
+PYTHONPATH=src python -m alphaceiling.run_l1      # ~90 s
+PYTHONPATH=src python -m alphaceiling.run_l2      # ~145 s
+PYTHONPATH=src python -m alphaceiling.specs
+PYTHONPATH=src python -m alphaceiling.export
+PYTHONPATH=src python -m alphaceiling.gate --study all \
     --expect study/expected_exit_codes.json --out artifacts/gate/results.json
-PYTHONPATH=src ./.venv/Scripts/python.exe -m pytest tests -q          # 22 passed
+PYTHONPATH=src python -m pytest tests -q          # 22 passed
 ```
 
 ### 9.2 ผลการตรวจซ้ำแบบ clean room (2026-12-12)

@@ -44,9 +44,9 @@ out, take the plurality of the rest, and score it against the held-out coder:
 | 28-way, 3 coders | 59.3 % | 45.3 % |
 
 A model that reproduced the panel's majority label perfectly would still disagree with a fresh
-annotator four times in ten on the five-value wording, and in nearly half of the 28-way trials there
-is no majority to reproduce. This is the number to hand anyone who plans to use the corpus as a
-supervised target.
+annotator roughly three times in ten on the five-value wording (and four times in ten at 28 values),
+and in nearly half of the 28-way trials there is no majority to reproduce. This is the number to hand
+anyone who plans to use the corpus as a supervised target.
 
 ## The corpus is not one population
 
@@ -127,7 +127,9 @@ one that arrives without its declaration attached.
 ## Reproduce
 
 ```bash
-python -m venv .venv && ./.venv/Scripts/python.exe -m pip install -r requirements.txt
+python -m venv .venv
+# Activate .venv (Linux/macOS: source .venv/bin/activate | Windows: .venv\Scripts\Activate.ps1)
+python -m pip install -r requirements.txt
 PYTHONPATH=src python -m alphaceiling.run_l1   # ~90 s: the headline numbers and the ceiling
 PYTHONPATH=src python -m alphaceiling.run_l2   # ~145 s: strata, coder curve, planning, queues
 PYTHONPATH=src python -m alphaceiling.specs

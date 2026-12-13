@@ -15,9 +15,13 @@ from . import corpora
 ROOT = Path(__file__).resolve().parents[2]
 STUDY = ROOT / "study"
 
-HEADER = """# AlphaCeiling gate — {title}
+HEADER_MANIFEST = """# AlphaCeiling gate — {title}
 # Audit set: study/manifests/{name}.json (frozen unit ids, digest-checked at load)
-# Run: reliability-lab evaluate study/{name}.toml data/audit/{name}.parquet --output reports/{name}.json
+# Run: reliability-lab evaluate study/{name}.toml data/audit/{name}.parquet --output artifacts/gate/{name}.json
+"""
+
+HEADER_SYNTHETIC = """# AlphaCeiling gate — {title}
+# Run: reliability-lab evaluate study/{name}.toml data/audit/{name}.parquet --output artifacts/gate/{name}.json
 """
 
 
@@ -29,7 +33,7 @@ def _values(values: list[str]) -> str:
 def _spec(name: str, title: str, values: list[str], min_alpha: float, min_low: float,
           inapplicable: bool, design: str = "human_panel", n_resamples: int = 1000,
           strict: bool = False, trace_path: str | None = None,
-          extra_columns: dict[str, str] | None = None) -> str:
+          extra_columns: dict[str, str] | None = None, has_manifest: bool = True) -> str:
     columns = ["unit = \"unit_id\"", "rater = \"rater_id\"", "value = \"value\"", "status = \"status\""]
     for key, col in (extra_columns or {}).items():
         columns.append(f'{key} = "{col}"')
@@ -66,7 +70,8 @@ min_alpha = {min_alpha}
 min_low = {min_low}
 strict = {str(strict).lower()}
 """
-    return HEADER.format(title=title, name=name) + body
+    header = HEADER_MANIFEST if has_manifest else HEADER_SYNTHETIC
+    return header.format(title=title, name=name) + body
 
 
 def _coders(design: str) -> str:
@@ -90,14 +95,16 @@ def main() -> int:
             min_alpha=0.667, min_low=0.55, inapplicable=False),
         "synthetic_pass": _spec(
             "synthetic_pass", "simulated panel at alpha = 0.85 (the gate must open here)",
-            ["a", "b", "c"], min_alpha=0.70, min_low=0.65, inapplicable=False, n_resamples=500),
+            ["a", "b", "c"], min_alpha=0.70, min_low=0.65, inapplicable=False, n_resamples=500,
+            has_manifest=False),
         "trace_fixture": _spec(
             "trace_fixture", "a passing judge study whose two conditions also differ in temperature "
             "(the gate must report a design finding, exit 3)",
             ["good", "bad"], min_alpha=0.70, min_low=0.60, inapplicable=False, n_resamples=500,
             design="prompt_robustness", strict=True,
             trace_path="../data/audit/trace_fixture.trace.parquet",
-            extra_columns={"condition_id": "condition_id", "model_id": "model_id"}),
+            extra_columns={"condition_id": "condition_id", "model_id": "model_id"},
+            has_manifest=False),
     }
     for name, text in specs.items():
         path = STUDY / f"{name}.toml"

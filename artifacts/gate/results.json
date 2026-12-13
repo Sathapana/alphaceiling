@@ -4,7 +4,7 @@
     "exit_code": 2,
     "decision": "threshold failure",
     "alpha": 0.27253971269401744,
-    "report": "artifacts\\gate\\goemotions_28.json",
+    "report": "artifacts/gate/goemotions_28.json",
     "stdout_tail": [
       "",
       "Notes",
@@ -26,7 +26,7 @@
     "exit_code": 2,
     "decision": "threshold failure",
     "alpha": 0.35067519017524096,
-    "report": "artifacts\\gate\\goemotions_5.json",
+    "report": "artifacts/gate/goemotions_5.json",
     "stdout_tail": [
       "",
       "Notes",
@@ -48,7 +48,7 @@
     "exit_code": 2,
     "decision": "threshold failure",
     "alpha": 0.5862671177594232,
-    "report": "artifacts\\gate\\mtbench_contestant.json",
+    "report": "artifacts/gate/mtbench_contestant.json",
     "stdout_tail": [
       "as_missing                   0.586    0.555    0.615       0    0.013  | :\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 |",
       "as_category                  0.586    0.555    0.615       0    0.013  | :\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 |",
@@ -70,7 +70,7 @@
     "exit_code": 0,
     "decision": "pass",
     "alpha": 0.8469344484562837,
-    "report": "artifacts\\gate\\synthetic_pass.json",
+    "report": "artifacts/gate/synthetic_pass.json",
     "stdout_tail": [
       "",
       "estimate                     alpha      low     high  failed  P(<min)  interval                  ",
@@ -92,7 +92,7 @@
     "exit_code": 3,
     "decision": "pass with findings",
     "alpha": 0.7950875752599891,
-    "report": "artifacts\\gate\\trace_fixture.json",
+    "report": "artifacts/gate/trace_fixture.json",
     "stdout_tail": [
       "as_missing                   0.795    0.720    0.864       0    0.000  | :         \u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500 |",
       "as_category                  0.795    0.720    0.864       0    0.000  | :         \u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500 |",

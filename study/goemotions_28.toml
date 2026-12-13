@@ -1,6 +1,6 @@
 # AlphaCeiling gate — GoEmotions at its published 28-way level
 # Audit set: study/manifests/goemotions_28.json (frozen unit ids, digest-checked at load)
-# Run: reliability-lab evaluate study/goemotions_28.toml data/audit/goemotions_28.parquet --output reports/goemotions_28.json
+# Run: reliability-lab evaluate study/goemotions_28.toml data/audit/goemotions_28.parquet --output artifacts/gate/goemotions_28.json
 
 [study]
 measurement = "nominal"

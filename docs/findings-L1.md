@@ -12,8 +12,10 @@ Every number below is read from `artifacts/l1/index.json`; the per-study reports
 3. **α = 0.3517** for the *same judgements* collapsed to five values. The declaration alone buys +0.083.
 4. **α = 0.5863** for MT-Bench pairwise votes keyed by contestant, and **0.1542** for the same 3,354
    votes keyed by `model_a`/`model_b`. One encoding is admissible, one is not; the gap is 3.8×.
-5. **The panel's own majority matches a held-out annotator 58.3 % of the time** at 28-way (and in
-   **50.1 %** of held-out trials the remaining two coders have no majority at all).
+5. **The panel's own majority matches a held-out annotator 58.3 % of the time** at 28-way by
+   observed codings (and in **50.1 %** of held-out trials the remaining two coders have no majority at
+   all); recomputed by protocol rows-3 stratum after L2, this is **59.3 %** with **45.3 %** no-majority
+   (see *The ceiling* below).
 
 ## The four declared studies
 
@@ -108,8 +110,7 @@ dataset, it is the cost of an encoding decision that is usually made silently.
 ## Regenerate
 
 ```bash
-cd C:/Users/satha/projects/alphaceiling
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l1   # ~90 s
+PYTHONPATH=src python -m alphaceiling.run_l1   # ~90 s
 ```
 
 Artifacts: `artifacts/l1/index.json` (all numbers), `<study>/study.json`, `<study>/per_unit.parquet`

@@ -113,8 +113,7 @@ And the queue depends on the declaration: the 28-way and 5-way top-1,000 queues 
 ## Regenerate
 
 ```bash
-cd C:/Users/satha/projects/alphaceiling
-PYTHONPATH=src ./.venv/Scripts/python.exe -m alphaceiling.run_l2   # ~145 s
+PYTHONPATH=src python -m alphaceiling.run_l2   # ~145 s
 ```
 
 Figures: `artifacts/l2/figures/{alpha_by_coders,coefficient_ladder,queue_concentration}.png`.

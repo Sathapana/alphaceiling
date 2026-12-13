@@ -23,7 +23,7 @@ def test_canonical_columns():
 
 def test_expected_exit_codes_cover_every_spec():
     specs = {p.stem for p in SPECS.glob("*.toml")}
-    expected = json.loads((SPECS / "expected_exit_codes.json").read_text())
+    expected = json.loads((SPECS / "expected_exit_codes.json").read_text(encoding="utf-8"))
     expected.pop("_comment", None)
     assert specs == set(expected), "every TOML spec needs a pre-registered expected exit code"
 

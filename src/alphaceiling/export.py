@@ -39,7 +39,7 @@ def export_study(name: str, frame: pd.DataFrame, values: list[str], n_units: int
     table.to_parquet(path, index=False)
     summary = {
         "study": name,
-        "path": str(path.relative_to(ROOT)),
+        "path": path.relative_to(ROOT).as_posix(),
         "rows": int(len(table)),
         "units": int(table["unit_id"].nunique()),
         "values": len(values),
@@ -79,8 +79,8 @@ def export_trace_fixture() -> dict:
     trace.to_parquet(trace_path, index=False)
     summary = {
         "study": "trace_fixture",
-        "path": str(ratings_path.relative_to(ROOT)),
-        "trace": str(trace_path.relative_to(ROOT)),
+        "path": ratings_path.relative_to(ROOT).as_posix(),
+        "trace": trace_path.relative_to(ROOT).as_posix(),
         "rows": int(len(ratings)),
         "units": int(ratings["unit_id"].nunique()),
         "values": 2,
@@ -107,7 +107,7 @@ def export_synthetic() -> dict:
     canonical(frame).to_parquet(path, index=False)
     summary = {
         "study": "synthetic_pass",
-        "path": str(path.relative_to(ROOT)),
+        "path": path.relative_to(ROOT).as_posix(),
         "rows": int(len(frame)),
         "units": int(frame["unit"].nunique()),
         "values": 3,

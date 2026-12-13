@@ -7,11 +7,12 @@ verified against an expected row count before use.
 
 from __future__ import annotations
 
-import json
+import os
 import urllib.request
 from pathlib import Path
 
 import pandas as pd
+import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -60,10 +61,16 @@ def _download(spec: dict) -> Path:
     DATA.mkdir(parents=True, exist_ok=True)
     dest = DATA / f"{spec['repo'].split('/')[-1]}-{spec['sha'][:8]}.parquet"
     if not dest.exists():
+        tmp = dest.with_suffix(dest.suffix + ".tmp")
         req = urllib.request.Request(spec["url"], headers={"User-Agent": "alphaceiling/0.1"})
-        with urllib.request.urlopen(req, timeout=180) as r, open(dest, "wb") as fh:
-            fh.write(r.read())
-    n = len(pd.read_parquet(dest, columns=None))
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r, open(tmp, "wb") as fh:
+                fh.write(r.read())
+            os.replace(tmp, dest)
+        except Exception:
+            tmp.unlink(missing_ok=True)
+            raise
+    n = pq.read_metadata(dest).num_rows
     if n != spec["expected_rows"]:
         raise RuntimeError(f"{spec['repo']}: expected {spec['expected_rows']} rows, got {n}")
     return dest
@@ -155,6 +162,13 @@ def mtbench_long(encoding: str = "contestant") -> tuple[pd.DataFrame, dict]:
     before = len(df)
     df = df.drop_duplicates(["unit", "judge"], keep="first")
     removed = before - len(df)
+
+    valid_winners = {"model_a", "model_b", "tie", "tie (bothbad)"}
+    if df["winner"].isna().any():
+        raise ValueError("MT-Bench: null winner value(s) found")
+    unexpected_winners = set(df["winner"].unique()) - valid_winners
+    if unexpected_winners:
+        raise ValueError(f"MT-Bench: unexpected winner value(s): {sorted(unexpected_winners)}")
 
     if encoding == "contestant":
         df["value"] = [a if w == "model_a" else b if w == "model_b" else "tie"

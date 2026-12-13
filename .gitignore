@@ -8,7 +8,13 @@ logs/
 # regenerable and large (per_unit serialised as a JSON list): 29 MB per study
 artifacts/l1/*/alpha.json
 artifacts/l1/*/tables/result.json
+artifacts/l1/*/per_unit.parquet
+artifacts/l1/*/tables/per_unit.parquet
 
 # gate reports embed per_unit too; keep only the compact summary
 artifacts/gate/*.json
 !artifacts/gate/results.json
+
+# generated self-contained HTML builds of Thai research reports
+docs/report-TH.html
+docs/report-TH-thesis.html
