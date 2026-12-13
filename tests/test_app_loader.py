@@ -102,3 +102,18 @@ def test_missing_optional_files_handled_safely(tmp_path):
     assert bundle["all_studies"] == []
     assert dl.load_coincidence("nonexistent", root=tmp_path) is None
     assert dl.load_queue("nonexistent", root=tmp_path) is None
+
+
+def test_streamlit_app_all_nav_sections():
+    """Verify every sidebar navigation section renders cleanly with zero exceptions."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=30)
+    at.run()
+    assert not at.exception, f"Default section raised: {at.exception}"
+
+    nav = at.sidebar.radio(key="nav_section")
+    assert len(nav.options) == 6
+    for option in nav.options:
+        nav.set_value(option).run()
+        assert not at.exception, f"Section {option!r} raised: {at.exception}"

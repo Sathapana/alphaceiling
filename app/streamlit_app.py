@@ -15,12 +15,13 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-# Ensure sibling import works whether launched via `streamlit run app/streamlit_app.py`
+# Ensure sibling imports work whether launched via `streamlit run app/streamlit_app.py`
 # or as a module.
 APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
+import content_narrative as cn  # noqa: E402
 import data_loader as dl  # noqa: E402
 
 st.set_page_config(
@@ -28,6 +29,15 @@ st.set_page_config(
     page_icon="📐",
     layout="wide",
 )
+
+NAV_SECTIONS = [
+    "🏠 Executive Summary & Abstract",
+    "📚 State of the Art & Literature",
+    "🧪 Methodology & Architecture",
+    "📊 Reliability & Encoding Lab",
+    "🎯 Ceilings, D-Study & Live Planner",
+    "🚦 Disagreement Audit & CI Gate",
+]
 
 
 @st.cache_data(show_spinner=False)
@@ -55,6 +65,62 @@ def _exit_badge(code: int | None) -> str:
     return f"❓ {code}"
 
 
+def _render_chart_guide(key: str) -> None:
+    guide = cn.CHART_GUIDES.get(key)
+    if not guide:
+        return
+    with st.expander("💡 How to read this chart & why it matters", expanded=False):
+        if guide.get("how_to_read"):
+            st.markdown(f"**How to read:** {guide['how_to_read']}")
+        if guide.get("why_it_matters"):
+            st.markdown(f"**Why it matters:** {guide['why_it_matters']}")
+
+
+def _render_hero_banner(bundle: dict[str, Any]) -> None:
+    l1 = bundle.get("l1") or {}
+    l2 = bundle.get("l2") or {}
+    n_corpora = len(l1.get("provenance") or {})
+    n_studies = len(l1.get("studies") or {})
+    n_gates = len(bundle.get("gate") or [])
+    rl_version = l1.get("reliability_lab") or l2.get("reliability_lab") or "0.7.0"
+
+    st.markdown(
+        f"""
+        <div style="
+            padding: 1.15rem 1.4rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(128, 128, 128, 0.25);
+            background: linear-gradient(135deg, rgba(31, 78, 121, 0.12), rgba(217, 119, 6, 0.08));
+            margin-bottom: 1.1rem;
+        ">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;">
+                <div>
+                    <div style="font-size:1.65rem; font-weight:700; line-height:1.2;">
+                        📐 AlphaCeiling × <code>reliability-lab</code>
+                    </div>
+                    <div style="font-size:0.96rem; opacity:0.86; margin-top:0.3rem;">
+                        Krippendorff's α depends on the declared encoding and measurement level —
+                        and <code>reliability-lab</code> turns that declaration into an automated CI gate.
+                    </div>
+                </div>
+                <div style="
+                    font-size:0.82rem;
+                    font-weight:600;
+                    padding:0.35rem 0.75rem;
+                    border-radius:999px;
+                    border:1px solid rgba(31, 78, 121, 0.35);
+                    background:rgba(31, 78, 121, 0.10);
+                    white-space:nowrap;
+                ">
+                    {n_corpora} HF Corpora · {n_studies} Declared Studies · {n_gates} CI Gates · reliability-lab {rl_version}
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def _build_forest_figure(
     studies: dict[str, dict[str, Any]],
     selected: list[str],
@@ -67,10 +133,7 @@ def _build_forest_figure(
         return fig
 
     y_labels = ordered[::-1]
-
-    # Unit-bootstrap CI
     u_x, u_y, u_err_plus, u_err_minus, u_hover = [], [], [], [], []
-    # Coder-jackknife CI
     j_x, j_y, j_err_plus, j_err_minus, j_hover = [], [], [], [], []
 
     for name in y_labels:
@@ -164,101 +227,35 @@ def _build_forest_figure(
         xaxis_title="Krippendorff's α",
         yaxis_title="",
         xaxis=dict(range=[0.0, 1.0]),
-        height=max(320, 75 * len(y_labels) + 120),
+        height=max(320, 70 * len(y_labels) + 120),
         legend=dict(orientation="h", yanchor="bottom", y=1.04, xanchor="right", x=1),
         margin=dict(l=20, r=20, t=70, b=40),
     )
     return fig
 
 
-def main() -> None:
-    bundle = get_bundle()
+def _render_reliability_encoding_lab(
+    bundle: dict[str, Any],
+    selected_studies: list[str],
+    floor: float,
+    strict: float,
+) -> None:
     l1: dict[str, Any] = bundle["l1"]
-    l2: dict[str, Any] = bundle["l2"]
-    adjudication: dict[str, Any] = bundle["adjudication"]
     gate_rows: list[dict[str, Any]] = bundle["gate"]
-    qual_summary: dict[str, Any] | None = bundle["qual_summary"]
-    qual_coding: pd.DataFrame | None = bundle["qual_coding"]
     coincidence_paths: dict[str, Path] = bundle["coincidence_paths"]
-    queue_paths: dict[str, Path] = bundle["queue_paths"]
-    specs: dict[str, dict[str, Any]] = bundle["specs"]
-    expected_codes: dict[str, int] = bundle["expected_codes"]
     l1_studies: dict[str, dict[str, Any]] = l1.get("studies") or {}
     study_groups: dict[str, list[str]] = bundle["study_groups"]
 
-    # --- Header ---
-    st.title("AlphaCeiling × reliability-lab")
-    st.caption(
-        "Krippendorff's α is not an intrinsic property of a dataset — it depends on the "
-        "declared encoding and measurement level. This study case shows how "
-        "`reliability-lab` turns explicit study declarations into reproducible audits and CI gates."
-    )
-
-    # --- Sidebar ---
-    with st.sidebar:
-        st.header("Controls")
-        l2_thresholds = l2.get("thresholds") or {}
-        floor = st.slider(
-            "Conventional floor (α)",
-            min_value=0.40,
-            max_value=0.90,
-            value=float(l2_thresholds.get("conventional_floor", 0.667)),
-            step=0.005,
-            format="%.3f",
-        )
-        strict = st.slider(
-            "Strict threshold (α)",
-            min_value=0.50,
-            max_value=0.95,
-            value=float(l2_thresholds.get("strict", 0.80)),
-            step=0.01,
-            format="%.2f",
-        )
-
-        all_measurements = sorted(
-            {str(v.get("measurement", "unknown")) for v in l1_studies.values()}
-        )
-        selected_measurements = st.multiselect(
-            "Measurement level",
-            options=all_measurements,
-            default=all_measurements,
-        )
-
-        filtered_l1_names = [
-            name
-            for name, info in l1_studies.items()
-            if str(info.get("measurement", "unknown")) in selected_measurements
-        ]
-        selected_studies = st.multiselect(
-            "Studies",
-            options=filtered_l1_names,
-            default=filtered_l1_names,
-        )
-
-        st.divider()
-        st.subheader("Provenance")
-        st.markdown(
-            f"- **reliability-lab**: `{l1.get('reliability_lab') or l2.get('reliability_lab', '—')}`\n"
-            f"- **L1 generated**: `{str(l1.get('generated', '—'))[:19]}`\n"
-            f"- **Corpora pinned**: `{len(l1.get('provenance') or {})}`\n"
-            f"- **Declared studies**: `{len(l1_studies)}` (L1) / `{len(specs)}` (TOML specs)"
-        )
-
-    tabs = st.tabs(
+    st.header("📊 Reliability & Encoding Lab")
+    sub_overview, sub_encoding, sub_coinc = st.tabs(
         [
-            "1. Overview & Forest Plot",
-            "2. Encoding & Measurement Lab",
-            "3. Ceiling & Protocol Strata",
-            "4. Coefficient Ladder & Live Planner",
-            "5. Disagreement Queue & Qualitative Audit",
-            "6. CI Gate & Specs",
+            "Overview & Forest Plot",
+            "Encoding & Measurement Pairs",
+            "Coincidence Residuals",
         ]
     )
 
-    # =========================================================================
-    # TAB 1: Overview & Forest Plot
-    # =========================================================================
-    with tabs[0]:
+    with sub_overview:
         active = {k: l1_studies[k] for k in selected_studies if k in l1_studies}
         alphas = [v["alpha"] for v in active.values() if v.get("alpha") is not None]
         gate_pass = sum(1 for r in gate_rows if r.get("exit_code") == 0)
@@ -279,6 +276,7 @@ def main() -> None:
                 _build_forest_figure(l1_studies, selected_studies, floor, strict),
                 width="stretch",
             )
+            _render_chart_guide("forest")
 
             summary_rows = []
             for name, info in active.items():
@@ -317,15 +315,10 @@ def main() -> None:
         provenance = l1.get("provenance") or {}
         if provenance:
             st.subheader("Hugging Face Corpus Provenance")
-            prov_df = pd.DataFrame(
-                [{"corpus": k, **v} for k, v in provenance.items()]
-            )
+            prov_df = pd.DataFrame([{"corpus": k, **v} for k, v in provenance.items()])
             st.dataframe(prov_df, width="stretch", hide_index=True)
 
-    # =========================================================================
-    # TAB 2: Encoding & Measurement Lab
-    # =========================================================================
-    with tabs[1]:
+    with sub_encoding:
         st.subheader("Side-by-Side Declaration Comparison")
         paired_families = {k: v for k, v in study_groups.items() if len(v) >= 2}
         if paired_families:
@@ -357,8 +350,8 @@ def main() -> None:
                         f"- **Agreement**: `{info.get('agreement', '—')}` | "
                         f"**Density**: `{info.get('coding_density', '—')}`"
                     )
+            _render_chart_guide("encoding")
 
-            # Status breakdown chart
             status_records = []
             for name in pair_names:
                 sc = (l1_studies.get(name) or {}).get("status_counts") or {}
@@ -382,6 +375,7 @@ def main() -> None:
         else:
             st.info("No L1 studies available for comparison.")
 
+    with sub_coinc:
         st.subheader("Coincidence Residual Heatmap")
         available_coinc = [s for s in selected_studies if s in coincidence_paths] or list(
             coincidence_paths.keys()
@@ -398,7 +392,11 @@ def main() -> None:
                 )
             cdf = get_coincidence(coinc_study)
             if cdf is not None and not cdf.empty:
-                estimates = sorted(cdf["estimate"].dropna().unique().tolist()) if "estimate" in cdf.columns else []
+                estimates = (
+                    sorted(cdf["estimate"].dropna().unique().tolist())
+                    if "estimate" in cdf.columns
+                    else []
+                )
                 if len(estimates) > 1:
                     est = st.selectbox("Missingness policy (`estimate`)", options=estimates)
                     cdf = cdf[cdf["estimate"] == est].copy()
@@ -406,7 +404,9 @@ def main() -> None:
                     cdf["residual"] = cdf["coincidence"] - cdf["expected"]
                     z_title = "O − E"
                 else:
-                    cdf["residual"] = (cdf["coincidence"] - cdf["expected"]) / cdf["expected"].replace(0, pd.NA)
+                    cdf["residual"] = (cdf["coincidence"] - cdf["expected"]) / cdf[
+                        "expected"
+                    ].replace(0, pd.NA)
                     z_title = "(O − E) / E"
                 pivot = cdf.pivot_table(
                     index="value_a", columns="value_b", values="residual", aggfunc="mean"
@@ -427,15 +427,32 @@ def main() -> None:
                     height=max(420, min(760, 26 * len(pivot.index) + 140)),
                 )
                 st.plotly_chart(fig_hm, width="stretch")
+                _render_chart_guide("coincidence")
             else:
                 st.info(f"Coincidence table for `{coinc_study}` is empty.")
         else:
             st.info("No `coincidence.parquet` tables discovered under `artifacts/l1/`.")
 
-    # =========================================================================
-    # TAB 3: Ceiling & Protocol Strata
-    # =========================================================================
-    with tabs[2]:
+
+def _render_ceilings_dstudy_planner(
+    bundle: dict[str, Any],
+    selected_studies: list[str],
+    floor: float,
+    strict: float,
+) -> None:
+    l1: dict[str, Any] = bundle["l1"]
+    l2: dict[str, Any] = bundle["l2"]
+
+    st.header("🎯 Ceilings, D-Study & Live Planner")
+    sub_ceil, sub_strata, sub_ladder = st.tabs(
+        [
+            "Plurality Ceiling",
+            "Protocol Strata & D-Study",
+            "Coefficient Ladder & Live Planner",
+        ]
+    )
+
+    with sub_ceil:
         ceilings = l1.get("ceilings") or {}
         avail_ceil = [s for s in selected_studies if s in ceilings] or list(ceilings.keys())
         st.subheader("Leave-One-Coder-Out Plurality Ceiling")
@@ -475,17 +492,21 @@ def main() -> None:
                 )
                 fig_ceil.update_layout(height=380, yaxis_title="Proportion", yaxis_range=[0, 1])
                 st.plotly_chart(fig_ceil, width="stretch")
+                _render_chart_guide("ceiling")
                 st.dataframe(ceil_df, width="stretch", hide_index=True)
             else:
                 st.info("No non-empty plurality ceiling strata for the selected studies.")
         else:
             st.info("No plurality ceiling records found in `artifacts/l1/index.json`.")
 
+    with sub_strata:
         col_s, col_d = st.columns(2)
         with col_s:
             st.subheader("Protocol-Stratum α Curve")
             strata_map = l2.get("strata") or {}
-            avail_strata = [s for s in selected_studies if s in strata_map] or list(strata_map.keys())
+            avail_strata = [s for s in selected_studies if s in strata_map] or list(
+                strata_map.keys()
+            )
             if avail_strata:
                 fig_st = go.Figure()
                 for s_name in avail_strata:
@@ -518,6 +539,7 @@ def main() -> None:
                     height=380,
                 )
                 st.plotly_chart(fig_st, width="stretch")
+                _render_chart_guide("strata")
             else:
                 st.info("No protocol-stratum data found in `artifacts/l2/index.json`.")
 
@@ -550,13 +572,11 @@ def main() -> None:
                     height=380,
                 )
                 st.plotly_chart(fig_cc, width="stretch")
+                _render_chart_guide("dstudy")
             else:
                 st.info("No coder-curve data found in `artifacts/l2/index.json`.")
 
-    # =========================================================================
-    # TAB 4: Coefficient Ladder & Live Planner
-    # =========================================================================
-    with tabs[3]:
+    with sub_ladder:
         coeffs_map = l2.get("coefficients") or {}
         avail_coeff = [s for s in selected_studies if s in coeffs_map] or list(coeffs_map.keys())
         st.subheader("Coefficient Ladder & Refused Estimators")
@@ -600,6 +620,7 @@ def main() -> None:
                 fig_lad.add_hline(y=strict, line_dash="dot", line_color="#15803d")
                 fig_lad.update_layout(height=380, yaxis_range=[0, 1], yaxis_title="Coefficient")
                 st.plotly_chart(fig_lad, width="stretch")
+                _render_chart_guide("ladder")
 
             if refusal_rows:
                 with st.expander("Why `reliability-lab` refused invalid estimators", expanded=True):
@@ -643,6 +664,7 @@ def main() -> None:
             m1.metric("Planned units", f"{plan.n_units:,}")
             m2.metric("Pairable values", f"{plan.n_values:,}")
             m3.metric("Coders / unit", f"{plan.n_coders}")
+            _render_chart_guide("planner")
             with st.expander("Full `SampleSizePlan.summary()` output"):
                 st.code(plan.summary(), language="text")
         except Exception as exc:
@@ -670,10 +692,25 @@ def main() -> None:
                 if sim.get("summary"):
                     st.code(sim["summary"], language="text")
 
-    # =========================================================================
-    # TAB 5: Disagreement Queue & Qualitative Audit
-    # =========================================================================
-    with tabs[4]:
+
+def _render_disagreement_and_gate(bundle: dict[str, Any]) -> None:
+    adjudication: dict[str, Any] = bundle["adjudication"]
+    gate_rows: list[dict[str, Any]] = bundle["gate"]
+    qual_summary: dict[str, Any] | None = bundle["qual_summary"]
+    qual_coding: pd.DataFrame | None = bundle["qual_coding"]
+    queue_paths: dict[str, Path] = bundle["queue_paths"]
+    specs: dict[str, dict[str, Any]] = bundle["specs"]
+    expected_codes: dict[str, int] = bundle["expected_codes"]
+
+    st.header("🚦 Disagreement Audit & CI Gate")
+    sub_queue, sub_gate = st.tabs(
+        [
+            "Disagreement Queue & Qualitative Audit",
+            "CI Gate Verdicts & Specs",
+        ]
+    )
+
+    with sub_queue:
         st.subheader("Disagreement Concentration")
         conc = adjudication.get("concentration") or {}
         if conc:
@@ -703,6 +740,7 @@ def main() -> None:
                 yaxis_tickformat=".0%",
             )
             st.plotly_chart(fig_conc, width="stretch")
+            _render_chart_guide("queue")
             overlap = adjudication.get("overlap") or {}
             if overlap:
                 st.caption(
@@ -775,13 +813,10 @@ def main() -> None:
         else:
             st.info("Qualitative coding artifacts (`analysis/qualitative_*`) not present.")
 
-    # =========================================================================
-    # TAB 6: CI Gate & Specs
-    # =========================================================================
-    with tabs[5]:
+    with sub_gate:
         st.subheader("CI Reliability Gate Verdicts (`artifacts/gate/results.json`)")
         if gate_rows:
-            g_cols = st.columns(min(len(gate_rows), 5))
+            g_cols = st.columns(min(len(gate_rows), 4))
             for idx, row in enumerate(gate_rows):
                 with g_cols[idx % len(g_cols)]:
                     alpha = row.get("alpha")
@@ -792,6 +827,7 @@ def main() -> None:
                         delta=_exit_badge(code),
                         delta_color="off",
                     )
+            _render_chart_guide("gate")
 
             table_rows = []
             for r in gate_rows:
@@ -840,6 +876,89 @@ def main() -> None:
                     st.json(spec_entry["parsed"])
         else:
             st.info("No `study/*.toml` specifications found.")
+
+
+def main() -> None:
+    bundle = get_bundle()
+    l1: dict[str, Any] = bundle["l1"]
+    l2: dict[str, Any] = bundle["l2"]
+    specs: dict[str, dict[str, Any]] = bundle["specs"]
+    l1_studies: dict[str, dict[str, Any]] = l1.get("studies") or {}
+
+    # --- Sidebar ---
+    with st.sidebar:
+        st.markdown("### 📐 AlphaCeiling")
+        section = st.radio(
+            "Navigate",
+            options=NAV_SECTIONS,
+            index=0,
+            key="nav_section",
+        )
+
+        st.divider()
+        with st.expander("⚙️ Interactive Controls", expanded=True):
+            l2_thresholds = l2.get("thresholds") or {}
+            floor = st.slider(
+                "Conventional floor (α)",
+                min_value=0.40,
+                max_value=0.90,
+                value=float(l2_thresholds.get("conventional_floor", 0.667)),
+                step=0.005,
+                format="%.3f",
+            )
+            strict = st.slider(
+                "Strict threshold (α)",
+                min_value=0.50,
+                max_value=0.95,
+                value=float(l2_thresholds.get("strict", 0.80)),
+                step=0.01,
+                format="%.2f",
+            )
+
+            all_measurements = sorted(
+                {str(v.get("measurement", "unknown")) for v in l1_studies.values()}
+            )
+            selected_measurements = st.multiselect(
+                "Measurement level",
+                options=all_measurements,
+                default=all_measurements,
+            )
+
+            filtered_l1_names = [
+                name
+                for name, info in l1_studies.items()
+                if str(info.get("measurement", "unknown")) in selected_measurements
+            ]
+            selected_studies = st.multiselect(
+                "Studies",
+                options=filtered_l1_names,
+                default=filtered_l1_names,
+            )
+
+        st.divider()
+        rl_ver = l1.get("reliability_lab") or l2.get("reliability_lab", "—")
+        st.caption(
+            f"**reliability-lab** `{rl_ver}` · "
+            f"**L1**: `{str(l1.get('generated', '—'))[:10]}` · "
+            f"**Specs**: `{len(specs)}`"
+        )
+
+    # --- Hero banner ---
+    _render_hero_banner(bundle)
+
+    # --- Active Section ---
+    if section == NAV_SECTIONS[0]:
+        cn.render_executive_summary(bundle, floor, strict)
+    elif section == NAV_SECTIONS[1]:
+        cn.render_sota(bundle)
+    elif section == NAV_SECTIONS[2]:
+        cn.render_methodology(bundle)
+    elif section == NAV_SECTIONS[3]:
+        _render_reliability_encoding_lab(bundle, selected_studies, floor, strict)
+    elif section == NAV_SECTIONS[4]:
+        _render_ceilings_dstudy_planner(bundle, selected_studies, floor, strict)
+    elif section == NAV_SECTIONS[5]:
+        _render_disagreement_and_gate(bundle)
 
 
 if __name__ == "__main__":
