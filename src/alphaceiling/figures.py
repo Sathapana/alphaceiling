@@ -28,12 +28,16 @@ LABELS = {
     "goemotions_5": "GoEmotions · 5-way",
     "mtbench_contestant": "MT-Bench · contestant",
     "mtbench_positional": "MT-Bench · positional (invalid)",
+    "mhs_insult_ordinal": "Measuring Hate Speech · ordinal",
+    "mhs_insult_nominal": "Measuring Hate Speech · nominal",
 }
 COLOURS = {
     "goemotions_28": "#1f4e79",
     "goemotions_5": "#2e75b6",
     "mtbench_contestant": "#548235",
     "mtbench_positional": "#a5a5a5",
+    "mhs_insult_ordinal": "#7030a0",
+    "mhs_insult_nominal": "#c55a11",
 }
 
 
@@ -112,11 +116,12 @@ def ceiling_bars(index: dict, path: Path) -> Path:
         "goemotions_28": "GoEmotions 28-way",
         "goemotions_5": "GoEmotions 5-way",
         "mtbench_contestant": "MT-Bench pairwise",
+        "mhs_insult": "Measuring Hate Speech",
     }
     for corpus, block in index["ceilings"].items():
         for r in block:
             rows.append((f"{corpus_label.get(corpus, corpus)}\nk={r['k_coders_per_unit']}",
-                         r["strict"]["accuracy"] or 0.0, r["tie_share"]))
+                         r["strict"]["accuracy"] or 0.0, r["tie_share"] or 0.0))
     names = [r[0] for r in rows]
     acc = np.array([r[1] for r in rows])
     no_maj = np.array([r[2] for r in rows])
@@ -200,7 +205,7 @@ def coefficient_ladder(index: dict, path: Path) -> Path:
                 ax.text(b.get_x() + b.get_width() / 2, v + 0.008, f"{v:.2f}", ha="center", fontsize=7)
     ax.axhline(0.667, color="#c00000", ls="--", lw=1)
     ax.set_xticks(x)
-    ax.set_xticklabels(["GoEmotions 28-way", "GoEmotions 5-way", "MT-Bench pairwise"], fontsize=8)
+    ax.set_xticklabels([LABELS.get(s, s) for s in studies], fontsize=8, rotation=15, ha="right")
     ax.set_ylabel("coefficient value")
     ax.set_ylim(0, 0.78)
     ax.set_title("Same ratings, four coefficients: the choice is part of the declaration", fontsize=10)

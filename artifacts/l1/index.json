@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T17:24:28+00:00",
+  "generated": "2026-12-13T07:58:16+00:00",
   "python": "3.12.6",
   "platform": "Windows-11-10.0.26300-SP0",
   "reliability_lab": "0.7.0",
@@ -17,6 +17,13 @@
       "path": "data/human-00000-of-00001-25f4910818759289.parquet",
       "license": "CC-BY-4.0",
       "expected_rows": 3355
+    },
+    "measuring_hate_speech": {
+      "repo": "ucberkeley-dlab/measuring-hate-speech",
+      "sha": "5468f6e118396646b02a2f691e771f6b6d9502ea",
+      "path": "measuring-hate-speech.parquet",
+      "license": "CC-BY-4.0",
+      "expected_rows": 135556
     }
   },
   "studies": {
@@ -112,7 +119,7 @@
         "coincidence.png": "coincidence.png",
         "coder_influence.png": "coder_influence.png"
       },
-      "elapsed_s": 35.2
+      "elapsed_s": 46.9
     },
     "goemotions_5": {
       "study": "goemotions_5",
@@ -204,7 +211,7 @@
         "coincidence.png": "coincidence.png",
         "coder_influence.png": "coder_influence.png"
       },
-      "elapsed_s": 29.1
+      "elapsed_s": 31.7
     },
     "mtbench_contestant": {
       "study": "mtbench_contestant",
@@ -389,6 +396,190 @@
         "coder_influence.png": "coder_influence.png"
       },
       "elapsed_s": 2.1
+    },
+    "mhs_insult_ordinal": {
+      "study": "mhs_insult_ordinal",
+      "note": "0\u20134 Likert insult scale (ordinal distance: respects rank order)",
+      "measurement": "ordinal",
+      "values": 5,
+      "declared": {},
+      "units": 5122,
+      "ratings": 7273,
+      "coders": 300,
+      "observed": 7273,
+      "coding_density": 0.0047,
+      "status_counts": {
+        "observed": 7273,
+        "abstained": 0,
+        "inapplicable": 0,
+        "parse_error": 0,
+        "provider_error": 0
+      },
+      "alpha": 0.6709,
+      "d_o": 347187.7433,
+      "d_e": 1055080.8521,
+      "agreement": 0.4917,
+      "pairable_values": 2632,
+      "pairable_units": 481,
+      "units_below_two_pairable": 4641,
+      "interval_units": {
+        "low": 0.6079,
+        "high": 0.7184,
+        "method": "percentile",
+        "resamples": 2000
+      },
+      "jackknife": {
+        "low": 0.6266,
+        "high": 0.7153,
+        "se": 0.0225,
+        "most_influential": [
+          {
+            "estimate": "sensitivity_pessimistic",
+            "coder": "mhs_10936",
+            "units_rated": 24,
+            "alpha_without": 0.6679492351904865,
+            "influence": 0.0029880748684230074
+          },
+          {
+            "estimate": "as_missing",
+            "coder": "mhs_10936",
+            "units_rated": 24,
+            "alpha_without": 0.6679492351904865,
+            "influence": 0.0029880748684230074
+          },
+          {
+            "estimate": "sensitivity_optimistic",
+            "coder": "mhs_10936",
+            "units_rated": 24,
+            "alpha_without": 0.6679492351904865,
+            "influence": 0.0029880748684230074
+          },
+          {
+            "estimate": "sensitivity_optimistic",
+            "coder": "mhs_3015",
+            "units_rated": 24,
+            "alpha_without": 0.6681330488224362,
+            "influence": 0.002804261236473371
+          },
+          {
+            "estimate": "sensitivity_pessimistic",
+            "coder": "mhs_3015",
+            "units_rated": 24,
+            "alpha_without": 0.6681330488224362,
+            "influence": 0.002804261236473371
+          }
+        ]
+      },
+      "category_skew": {
+        "n_categories": 5,
+        "normalised_entropy": 0.9070893839064158,
+        "effective_categories": 4.305546367347654,
+        "largest_value": "4",
+        "largest_share": 0.40577507598784196
+      },
+      "coder_agreement": {
+        "pairs": 44850,
+        "mean_exact_agreement": 0.544653960794248,
+        "min_exact_agreement": 0.0
+      },
+      "figures": {
+        "policy_forest.png": "policy_forest.png",
+        "coincidence.png": "coincidence.png",
+        "coder_influence.png": "coder_influence.png"
+      },
+      "elapsed_s": 9.9
+    },
+    "mhs_insult_nominal": {
+      "study": "mhs_insult_nominal",
+      "note": "0\u20134 Likert insult scale (nominal distance: ignores rank order)",
+      "measurement": "nominal",
+      "values": 5,
+      "declared": {},
+      "units": 5122,
+      "ratings": 7273,
+      "coders": 300,
+      "observed": 7273,
+      "coding_density": 0.0047,
+      "status_counts": {
+        "observed": 7273,
+        "abstained": 0,
+        "inapplicable": 0,
+        "parse_error": 0,
+        "provider_error": 0
+      },
+      "alpha": 0.3079,
+      "d_o": 0.5083,
+      "d_e": 0.7344,
+      "agreement": 0.4917,
+      "pairable_values": 2632,
+      "pairable_units": 481,
+      "units_below_two_pairable": 4641,
+      "interval_units": {
+        "low": 0.2689,
+        "high": 0.3405,
+        "method": "percentile",
+        "resamples": 2000
+      },
+      "jackknife": {
+        "low": 0.2665,
+        "high": 0.3493,
+        "se": 0.021,
+        "most_influential": [
+          {
+            "estimate": "as_category",
+            "coder": "mhs_3448",
+            "units_rated": 24,
+            "alpha_without": 0.3027073786588984,
+            "influence": 0.005197913036047441
+          },
+          {
+            "estimate": "as_missing",
+            "coder": "mhs_3448",
+            "units_rated": 24,
+            "alpha_without": 0.3027073786588985,
+            "influence": 0.005197913036047219
+          },
+          {
+            "estimate": "as_category",
+            "coder": "mhs_1300",
+            "units_rated": 24,
+            "alpha_without": 0.30324516998394824,
+            "influence": 0.004660121710997611
+          },
+          {
+            "estimate": "as_missing",
+            "coder": "mhs_1300",
+            "units_rated": 24,
+            "alpha_without": 0.30324516998394824,
+            "influence": 0.0046601217109975
+          },
+          {
+            "estimate": "as_category",
+            "coder": "mhs_4135",
+            "units_rated": 24,
+            "alpha_without": 0.30516369055238046,
+            "influence": 0.0027416011425653863
+          }
+        ]
+      },
+      "category_skew": {
+        "n_categories": 5,
+        "normalised_entropy": 0.9070893839064158,
+        "effective_categories": 4.305546367347654,
+        "largest_value": "4",
+        "largest_share": 0.40577507598784196
+      },
+      "coder_agreement": {
+        "pairs": 44850,
+        "mean_exact_agreement": 0.544653960794248,
+        "min_exact_agreement": 0.0
+      },
+      "figures": {
+        "policy_forest.png": "policy_forest.png",
+        "coincidence.png": "coincidence.png",
+        "coder_influence.png": "coder_influence.png"
+      },
+      "elapsed_s": 9.6
     }
   },
   "slices": {
@@ -1802,6 +1993,34 @@
         },
         "tie_share": 0.369
       }
+    ],
+    "mhs_insult": [
+      {
+        "k_coders_per_unit": 3,
+        "units": 26,
+        "strict": {
+          "trials": 26,
+          "accuracy": 0.5769
+        },
+        "tie_broken": {
+          "trials": 78,
+          "accuracy": 0.4231
+        },
+        "tie_share": 0.6667
+      },
+      {
+        "k_coders_per_unit": 4,
+        "units": 0,
+        "strict": {
+          "trials": 0,
+          "accuracy": null
+        },
+        "tie_broken": {
+          "trials": 0,
+          "accuracy": null
+        },
+        "tie_share": null
+      }
     ]
   },
   "mtbench_meta": {
@@ -1810,5 +2029,5 @@
     "units": 1814,
     "judges": 65
   },
-  "elapsed_s": 88.9
+  "elapsed_s": 121.4
 }

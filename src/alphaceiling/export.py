@@ -127,6 +127,9 @@ def main() -> int:
     mt, _ = corpora.mtbench_long("contestant")
     summaries.append(export_study("mtbench_contestant", mt, sorted(set(mt["value"]) | {"tie"}),
                                   10_000, sha))
+    mhs = corpora.mhs_long("insult")
+    summaries.append(export_study("mhs_insult_ordinal", mhs, corpora.MHS_LIKERT5, 10_000, sha))
+    summaries.append(export_study("mhs_insult_nominal", mhs, corpora.MHS_LIKERT5, 10_000, sha))
     summaries.append(export_synthetic())
     summaries.append(export_trace_fixture())
     (AUDIT / "index.json").write_text(json.dumps(summaries, indent=2), encoding="utf-8")

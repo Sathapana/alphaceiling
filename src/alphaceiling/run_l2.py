@@ -35,13 +35,14 @@ SEED = 7
 THRESHOLDS = {"conventional_floor": 0.667, "strict": 0.80}
 
 
-def build_study(frame: pd.DataFrame, values: list[str], **kwargs) -> rl.ReliabilityStudy:
+def build_study(frame: pd.DataFrame, values: list[str], measurement: str = "nominal",
+                **kwargs) -> rl.ReliabilityStudy:
     ratings = rl.RatingFrame.from_long(
         frame[["unit", "rater", "value", "status"]],
         unit="unit", rater="rater", value="value", status="status",
     )
     return rl.ReliabilityStudy(
-        ratings, measurement="nominal", values=values,
+        ratings, measurement=measurement, values=values,
         coders=rl.CoderSpec(by="rater_id"), design="human_panel", **kwargs,
     )
 
@@ -239,11 +240,14 @@ def main() -> int:
     ge28 = corpora.goemotions_long("28")
     ge5 = corpora.goemotions_long("5")
     mt, _ = corpora.mtbench_long("contestant")
+    mhs = corpora.mhs_long("insult")
 
     studies = {
         "goemotions_28": build_study(ge28, corpora.EMOTIONS, inapplicable_as="missing"),
         "goemotions_5": build_study(ge5, corpora.GROUPS5),
         "mtbench_contestant": build_study(mt, sorted(set(mt["value"]) | {"tie"})),
+        "mhs_insult_ordinal": build_study(mhs, corpora.MHS_LIKERT5, measurement="ordinal"),
+        "mhs_insult_nominal": build_study(mhs, corpora.MHS_LIKERT5, measurement="nominal"),
     }
 
     index: dict = {

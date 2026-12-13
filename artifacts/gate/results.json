@@ -4,6 +4,7 @@
     "exit_code": 2,
     "decision": "threshold failure",
     "alpha": 0.27253971269401744,
+    "low": null,
     "report": "artifacts/gate/goemotions_28.json",
     "stdout_tail": [
       "",
@@ -26,6 +27,7 @@
     "exit_code": 2,
     "decision": "threshold failure",
     "alpha": 0.35067519017524096,
+    "low": null,
     "report": "artifacts/gate/goemotions_5.json",
     "stdout_tail": [
       "",
@@ -44,10 +46,57 @@
     "stderr_tail": []
   },
   {
+    "study": "mhs_insult_nominal",
+    "exit_code": 2,
+    "decision": "threshold failure",
+    "alpha": 0.30790529169494574,
+    "low": null,
+    "report": "artifacts/gate/mhs_insult_nominal.json",
+    "stdout_tail": [
+      "",
+      "Notes",
+      "  - Units scheme: whole units are resampled with replacement, and D_e is recomputed in every replicate. The coders are held fixed: the interval generalises to new units rated by these coders.",
+      "  - All estimates use the same resamples, so their intervals are paired.",
+      "",
+      "Gate status: FAIL (gate) (exit code 2)",
+      "  policy=as_missing, alpha=0.3079, CI=[0.2679, 0.3408]",
+      "  policy=as_category, alpha=0.3079, CI=[0.2679, 0.3408]",
+      "  failure: as_missing: alpha=0.3079 < min_alpha=0.6670",
+      "  failure: as_missing: low=0.2679 < min_low=0.6000",
+      "  failure: as_category: alpha=0.3079 < min_alpha=0.6670",
+      "  failure: as_category: low=0.2679 < min_low=0.6000"
+    ],
+    "stderr_tail": []
+  },
+  {
+    "study": "mhs_insult_ordinal",
+    "exit_code": 0,
+    "decision": "pass",
+    "alpha": 0.6709373100589096,
+    "low": null,
+    "report": "artifacts/gate/mhs_insult_ordinal.json",
+    "stdout_tail": [
+      "as_missing                   0.671    0.607    0.719       0    0.016  | :\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 |",
+      "sensitivity_pessimistic      0.671    0.607    0.719       0    0.016  | :\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 |",
+      "sensitivity_optimistic       0.671    0.607    0.719       0    0.016  | :\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 |",
+      "",
+      "Notes",
+      "  - Units scheme: whole units are resampled with replacement, and D_e is recomputed in every replicate. The coders are held fixed: the interval generalises to new units rated by these coders.",
+      "  - All estimates use the same resamples, so their intervals are paired.",
+      "",
+      "Gate status: PASS (exit code 0)",
+      "  policy=as_missing, alpha=0.6709, CI=[0.6072, 0.7193]",
+      "  policy=sensitivity_pessimistic, alpha=0.6709, CI=[0.6072, 0.7193]",
+      "  policy=sensitivity_optimistic, alpha=0.6709, CI=[0.6072, 0.7193]"
+    ],
+    "stderr_tail": []
+  },
+  {
     "study": "mtbench_contestant",
     "exit_code": 2,
     "decision": "threshold failure",
     "alpha": 0.5862671177594232,
+    "low": null,
     "report": "artifacts/gate/mtbench_contestant.json",
     "stdout_tail": [
       "as_missing                   0.586    0.555    0.615       0    0.013  | :\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 |",
@@ -70,6 +119,7 @@
     "exit_code": 0,
     "decision": "pass",
     "alpha": 0.8469344484562837,
+    "low": null,
     "report": "artifacts/gate/synthetic_pass.json",
     "stdout_tail": [
       "",
@@ -92,6 +142,7 @@
     "exit_code": 3,
     "decision": "pass with findings",
     "alpha": 0.7950875752599891,
+    "low": null,
     "report": "artifacts/gate/trace_fixture.json",
     "stdout_tail": [
       "as_missing                   0.795    0.720    0.864       0    0.000  | :         \u2500\u2500\u2500\u2500\u2500\u2500\u25cf\u2500\u2500\u2500\u2500\u2500 |",

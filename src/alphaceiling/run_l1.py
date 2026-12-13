@@ -27,25 +27,27 @@ SEED = 7
 N_RESAMPLES = 2000
 
 
-def _study(frame: pd.DataFrame, values: list[str], design: str, **kwargs) -> rl.ReliabilityStudy:
+def _study(frame: pd.DataFrame, values: list[str], design: str, measurement: str = "nominal",
+           **kwargs) -> rl.ReliabilityStudy:
     ratings = rl.RatingFrame.from_long(
         frame[["unit", "rater", "value", "status"]],
         unit="unit", rater="rater", value="value", status="status",
     )
     return rl.ReliabilityStudy(
-        ratings, measurement="nominal", values=values,
+        ratings, measurement=measurement, values=values,
         coders=rl.CoderSpec(by="rater_id"), design=design, **kwargs,
     )
 
 
-def run_study(name: str, frame: pd.DataFrame, values: list[str], note: str, **kwargs) -> dict:
+def run_study(name: str, frame: pd.DataFrame, values: list[str], note: str,
+              measurement: str = "nominal", n_resamples: int = N_RESAMPLES, **kwargs) -> dict:
     started = time.time()
-    study = _study(frame, values, "human_panel", **kwargs)
+    study = _study(frame, values, "human_panel", measurement=measurement, **kwargs)
     result = study.alpha()
     outdir = OUT / name
     outdir.mkdir(parents=True, exist_ok=True)
 
-    boot = result.bootstrap(scheme="units", n_resamples=N_RESAMPLES, random_state=SEED)
+    boot = result.bootstrap(scheme="units", n_resamples=n_resamples, random_state=SEED)
     jack = result.coder_jackknife()
 
     (outdir / "summary.txt").write_text(
@@ -85,7 +87,7 @@ def run_study(name: str, frame: pd.DataFrame, values: list[str], note: str, **kw
     summary = {
         "study": name,
         "note": note,
-        "measurement": "nominal",
+        "measurement": measurement,
         "values": len(values),
         "declared": dict(kwargs),
         "units": int(coverage.n_units),
@@ -186,6 +188,20 @@ def main() -> int:
         "counter-example only: positional labels name a different model in every unit",
     )
     index["ceilings"]["mtbench_contestant"] = ceiling.ceiling_table(mt_contestant, ks=(3,))
+
+    # --- Measuring Hate Speech --------------------------------------------------------------
+    mhs = corpora.mhs_long("insult")
+    index["studies"]["mhs_insult_ordinal"] = run_study(
+        "mhs_insult_ordinal", mhs, corpora.MHS_LIKERT5,
+        "0–4 Likert insult scale (ordinal distance: respects rank order)",
+        measurement="ordinal",
+    )
+    index["studies"]["mhs_insult_nominal"] = run_study(
+        "mhs_insult_nominal", mhs, corpora.MHS_LIKERT5,
+        "0–4 Likert insult scale (nominal distance: ignores rank order)",
+        measurement="nominal",
+    )
+    index["ceilings"]["mhs_insult"] = ceiling.ceiling_table(mhs, ks=(3, 4))
 
     index["elapsed_s"] = round(time.time() - started, 1)
     (OUT / "index.json").write_text(json.dumps(index, indent=2, default=str), encoding="utf-8")

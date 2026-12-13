@@ -31,8 +31,8 @@ def _values(values: list[str]) -> str:
 
 
 def _spec(name: str, title: str, values: list[str], min_alpha: float, min_low: float,
-          inapplicable: bool, design: str = "human_panel", n_resamples: int = 1000,
-          strict: bool = False, trace_path: str | None = None,
+          inapplicable: bool, measurement: str = "nominal", design: str = "human_panel",
+          n_resamples: int = 1000, strict: bool = False, trace_path: str | None = None,
           extra_columns: dict[str, str] | None = None, has_manifest: bool = True) -> str:
     columns = ["unit = \"unit_id\"", "rater = \"rater_id\"", "value = \"value\"", "status = \"status\""]
     for key, col in (extra_columns or {}).items():
@@ -46,13 +46,14 @@ condition = "condition_id"
 prompt_hash = "prompt_sha"
 temperature = "temperature"
 """
+    policies = '["as_missing", "as_category"]' if measurement == "nominal" else '["as_missing", "sensitivity"]'
     body = f"""
 [study]
-measurement = "nominal"
+measurement = "{measurement}"
 values = {_values(values)}
 coders = {_coders(design)}
 design = "{design}"
-missing_policies = ["as_missing", "as_category"]
+missing_policies = {policies}
 {"inapplicable_as = \"missing\"" if inapplicable else "# inapplicable_as = \"missing\""}
 
 [columns]
@@ -93,6 +94,14 @@ def main() -> int:
         "mtbench_contestant": _spec(
             "mtbench_contestant", "MT-Bench pairwise votes keyed by contestant", mt_values,
             min_alpha=0.667, min_low=0.55, inapplicable=False),
+        "mhs_insult_ordinal": _spec(
+            "mhs_insult_ordinal", "Measuring Hate Speech 0–4 insult scale (ordinal)",
+            corpora.MHS_LIKERT5, min_alpha=0.667, min_low=0.60, inapplicable=False,
+            measurement="ordinal"),
+        "mhs_insult_nominal": _spec(
+            "mhs_insult_nominal", "Measuring Hate Speech 0–4 insult scale (nominal)",
+            corpora.MHS_LIKERT5, min_alpha=0.667, min_low=0.60, inapplicable=False,
+            measurement="nominal"),
         "synthetic_pass": _spec(
             "synthetic_pass", "simulated panel at alpha = 0.85 (the gate must open here)",
             ["a", "b", "c"], min_alpha=0.70, min_low=0.65, inapplicable=False, n_resamples=500,

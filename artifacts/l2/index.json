@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T17:54:16+00:00",
+  "generated": "2026-12-13T08:00:25+00:00",
   "reliability_lab": "0.7.0",
   "thresholds": {
     "conventional_floor": 0.667,
@@ -136,6 +136,94 @@
         "kappa_cohen": "DesignError: variant='cohen' requires exactly 2 coders, but this study has 65; use variant='conger' for 3 or more coders",
         "icc": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value 'alpaca-13b'",
         "g_theory": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value 'alpaca-13b'"
+      }
+    },
+    "mhs_insult_ordinal": {
+      "alpha": {
+        "alpha": 0.6709373100589096,
+        "d_o": 347187.7433129851,
+        "d_e": 1055080.8521474723,
+        "observed_agreement": 0.49171877451832735,
+        "units": 5122,
+        "pairable_values": 7273
+      },
+      "coefficients": {
+        "gwet_ac1": {
+          "coefficient": "AC2",
+          "ac": 0.6170493528968857,
+          "se": 0.03640662309646052,
+          "low": 0.5456768137695314,
+          "high": 0.68842189202424,
+          "pa": 0.8904276066790383,
+          "pe": 0.7138733302846256
+        },
+        "kappa_conger": {
+          "coefficient": "Conger's kappa",
+          "kappa": 0.5521958017592968,
+          "se": 0.039292825826479416,
+          "low": 0.4751650719029656,
+          "high": 0.6292265316156281,
+          "pa": 0.8904276066790383,
+          "pe": 0.7553118221056416
+        },
+        "kappa_fleiss": {
+          "coefficient": "Fleiss' kappa",
+          "kappa": 0.5051070736085407,
+          "se": 0.03903020676174081,
+          "low": 0.42859118934566043,
+          "high": 0.5816229578714209,
+          "pa": 0.8904276066790383,
+          "pe": 0.7785937371950026
+        }
+      },
+      "refused": {
+        "kappa_cohen": "DesignError: variant='cohen' requires exactly 2 coders, but this study has 300; use variant='conger' for 3 or more coders",
+        "icc": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value '0'",
+        "g_theory": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value '0'"
+      }
+    },
+    "mhs_insult_nominal": {
+      "alpha": {
+        "alpha": 0.30790529169494574,
+        "d_o": 0.5082812254816726,
+        "d_e": 0.7344099288469603,
+        "observed_agreement": 0.49171877451832735,
+        "units": 5122,
+        "pairable_values": 7273
+      },
+      "coefficients": {
+        "gwet_ac1": {
+          "coefficient": "AC1",
+          "ac": 0.2697869430951608,
+          "se": 0.028089165241693703,
+          "low": 0.21472017571177193,
+          "high": 0.3248537104785497,
+          "pa": 0.40780701763718247,
+          "pe": 0.18901343003513058
+        },
+        "kappa_conger": {
+          "coefficient": "Conger's kappa",
+          "kappa": 0.21732638847535657,
+          "se": 0.02876334431410211,
+          "low": 0.16093794200910347,
+          "high": 0.27371483494160964,
+          "pa": 0.40780701763718247,
+          "pe": 0.24337172782760721
+        },
+        "kappa_fleiss": {
+          "coefficient": "Fleiss' kappa",
+          "kappa": 0.21673160704407235,
+          "se": 0.028992218238647494,
+          "low": 0.15989446987965794,
+          "high": 0.27356874420848676,
+          "pa": 0.40780701763718247,
+          "pe": 0.24394627985947775
+        }
+      },
+      "refused": {
+        "kappa_cohen": "DesignError: variant='cohen' requires exactly 2 coders, but this study has 300; use variant='conger' for 3 or more coders",
+        "icc": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value '0'",
+        "g_theory": "DesignError: ICC and G-theory require numeric values in the declared value domain; got non-numeric value '0'"
       }
     }
   },
@@ -378,9 +466,9 @@
       "question": "a rewritten rubric that reaches alpha=0.70; 3 coders per unit",
       "summary": "Sample-size plan (minimum_alpha)\nGenerator: latent_class_simulation\nMeasurement: nominal\n  Planned units: 980, coders/unit: 3\n  Power: target=0.800, achieved=0.834 (confidence=0.950, one-sided significance=0.025)\nParameters:\n  alpha: 0.700\n  alpha_min: 0.667\n  scheme: units\n  method: percentile\n  errors: random\n  missing: 0.000\n  failures: 0.000\n  hard_share: 0.000\n  hard_penalty: 0.250\n  cluster_size: 1\n  cohesion: 0.000\n  rho: 0.000\n  hard_failures: 0.000\n  n_sim: 120\n  n_resamples: 400\nEvaluated power curve:\n  n_units=539 (clusters=539): empirical=0.500, fitted=0.513, undefined=0.000, mean_width=0.063\n  n_units=603 (clusters=603): empirical=0.567, fitted=0.575, undefined=0.000, mean_width=0.059\n  n_units=671 (clusters=671): empirical=0.633, fitted=0.635, undefined=0.000, mean_width=0.056\n  n_units=743 (clusters=743): empirical=0.700, fitted=0.692, undefined=0.000, mean_width=0.053\n  n_units=818 (clusters=818): empirical=0.775, fitted=0.745, undefined=0.000, mean_width=0.051\n  n_units=897 (clusters=897): empirical=0.792, fitted=0.792, undefined=0.000, mean_width=0.049\n  n_units=909 (clusters=909): empirical=0.800, fitted=0.799, undefined=0.000, mean_width=0.048\n  n_units=980 (clusters=980): empirical=0.817, fitted=0.834, undefined=0.000, mean_width=0.046",
       "planned_units": 980,
-      "elapsed_s": 34.6
+      "elapsed_s": 37.4
     },
-    "elapsed_s": 34.6
+    "elapsed_s": 37.4
   },
   "adjudication": {
     "concentration": {
@@ -4451,7 +4539,19 @@
       "meets_floor_0667": false,
       "meets_strict_080": false,
       "margin_to_floor": -0.0807
+    },
+    "mhs_insult_ordinal": {
+      "alpha": 0.6709373100589096,
+      "meets_floor_0667": true,
+      "meets_strict_080": false,
+      "margin_to_floor": 0.0039
+    },
+    "mhs_insult_nominal": {
+      "alpha": 0.30790529169494574,
+      "meets_floor_0667": false,
+      "meets_strict_080": false,
+      "margin_to_floor": -0.3591
     }
   },
-  "elapsed_s": 144.1
+  "elapsed_s": 144.0
 }

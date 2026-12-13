@@ -38,6 +38,19 @@ MTBENCH = dict(
     expected_rows=3_355,
 )
 
+MEASURING_HATE_SPEECH = dict(
+    repo="ucberkeley-dlab/measuring-hate-speech",
+    sha="5468f6e118396646b02a2f691e771f6b6d9502ea",
+    path="measuring-hate-speech.parquet",
+    license="CC-BY-4.0",
+    url="https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech/resolve/"
+    "5468f6e118396646b02a2f691e771f6b6d9502ea/measuring-hate-speech.parquet",
+    expected_rows=135_556,
+    filename="measuring_hate_speech-5468f6e1.parquet",
+)
+
+MHS_LIKERT5 = ["0", "1", "2", "3", "4"]
+
 EMOTIONS = [
     "admiration", "amusement", "anger", "annoyance", "approval", "caring", "confusion", "curiosity",
     "desire", "disappointment", "disapproval", "disgust", "embarrassment", "excitement", "fear",
@@ -59,7 +72,7 @@ GROUPS5 = ["Neutral", "Positive", "Negative", "Ambiguous", "Mixed"]
 
 def _download(spec: dict) -> Path:
     DATA.mkdir(parents=True, exist_ok=True)
-    dest = DATA / f"{spec['repo'].split('/')[-1]}-{spec['sha'][:8]}.parquet"
+    dest = DATA / spec.get("filename", f"{spec['repo'].split('/')[-1]}-{spec['sha'][:8]}.parquet")
     if not dest.exists():
         tmp = dest.with_suffix(dest.suffix + ".tmp")
         req = urllib.request.Request(spec["url"], headers={"User-Agent": "alphaceiling/0.1"})
@@ -188,8 +201,58 @@ def mtbench_long(encoding: str = "contestant") -> tuple[pd.DataFrame, dict]:
     return out, meta
 
 
+# --- Measuring Hate Speech ----------------------------------------------------------------------
+def load_mhs_raw() -> pd.DataFrame:
+    cols = ["comment_id", "annotator_id", "insult", "respect", "hatespeech", "text"]
+    df = pd.read_parquet(_download(MEASURING_HATE_SPEECH), columns=cols)
+    absent = set(cols) - set(df.columns)
+    if absent:
+        raise RuntimeError(f"Measuring Hate Speech: columns missing: {sorted(absent)}")
+    return df
+
+
+def mhs_long(item: str = "insult", max_coders: int | None = 300) -> pd.DataFrame:
+    """Long-form ratings for a Likert item from Measuring Hate Speech (0–4 for insult/respect).
+
+    ``max_coders`` deterministically selects the most active annotators (ranked by rating count
+    descending, tie-broken by ``annotator_id`` ascending) so pairwise coder diagnostics stay fast
+    while preserving a dense multi-rater panel (~7.3k ratings, >500 pairable units at 300 coders).
+    """
+    if item not in {"insult", "respect", "hatespeech"}:
+        raise ValueError(item)
+    df = load_mhs_raw()
+    if df[item].isna().any():
+        raise ValueError(f"Measuring Hate Speech: null value(s) in {item}")
+    df = df.drop_duplicates(["comment_id", "annotator_id"], keep="first")
+    if max_coders is not None:
+        counts = (
+            df.groupby("annotator_id")
+            .size()
+            .reset_index(name="n")
+            .sort_values(["n", "annotator_id"], ascending=[False, True])
+        )
+        keep_coders = set(counts.head(max_coders)["annotator_id"])
+        df = df[df["annotator_id"].isin(keep_coders)]
+    vals = df[item].astype(int).astype(str)
+    allowed = set(MHS_LIKERT5 if item in {"insult", "respect"} else ["0", "1", "2"])
+    unexpected = set(vals.unique()) - allowed
+    if unexpected:
+        raise ValueError(f"Measuring Hate Speech: unexpected {item} value(s): {sorted(unexpected)}")
+    out = pd.DataFrame({
+        "unit": df["comment_id"].astype(str).to_numpy(),
+        "rater": ("mhs_" + df["annotator_id"].astype(str)).to_numpy(),
+        "value": vals.to_numpy(),
+        "status": "observed",
+        "rows": df.groupby("comment_id")["comment_id"].transform("size").to_numpy(),
+    })
+    return out
+
+
 def provenance() -> dict:
     return {
         "goemotions": {k: GOEMOTIONS[k] for k in ("repo", "sha", "path", "license", "expected_rows")},
         "mtbench": {k: MTBENCH[k] for k in ("repo", "sha", "path", "license", "expected_rows")},
+        "measuring_hate_speech": {
+            k: MEASURING_HATE_SPEECH[k] for k in ("repo", "sha", "path", "license", "expected_rows")
+        },
     }
